@@ -3,14 +3,14 @@
 #include "StandardMap.h"
 #include "LogSystem.h"
 
-// コンストラクタ: m_settings の初期化をここで行う
-DynamicalSystemToolWindow::DynamicalSystemToolWindow()
+// ★ コンストラクタ変更
+DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager)
+    : m_manager(manager) // 保存
 {
-    // ★ SettingsWindow から初期化ロジックを移動
     m_settings.domain_x_min = 0.0f;
-    m_settings.domain_x_max = 6.28f; // 2*PI
+    m_settings.domain_x_max = 6.28f;
     m_settings.domain_y_min = 0.0f;
-    m_settings.domain_y_max = 6.28f; // 2*PI
+    m_settings.domain_y_max = 6.28f;
     m_settings.marker_size = 2.0f;
     m_settings.param_d = 0.97f;
     m_settings.param_n = 10;
@@ -22,9 +22,8 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow()
     m_settings.grid_divisions_x = 10;
     m_settings.grid_divisions_y = 10;
 
-    // 力学系を初期化
     m_system = std::make_unique<StandardMap>();
-    g_LogSystem.AddLog("StandardMap システムを初期化しました。");
+    g_LogSystem.AddLog("折り紙の力学系研究補助ツールシステムの読み込みが完了しました。");
 }
 
 void DynamicalSystemToolWindow::DrawContents()
@@ -37,32 +36,27 @@ void DynamicalSystemToolWindow::DrawContents()
         ImGui::TableSetupColumn("3DModelView", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableNextRow();
 
-        // --- 1列目 (Settings) ---
         ImGui::TableSetColumnIndex(0);
         ImGui::BeginChild("ParametersChild", ImVec2(0, 0), true);
-        // ★ m_settings を参照で渡す
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
-        // --- 2列目 (Phase Diagram) ---
         ImGui::TableSetColumnIndex(1);
-        // ★ m_settings を参照で渡す
         std::optional<ImVec2> plot_clicked_point = m_phaseDiagramWindow.DrawContents(m_settings, m_system.get());
 
-        // --- 3列目 (3D Model Viewer) ---
         ImGui::TableSetColumnIndex(2);
         ImGui::BeginChild("3DModelChild", ImVec2(0, 0), true);
-        // ★ m_settings を const参照で渡す
         m_modelViewerWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
         ImGui::EndTable();
 
-        // === イベントの処理 ===
         switch (action)
         {
         case SettingsAction::RunGrid:
-            RunGridSimulation(m_settings); // ★ メンバー変数を渡す
+            // ★ 将来的にここで m_manager->GetData() を呼び、
+            // m_settings.param_d などを OrigamiData から上書きする処理を入れることができます。
+            RunGridSimulation(m_settings);
             break;
         case SettingsAction::ClearGrid:
             m_phaseDiagramWindow.ClearAllOrbits();
@@ -80,8 +74,7 @@ void DynamicalSystemToolWindow::DrawContents()
     }
 }
 
-// ★ --- ヘルパー関数の「定義」 (これが無いとエラーになる) --- ★
-
+// (ヘルパー関数は変更なし)
 void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &settings)
 {
     if (!m_system)

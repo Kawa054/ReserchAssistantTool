@@ -344,6 +344,54 @@ dependencies/implot/implot_items.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.s
 .PHONY : dependencies/implot/implot_items.cpp.s
 
+src/common/LogSystem.obj: src/common/LogSystem.cpp.obj
+.PHONY : src/common/LogSystem.obj
+
+# target to build an object file
+src/common/LogSystem.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.obj
+.PHONY : src/common/LogSystem.cpp.obj
+
+src/common/LogSystem.i: src/common/LogSystem.cpp.i
+.PHONY : src/common/LogSystem.i
+
+# target to preprocess a source file
+src/common/LogSystem.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.i
+.PHONY : src/common/LogSystem.cpp.i
+
+src/common/LogSystem.s: src/common/LogSystem.cpp.s
+.PHONY : src/common/LogSystem.s
+
+# target to generate assembly for a file
+src/common/LogSystem.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.s
+.PHONY : src/common/LogSystem.cpp.s
+
+src/common/OrigamiDataManager.obj: src/common/OrigamiDataManager.cpp.obj
+.PHONY : src/common/OrigamiDataManager.obj
+
+# target to build an object file
+src/common/OrigamiDataManager.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.obj
+.PHONY : src/common/OrigamiDataManager.cpp.obj
+
+src/common/OrigamiDataManager.i: src/common/OrigamiDataManager.cpp.i
+.PHONY : src/common/OrigamiDataManager.i
+
+# target to preprocess a source file
+src/common/OrigamiDataManager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.i
+.PHONY : src/common/OrigamiDataManager.cpp.i
+
+src/common/OrigamiDataManager.s: src/common/OrigamiDataManager.cpp.s
+.PHONY : src/common/OrigamiDataManager.s
+
+# target to generate assembly for a file
+src/common/OrigamiDataManager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.s
+.PHONY : src/common/OrigamiDataManager.cpp.s
+
 src/dynamical_system/DynamicalSystem.obj: src/dynamical_system/DynamicalSystem.cpp.obj
 .PHONY : src/dynamical_system/DynamicalSystem.obj
 
@@ -415,30 +463,6 @@ src/gui/analysis_window_gui/DynamicalSystemToolWindow.s: src/gui/analysis_window
 src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s
 .PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s
-
-src/gui/analysis_window_gui/LogSystem.obj: src/gui/analysis_window_gui/LogSystem.cpp.obj
-.PHONY : src/gui/analysis_window_gui/LogSystem.obj
-
-# target to build an object file
-src/gui/analysis_window_gui/LogSystem.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj
-.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.obj
-
-src/gui/analysis_window_gui/LogSystem.i: src/gui/analysis_window_gui/LogSystem.cpp.i
-.PHONY : src/gui/analysis_window_gui/LogSystem.i
-
-# target to preprocess a source file
-src/gui/analysis_window_gui/LogSystem.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.i
-.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.i
-
-src/gui/analysis_window_gui/LogSystem.s: src/gui/analysis_window_gui/LogSystem.cpp.s
-.PHONY : src/gui/analysis_window_gui/LogSystem.s
-
-# target to generate assembly for a file
-src/gui/analysis_window_gui/LogSystem.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.s
-.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.s
 
 src/gui/analysis_window_gui/ModelViewerWindow.obj: src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj
 .PHONY : src/gui/analysis_window_gui/ModelViewerWindow.obj
@@ -668,6 +692,12 @@ help:
 	@echo ... dependencies/implot/implot_items.obj
 	@echo ... dependencies/implot/implot_items.i
 	@echo ... dependencies/implot/implot_items.s
+	@echo ... src/common/LogSystem.obj
+	@echo ... src/common/LogSystem.i
+	@echo ... src/common/LogSystem.s
+	@echo ... src/common/OrigamiDataManager.obj
+	@echo ... src/common/OrigamiDataManager.i
+	@echo ... src/common/OrigamiDataManager.s
 	@echo ... src/dynamical_system/DynamicalSystem.obj
 	@echo ... src/dynamical_system/DynamicalSystem.i
 	@echo ... src/dynamical_system/DynamicalSystem.s
@@ -677,9 +707,6 @@ help:
 	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.obj
 	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.i
 	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.s
-	@echo ... src/gui/analysis_window_gui/LogSystem.obj
-	@echo ... src/gui/analysis_window_gui/LogSystem.i
-	@echo ... src/gui/analysis_window_gui/LogSystem.s
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.obj
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.i
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.s

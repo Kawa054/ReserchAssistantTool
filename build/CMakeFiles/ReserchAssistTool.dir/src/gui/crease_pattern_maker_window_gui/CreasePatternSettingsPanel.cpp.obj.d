@@ -112,6 +112,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreaseP
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \
  C:/msys64/ucrt64/include/math.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/specfun.h \

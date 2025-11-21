@@ -1,10 +1,10 @@
 #include "CreasePatternMakerWindow.h"
-// imgui.h は CreasePatternMakerWindow.h でインクルード済み
 #include "imgui_internal.h"
 
-// コンストラクタ
-CreasePatternMakerWindow::CreasePatternMakerWindow()
-    : m_panel_width(300.0f) // 左パネルの初期幅
+// ★ コンストラクタ変更
+CreasePatternMakerWindow::CreasePatternMakerWindow(OrigamiDataManager *manager)
+    : m_settings_panel(manager), // ★ ここでSettingsPanelにマネージャを渡して初期化
+      m_panel_width(300.0f)      // 左パネルの初期幅
 {
     // ★重要:
     // EditorCanvas に SettingsPanel のインスタンスへのポインタを渡す

@@ -2127,6 +2127,152 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj: C:/Us
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_internal.h
 
+CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.cpp \
+  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
+  C:/msys64/ucrt64/include/_mingw.h \
+  C:/msys64/ucrt64/include/_mingw_mac.h \
+  C:/msys64/ucrt64/include/_mingw_secapi.h \
+  C:/msys64/ucrt64/include/_mingw_stdarg.h \
+  C:/msys64/ucrt64/include/assert.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_abs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstdlib \
+  C:/msys64/ucrt64/include/c++/15.2.0/pstl/pstl_config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/stdlib.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/msys64/ucrt64/include/corecrt.h \
+  C:/msys64/ucrt64/include/corecrt_wstdlib.h \
+  C:/msys64/ucrt64/include/crtdefs.h \
+  C:/msys64/ucrt64/include/errno.h \
+  C:/msys64/ucrt64/include/float.h \
+  C:/msys64/ucrt64/include/limits.h \
+  C:/msys64/ucrt64/include/malloc.h \
+  C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
+  C:/msys64/ucrt64/include/sec_api/stdlib_s.h \
+  C:/msys64/ucrt64/include/sec_api/string_s.h \
+  C:/msys64/ucrt64/include/stdarg.h \
+  C:/msys64/ucrt64/include/stddef.h \
+  C:/msys64/ucrt64/include/stdlib.h \
+  C:/msys64/ucrt64/include/string.h \
+  C:/msys64/ucrt64/include/vadefs.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/float.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdarg.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h
+
+CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.cpp \
+  C:/msys64/ucrt64/include/_mingw.h \
+  C:/msys64/ucrt64/include/_mingw_mac.h \
+  C:/msys64/ucrt64/include/_mingw_off_t.h \
+  C:/msys64/ucrt64/include/_mingw_secapi.h \
+  C:/msys64/ucrt64/include/_mingw_stat64.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/backward/binders.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bit \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/alloc_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/allocator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/concept_check.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/cpp_type_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/exception.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/exception_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/functexcept.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/functional_hash.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/hash_bytes.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/invoke.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/memoryfwd.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/move.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/new_allocator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/postypes.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/predefined_ops.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ptr_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/range_access.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/refwrap.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/requires_hosted.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_abs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_algobase.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_construct.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_function.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator_base_funcs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_uninitialized.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/utility.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/version.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/cctype \
+  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
+  C:/msys64/ucrt64/include/c++/15.2.0/clocale \
+  C:/msys64/ucrt64/include/c++/15.2.0/concepts \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstddef \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstdlib \
+  C:/msys64/ucrt64/include/c++/15.2.0/cwchar \
+  C:/msys64/ucrt64/include/c++/15.2.0/debug/assertions.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/debug/debug.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/alloc_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/numeric_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/string_conversions.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/type_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/initializer_list \
+  C:/msys64/ucrt64/include/c++/15.2.0/iosfwd \
+  C:/msys64/ucrt64/include/c++/15.2.0/new \
+  C:/msys64/ucrt64/include/c++/15.2.0/pstl/pstl_config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/stdlib.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/string \
+  C:/msys64/ucrt64/include/c++/15.2.0/string_view \
+  C:/msys64/ucrt64/include/c++/15.2.0/tuple \
+  C:/msys64/ucrt64/include/c++/15.2.0/type_traits \
+  C:/msys64/ucrt64/include/c++/15.2.0/vector \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++allocator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/msys64/ucrt64/include/corecrt.h \
+  C:/msys64/ucrt64/include/corecrt_stdio_config.h \
+  C:/msys64/ucrt64/include/corecrt_wctype.h \
+  C:/msys64/ucrt64/include/corecrt_wstdlib.h \
+  C:/msys64/ucrt64/include/crtdefs.h \
+  C:/msys64/ucrt64/include/ctype.h \
+  C:/msys64/ucrt64/include/errno.h \
+  C:/msys64/ucrt64/include/limits.h \
+  C:/msys64/ucrt64/include/locale.h \
+  C:/msys64/ucrt64/include/malloc.h \
+  C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
+  C:/msys64/ucrt64/include/sec_api/stdio_s.h \
+  C:/msys64/ucrt64/include/sec_api/stdlib_s.h \
+  C:/msys64/ucrt64/include/sec_api/wchar_s.h \
+  C:/msys64/ucrt64/include/stddef.h \
+  C:/msys64/ucrt64/include/stdio.h \
+  C:/msys64/ucrt64/include/stdlib.h \
+  C:/msys64/ucrt64/include/swprintf.inl \
+  C:/msys64/ucrt64/include/vadefs.h \
+  C:/msys64/ucrt64/include/wchar.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h
+
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
@@ -2341,6 +2487,8 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.h \
   C:/msys64/ucrt64/include/_mingw.h \
@@ -2360,8 +2508,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/bits/allocator.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/atomic_base.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/atomic_lockfree_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/concept_check.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/cpp_type_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_init_exception.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/exception.h \
@@ -2371,11 +2524,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/bits/functional_hash.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/hash_bytes.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/invoke.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/memoryfwd.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/move.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/nested_exception.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/new_allocator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/postypes.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/predefined_ops.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/ptr_traits.h \
@@ -2399,6 +2554,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_tempbuf.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_uninitialized.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_ptr.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator.h \
@@ -2406,9 +2562,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/bits/utility.h \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
   C:/msys64/ucrt64/include/c++/15.2.0/bits/version.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/cctype \
+  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
+  C:/msys64/ucrt64/include/c++/15.2.0/clocale \
   C:/msys64/ucrt64/include/c++/15.2.0/cmath \
   C:/msys64/ucrt64/include/c++/15.2.0/concepts \
   C:/msys64/ucrt64/include/c++/15.2.0/cstddef \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
   C:/msys64/ucrt64/include/c++/15.2.0/cstdlib \
   C:/msys64/ucrt64/include/c++/15.2.0/cwchar \
   C:/msys64/ucrt64/include/c++/15.2.0/debug/assertions.h \
@@ -2419,6 +2579,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/ext/atomicity.h \
   C:/msys64/ucrt64/include/c++/15.2.0/ext/concurrence.h \
   C:/msys64/ucrt64/include/c++/15.2.0/ext/numeric_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/string_conversions.h \
   C:/msys64/ucrt64/include/c++/15.2.0/ext/type_traits.h \
   C:/msys64/ucrt64/include/c++/15.2.0/initializer_list \
   C:/msys64/ucrt64/include/c++/15.2.0/iosfwd \
@@ -2431,6 +2592,8 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_memory_defs.h \
   C:/msys64/ucrt64/include/c++/15.2.0/pstl/pstl_config.h \
   C:/msys64/ucrt64/include/c++/15.2.0/stdlib.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/string \
+  C:/msys64/ucrt64/include/c++/15.2.0/string_view \
   C:/msys64/ucrt64/include/c++/15.2.0/tr1/bessel_function.tcc \
   C:/msys64/ucrt64/include/c++/15.2.0/tr1/beta_function.tcc \
   C:/msys64/ucrt64/include/c++/15.2.0/tr1/ell_integral.tcc \
@@ -2450,6 +2613,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/atomic_word.h \
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++allocator.h \
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h \
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/cpu_defines.h \
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/gthr-default.h \
   C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/gthr.h \
@@ -2460,9 +2624,11 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/include/corecrt_wctype.h \
   C:/msys64/ucrt64/include/corecrt_wstdlib.h \
   C:/msys64/ucrt64/include/crtdefs.h \
+  C:/msys64/ucrt64/include/ctype.h \
   C:/msys64/ucrt64/include/errno.h \
   C:/msys64/ucrt64/include/float.h \
   C:/msys64/ucrt64/include/limits.h \
+  C:/msys64/ucrt64/include/locale.h \
   C:/msys64/ucrt64/include/malloc.h \
   C:/msys64/ucrt64/include/math.h \
   C:/msys64/ucrt64/include/process.h \
@@ -2609,53 +2775,15 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavesintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xtestintrin.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h
-
-CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.cpp \
-  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
-  C:/msys64/ucrt64/include/_mingw.h \
-  C:/msys64/ucrt64/include/_mingw_mac.h \
-  C:/msys64/ucrt64/include/_mingw_secapi.h \
-  C:/msys64/ucrt64/include/_mingw_stdarg.h \
-  C:/msys64/ucrt64/include/assert.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_abs.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/cstdlib \
-  C:/msys64/ucrt64/include/c++/15.2.0/pstl/pstl_config.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/stdlib.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++config.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/cpu_defines.h \
-  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/os_defines.h \
-  C:/msys64/ucrt64/include/corecrt.h \
-  C:/msys64/ucrt64/include/corecrt_wstdlib.h \
-  C:/msys64/ucrt64/include/crtdefs.h \
-  C:/msys64/ucrt64/include/errno.h \
-  C:/msys64/ucrt64/include/float.h \
-  C:/msys64/ucrt64/include/limits.h \
-  C:/msys64/ucrt64/include/malloc.h \
-  C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
-  C:/msys64/ucrt64/include/sec_api/stdlib_s.h \
-  C:/msys64/ucrt64/include/sec_api/string_s.h \
-  C:/msys64/ucrt64/include/stdarg.h \
-  C:/msys64/ucrt64/include/stddef.h \
-  C:/msys64/ucrt64/include/stdlib.h \
-  C:/msys64/ucrt64/include/string.h \
-  C:/msys64/ucrt64/include/vadefs.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/float.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdarg.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
-  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h
 
 CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.cpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
   C:/msys64/ucrt64/include/_mingw_off_t.h \
@@ -2845,7 +2973,6 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.c
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsaveoptintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavesintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xtestintrin.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h
 
@@ -2855,6 +2982,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_internal.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -3093,13 +3221,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsaveoptintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavesintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xtestintrin.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h
 
 CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.cpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
   C:/msys64/ucrt64/include/_mingw_secapi.h \
@@ -3171,13 +3299,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdarg.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h
 
 CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
   C:/msys64/ucrt64/include/_mingw_off_t.h \
@@ -3435,6 +3563,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreaseP
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
   C:/msys64/ucrt64/include/_mingw_off_t.h \
@@ -3733,6 +3862,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreaseP
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/ordered_map.hpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/thirdparty/hedley/hedley.hpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/thirdparty/hedley/hedley_undef.hpp \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/msys64/ucrt64/include/GL/gl.h \
   C:/msys64/ucrt64/include/_bsd_types.h \
   C:/msys64/ucrt64/include/_mingw.h \
@@ -4310,7 +4440,8 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/ordered_map.hpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/thirdparty/hedley/hedley.hpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/thirdparty/hedley/hedley_undef.hpp \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/msys64/ucrt64/include/_bsd_types.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
@@ -4835,8 +4966,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsaveoptintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xsavesintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xtestintrin.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/OrigamiData.h
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.h
 
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/main.cpp \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/GLFW/include/GLFW/glfw3.h \
@@ -4848,9 +4978,10 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: C:/Users/kawa0/Documents/Rese
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_opengl3.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
+  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h \
@@ -4858,7 +4989,6 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: C:/Users/kawa0/Documents/Rese
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.h \
   C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.h \
-  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/OrigamiData.h \
   C:/msys64/ucrt64/include/_mingw.h \
   C:/msys64/ucrt64/include/_mingw_mac.h \
   C:/msys64/ucrt64/include/_mingw_off_t.h \
@@ -5162,6 +5292,10 @@ C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glad/include/KHR/khrplat
 
 C:/msys64/ucrt64/include/c++/15.2.0/tr1/poly_hermite.tcc:
 
+C:/msys64/ucrt64/include/c++/15.2.0/bits/valarray_before.h:
+
+C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h:
+
 C:/msys64/ucrt64/include/ioapiset.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/ostream:
@@ -5324,6 +5458,8 @@ C:/msys64/ucrt64/include/dlgs.h:
 
 C:/msys64/ucrt64/include/dpapi.h:
 
+C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h:
+
 C:/msys64/ucrt64/include/errno.h:
 
 C:/msys64/ucrt64/include/excpt.h:
@@ -5396,9 +5532,9 @@ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/Dynamical
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_map.h:
 
-C:/msys64/ucrt64/include/lzexpand.h:
-
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/detail/meta/detected.hpp:
+
+C:/msys64/ucrt64/include/lzexpand.h:
 
 C:/msys64/ucrt64/include/mciapi.h:
 
@@ -5918,8 +6054,6 @@ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mwaitintrin.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/tr1/exp_integral.tcc:
 
-C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.cpp:
-
 C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mwaitxintrin.h:
 
 C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/pconfigintrin.h:
@@ -6076,11 +6210,11 @@ C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/GLFW/include/GLFW/glfw3.
 
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_opengl3.cpp:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h:
-
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_tables.cpp:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_init_exception.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_widgets.cpp:
 
@@ -6108,15 +6242,35 @@ C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_internal.h:
 
-C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp:
+C:/msys64/ucrt64/include/c++/15.2.0/bits/node_handle.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h:
+
+C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.cpp:
+
+C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++io.h:
+
+C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.cpp:
+
+C:/msys64/ucrt64/include/_mingw_stat64.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/allocator.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/functional_hash.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/new_allocator.h:
 
+C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/postypes.h:
+
 C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/detail/string_concat.hpp:
 
@@ -6128,35 +6282,43 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc:
 
+C:/msys64/ucrt64/include/c++/15.2.0/cctype:
+
+C:/msys64/ucrt64/include/c++/15.2.0/cerrno:
+
 C:/msys64/ucrt64/include/c++/15.2.0/cstddef:
 
+C:/msys64/ucrt64/include/c++/15.2.0/cstdio:
+
 C:/msys64/ucrt64/include/c++/15.2.0/ext/alloc_traits.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/iosfwd:
+
+C:/msys64/ucrt64/include/c++/15.2.0/string_view:
 
 C:/msys64/ucrt64/include/c++/15.2.0/vector:
 
 C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++allocator.h:
 
-C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp:
+C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h:
 
-C:/msys64/ucrt64/include/_mingw_stat64.h:
+C:/msys64/ucrt64/include/locale.h:
+
+C:/msys64/ucrt64/include/wchar.h:
+
+C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp:
+
+C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/align.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/allocated_ptr.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/node_handle.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/postypes.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/shared_ptr.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/detail/iterators/iteration_proxy.hpp:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/shared_ptr_base.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_ptr.h:
 
@@ -6165,8 +6327,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/exception:
 C:/msys64/ucrt64/include/c++/15.2.0/ext/concurrence.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/ext/atomicity.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/iosfwd:
 
 C:/msys64/ucrt64/include/c++/15.2.0/typeinfo:
 
@@ -6186,10 +6346,6 @@ C:/msys64/ucrt64/include/signal.h:
 
 C:/msys64/ucrt64/include/sys/types.h:
 
-C:/msys64/ucrt64/include/wchar.h:
-
-C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h:
-
 C:/msys64/ucrt64/include/c++/15.2.0/algorithm:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/algorithmfwd.h:
@@ -6203,24 +6359,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_algorithm_defs.h:
 C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.cpp:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc:
-
-C:/msys64/ucrt64/include/c++/15.2.0/cctype:
-
-C:/msys64/ucrt64/include/c++/15.2.0/cerrno:
-
-C:/msys64/ucrt64/include/c++/15.2.0/cstdio:
-
-C:/msys64/ucrt64/include/c++/15.2.0/string_view:
-
-C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h:
-
-C:/msys64/ucrt64/include/locale.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.h:
 
@@ -6332,8 +6470,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/valarray_after.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/valarray_array.h:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/valarray_before.h:
-
 C:/msys64/ucrt64/include/c++/15.2.0/cassert:
 
 C:/msys64/ucrt64/include/c++/15.2.0/compare:
@@ -6370,8 +6506,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/version:
 
 C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/basic_file.h:
 
-C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++io.h:
-
 C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/ctype_inline.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/time_members.h:
@@ -6381,7 +6515,5 @@ C:/msys64/ucrt64/include/wctype.h:
 C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.cpp:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.h:
-
-C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/OrigamiData.h:
 
 C:/Users/kawa0/Documents/ReserchAssistTool/src/main.cpp:

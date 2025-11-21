@@ -33,7 +33,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
  C:/msys64/ucrt64/include/errno.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_abs.h \
- C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\LogSystem.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/cpp_type_traits.h \

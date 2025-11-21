@@ -1,6 +1,18 @@
 [
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\LogSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\LogSystem.cpp",
+  "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.cpp",
+  "output": "CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.obj"
+},
+{
+  "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\OrigamiDataManager.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\OrigamiDataManager.cpp",
+  "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.cpp",
+  "output": "CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.obj"
+},
+{
+  "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\DynamicalSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\DynamicalSystem.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj"
@@ -16,12 +28,6 @@
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj"
-},
-{
-  "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\LogSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\LogSystem.cpp",
-  "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.cpp",
-  "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",

@@ -113,6 +113,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreaseP
  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
  C:/msys64/ucrt64/include/c++/15.2.0/math.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \

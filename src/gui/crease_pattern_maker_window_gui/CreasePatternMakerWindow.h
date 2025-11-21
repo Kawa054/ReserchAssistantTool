@@ -1,13 +1,15 @@
 #pragma once
 
-#include "imgui.h" // ImGui を使うためにインクルード
+#include "imgui.h"
 #include "CreasePatternSettingsPanel.h"
 #include "CreasePatternEditorCanvas.h"
+#include "OrigamiDataManager.h" // ★ 追加
 
 class CreasePatternMakerWindow
 {
 public:
-    CreasePatternMakerWindow();
+    // ★ コンストラクタ変更: マネージャを受け取るようにする
+    CreasePatternMakerWindow(OrigamiDataManager *manager);
     ~CreasePatternMakerWindow();
 
     /**

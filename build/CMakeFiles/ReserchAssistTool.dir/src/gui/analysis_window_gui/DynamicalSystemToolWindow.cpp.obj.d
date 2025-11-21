@@ -137,9 +137,27 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
  C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
  C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\ModelViewerWindow.h \
- C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
- C:/msys64/ucrt64/include/stdio.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/string \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/clocale \
+ C:/msys64/ucrt64/include/locale.h C:/msys64/ucrt64/include/stdio.h \
  C:/msys64/ucrt64/include/sec_api/stdio_s.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/cctype \
+ C:/msys64/ucrt64/include/ctype.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/string_view \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc \
+ C:/msys64/ucrt64/include/c++/15.2.0/ext/string_conversions.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
+ C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+ C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_internal.h \
  C:/msys64/ucrt64/include/c++/15.2.0/math.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \
  C:/msys64/ucrt64/include/math.h \
@@ -270,4 +288,4 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/movrsintrin.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxmovrsintrin.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.h \
- C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\LogSystem.h
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h
