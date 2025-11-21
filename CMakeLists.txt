@@ -67,8 +67,9 @@ add_executable(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME} PRIVATE
     "src" # src フォルダもインクルードパスに追加
     "src/dynamical_system"
-    "src/gui"
-    "src/crease_pattern_maker_gui"
+    "src/gui/data_loader_window_gui"
+    "src/gui/analysis_window_gui"
+    "src/gui/crease_pattern_maker_window_gui"
     "${GLFW_DIR}/include"
     "${GLAD_DIR}/include"
     "${GLM_DIR}"

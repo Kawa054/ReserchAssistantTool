@@ -344,78 +344,6 @@ dependencies/implot/implot_items.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.s
 .PHONY : dependencies/implot/implot_items.cpp.s
 
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.obj: src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.obj
-
-# target to build an object file
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj
-
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.i: src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.i
-
-# target to preprocess a source file
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i
-
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.s: src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.s
-
-# target to generate assembly for a file
-src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s
-
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.obj: src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.obj
-
-# target to build an object file
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj
-
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.i: src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.i
-
-# target to preprocess a source file
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i
-
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.s: src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.s
-
-# target to generate assembly for a file
-src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s
-
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.obj: src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.obj
-
-# target to build an object file
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj
-
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.i: src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.i
-
-# target to preprocess a source file
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i
-
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.s: src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.s
-
-# target to generate assembly for a file
-src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s
-.PHONY : src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s
-
 src/dynamical_system/DynamicalSystem.obj: src/dynamical_system/DynamicalSystem.cpp.obj
 .PHONY : src/dynamical_system/DynamicalSystem.obj
 
@@ -464,125 +392,221 @@ src/dynamical_system/StandardMap.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.s
 .PHONY : src/dynamical_system/StandardMap.cpp.s
 
-src/gui/DynamicalSystemToolWindow.obj: src/gui/DynamicalSystemToolWindow.cpp.obj
-.PHONY : src/gui/DynamicalSystemToolWindow.obj
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.obj: src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.obj
 
 # target to build an object file
-src/gui/DynamicalSystemToolWindow.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj
-.PHONY : src/gui/DynamicalSystemToolWindow.cpp.obj
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj
 
-src/gui/DynamicalSystemToolWindow.i: src/gui/DynamicalSystemToolWindow.cpp.i
-.PHONY : src/gui/DynamicalSystemToolWindow.i
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.i: src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.i
 
 # target to preprocess a source file
-src/gui/DynamicalSystemToolWindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.i
-.PHONY : src/gui/DynamicalSystemToolWindow.cpp.i
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i
 
-src/gui/DynamicalSystemToolWindow.s: src/gui/DynamicalSystemToolWindow.cpp.s
-.PHONY : src/gui/DynamicalSystemToolWindow.s
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.s: src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.s
 
 # target to generate assembly for a file
-src/gui/DynamicalSystemToolWindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.s
-.PHONY : src/gui/DynamicalSystemToolWindow.cpp.s
+src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s
 
-src/gui/LogSystem.obj: src/gui/LogSystem.cpp.obj
-.PHONY : src/gui/LogSystem.obj
+src/gui/analysis_window_gui/LogSystem.obj: src/gui/analysis_window_gui/LogSystem.cpp.obj
+.PHONY : src/gui/analysis_window_gui/LogSystem.obj
 
 # target to build an object file
-src/gui/LogSystem.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj
-.PHONY : src/gui/LogSystem.cpp.obj
+src/gui/analysis_window_gui/LogSystem.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj
+.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.obj
 
-src/gui/LogSystem.i: src/gui/LogSystem.cpp.i
-.PHONY : src/gui/LogSystem.i
+src/gui/analysis_window_gui/LogSystem.i: src/gui/analysis_window_gui/LogSystem.cpp.i
+.PHONY : src/gui/analysis_window_gui/LogSystem.i
 
 # target to preprocess a source file
-src/gui/LogSystem.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.i
-.PHONY : src/gui/LogSystem.cpp.i
+src/gui/analysis_window_gui/LogSystem.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.i
+.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.i
 
-src/gui/LogSystem.s: src/gui/LogSystem.cpp.s
-.PHONY : src/gui/LogSystem.s
+src/gui/analysis_window_gui/LogSystem.s: src/gui/analysis_window_gui/LogSystem.cpp.s
+.PHONY : src/gui/analysis_window_gui/LogSystem.s
 
 # target to generate assembly for a file
-src/gui/LogSystem.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.s
-.PHONY : src/gui/LogSystem.cpp.s
+src/gui/analysis_window_gui/LogSystem.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.s
+.PHONY : src/gui/analysis_window_gui/LogSystem.cpp.s
 
-src/gui/ModelViewerWindow.obj: src/gui/ModelViewerWindow.cpp.obj
-.PHONY : src/gui/ModelViewerWindow.obj
+src/gui/analysis_window_gui/ModelViewerWindow.obj: src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.obj
 
 # target to build an object file
-src/gui/ModelViewerWindow.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj
-.PHONY : src/gui/ModelViewerWindow.cpp.obj
+src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj
 
-src/gui/ModelViewerWindow.i: src/gui/ModelViewerWindow.cpp.i
-.PHONY : src/gui/ModelViewerWindow.i
+src/gui/analysis_window_gui/ModelViewerWindow.i: src/gui/analysis_window_gui/ModelViewerWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.i
 
 # target to preprocess a source file
-src/gui/ModelViewerWindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.i
-.PHONY : src/gui/ModelViewerWindow.cpp.i
+src/gui/analysis_window_gui/ModelViewerWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.cpp.i
 
-src/gui/ModelViewerWindow.s: src/gui/ModelViewerWindow.cpp.s
-.PHONY : src/gui/ModelViewerWindow.s
+src/gui/analysis_window_gui/ModelViewerWindow.s: src/gui/analysis_window_gui/ModelViewerWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.s
 
 # target to generate assembly for a file
-src/gui/ModelViewerWindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.s
-.PHONY : src/gui/ModelViewerWindow.cpp.s
+src/gui/analysis_window_gui/ModelViewerWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/ModelViewerWindow.cpp.s
 
-src/gui/PhaseDiagramWindow.obj: src/gui/PhaseDiagramWindow.cpp.obj
-.PHONY : src/gui/PhaseDiagramWindow.obj
+src/gui/analysis_window_gui/PhaseDiagramWindow.obj: src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.obj
 
 # target to build an object file
-src/gui/PhaseDiagramWindow.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj
-.PHONY : src/gui/PhaseDiagramWindow.cpp.obj
+src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj
 
-src/gui/PhaseDiagramWindow.i: src/gui/PhaseDiagramWindow.cpp.i
-.PHONY : src/gui/PhaseDiagramWindow.i
+src/gui/analysis_window_gui/PhaseDiagramWindow.i: src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.i
 
 # target to preprocess a source file
-src/gui/PhaseDiagramWindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.i
-.PHONY : src/gui/PhaseDiagramWindow.cpp.i
+src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i
 
-src/gui/PhaseDiagramWindow.s: src/gui/PhaseDiagramWindow.cpp.s
-.PHONY : src/gui/PhaseDiagramWindow.s
+src/gui/analysis_window_gui/PhaseDiagramWindow.s: src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.s
 
 # target to generate assembly for a file
-src/gui/PhaseDiagramWindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.s
-.PHONY : src/gui/PhaseDiagramWindow.cpp.s
+src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s
 
-src/gui/SettingsWindow.obj: src/gui/SettingsWindow.cpp.obj
-.PHONY : src/gui/SettingsWindow.obj
+src/gui/analysis_window_gui/SettingsWindow.obj: src/gui/analysis_window_gui/SettingsWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.obj
 
 # target to build an object file
-src/gui/SettingsWindow.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj
-.PHONY : src/gui/SettingsWindow.cpp.obj
+src/gui/analysis_window_gui/SettingsWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.cpp.obj
 
-src/gui/SettingsWindow.i: src/gui/SettingsWindow.cpp.i
-.PHONY : src/gui/SettingsWindow.i
+src/gui/analysis_window_gui/SettingsWindow.i: src/gui/analysis_window_gui/SettingsWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.i
 
 # target to preprocess a source file
-src/gui/SettingsWindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.i
-.PHONY : src/gui/SettingsWindow.cpp.i
+src/gui/analysis_window_gui/SettingsWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.i
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.cpp.i
 
-src/gui/SettingsWindow.s: src/gui/SettingsWindow.cpp.s
-.PHONY : src/gui/SettingsWindow.s
+src/gui/analysis_window_gui/SettingsWindow.s: src/gui/analysis_window_gui/SettingsWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.s
 
 # target to generate assembly for a file
-src/gui/SettingsWindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.s
-.PHONY : src/gui/SettingsWindow.cpp.s
+src/gui/analysis_window_gui/SettingsWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.s
+.PHONY : src/gui/analysis_window_gui/SettingsWindow.cpp.s
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.obj: src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.obj
+
+# target to build an object file
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.i: src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.i
+
+# target to preprocess a source file
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.s: src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.s
+
+# target to generate assembly for a file
+src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.obj: src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.obj
+
+# target to build an object file
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.i: src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.i
+
+# target to preprocess a source file
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.s: src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.s
+
+# target to generate assembly for a file
+src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.obj: src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.obj
+
+# target to build an object file
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.i: src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.i
+
+# target to preprocess a source file
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i
+
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.s: src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.s
+
+# target to generate assembly for a file
+src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s
+.PHONY : src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s
+
+src/gui/data_loader_window_gui/DataLoaderWindow.obj: src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.obj
+
+# target to build an object file
+src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj
+
+src/gui/data_loader_window_gui/DataLoaderWindow.i: src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.i
+
+# target to preprocess a source file
+src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i
+
+src/gui/data_loader_window_gui/DataLoaderWindow.s: src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.s
+
+# target to generate assembly for a file
+src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s
+.PHONY : src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s
 
 src/main.obj: src/main.cpp.obj
 .PHONY : src/main.obj
@@ -644,36 +668,39 @@ help:
 	@echo ... dependencies/implot/implot_items.obj
 	@echo ... dependencies/implot/implot_items.i
 	@echo ... dependencies/implot/implot_items.s
-	@echo ... src/crease_pattern_maker_gui/CreasePatternEditorCanvas.obj
-	@echo ... src/crease_pattern_maker_gui/CreasePatternEditorCanvas.i
-	@echo ... src/crease_pattern_maker_gui/CreasePatternEditorCanvas.s
-	@echo ... src/crease_pattern_maker_gui/CreasePatternMakerWindow.obj
-	@echo ... src/crease_pattern_maker_gui/CreasePatternMakerWindow.i
-	@echo ... src/crease_pattern_maker_gui/CreasePatternMakerWindow.s
-	@echo ... src/crease_pattern_maker_gui/CreasePatternSettingsPanel.obj
-	@echo ... src/crease_pattern_maker_gui/CreasePatternSettingsPanel.i
-	@echo ... src/crease_pattern_maker_gui/CreasePatternSettingsPanel.s
 	@echo ... src/dynamical_system/DynamicalSystem.obj
 	@echo ... src/dynamical_system/DynamicalSystem.i
 	@echo ... src/dynamical_system/DynamicalSystem.s
 	@echo ... src/dynamical_system/StandardMap.obj
 	@echo ... src/dynamical_system/StandardMap.i
 	@echo ... src/dynamical_system/StandardMap.s
-	@echo ... src/gui/DynamicalSystemToolWindow.obj
-	@echo ... src/gui/DynamicalSystemToolWindow.i
-	@echo ... src/gui/DynamicalSystemToolWindow.s
-	@echo ... src/gui/LogSystem.obj
-	@echo ... src/gui/LogSystem.i
-	@echo ... src/gui/LogSystem.s
-	@echo ... src/gui/ModelViewerWindow.obj
-	@echo ... src/gui/ModelViewerWindow.i
-	@echo ... src/gui/ModelViewerWindow.s
-	@echo ... src/gui/PhaseDiagramWindow.obj
-	@echo ... src/gui/PhaseDiagramWindow.i
-	@echo ... src/gui/PhaseDiagramWindow.s
-	@echo ... src/gui/SettingsWindow.obj
-	@echo ... src/gui/SettingsWindow.i
-	@echo ... src/gui/SettingsWindow.s
+	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.obj
+	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.i
+	@echo ... src/gui/analysis_window_gui/DynamicalSystemToolWindow.s
+	@echo ... src/gui/analysis_window_gui/LogSystem.obj
+	@echo ... src/gui/analysis_window_gui/LogSystem.i
+	@echo ... src/gui/analysis_window_gui/LogSystem.s
+	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.obj
+	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.i
+	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.s
+	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.obj
+	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.i
+	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.s
+	@echo ... src/gui/analysis_window_gui/SettingsWindow.obj
+	@echo ... src/gui/analysis_window_gui/SettingsWindow.i
+	@echo ... src/gui/analysis_window_gui/SettingsWindow.s
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.obj
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.i
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.s
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.obj
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.i
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.s
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.obj
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.i
+	@echo ... src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.s
+	@echo ... src/gui/data_loader_window_gui/DataLoaderWindow.obj
+	@echo ... src/gui/data_loader_window_gui/DataLoaderWindow.i
+	@echo ... src/gui/data_loader_window_gui/DataLoaderWindow.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

@@ -71,56 +71,11 @@ include CMakeFiles/ReserchAssistTool.dir/flags.make
 CMakeFiles/ReserchAssistTool.dir/codegen:
 .PHONY : CMakeFiles/ReserchAssistTool.dir/codegen
 
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp > CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp.i
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternEditorCanvas.cpp.s
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp.i
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternMakerWindow.cpp.s
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp > CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp.i
-
-CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp -o CMakeFiles\ReserchAssistTool.dir\src\crease_pattern_maker_gui\CreasePatternSettingsPanel.cpp.s
-
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\dynamical_system\DynamicalSystem.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\dynamical_system\DynamicalSystem.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\dynamical_system\DynamicalSystem.cpp
 
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.i: cmake_force
@@ -135,7 +90,7 @@ CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj: CMake
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.cpp
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\dynamical_system\StandardMap.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\dynamical_system\StandardMap.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\dynamical_system\StandardMap.cpp
 
 CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.i: cmake_force
@@ -146,86 +101,146 @@ CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.s: cmake_f
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\dynamical_system\StandardMap.cpp -o CMakeFiles\ReserchAssistTool.dir\src\dynamical_system\StandardMap.cpp.s
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/DynamicalSystemToolWindow.cpp
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\DynamicalSystemToolWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\DynamicalSystemToolWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\DynamicalSystemToolWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\DynamicalSystemToolWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\DynamicalSystemToolWindow.cpp.i
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp.i
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\DynamicalSystemToolWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\DynamicalSystemToolWindow.cpp.s
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\DynamicalSystemToolWindow.cpp.s
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/LogSystem.cpp
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\LogSystem.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\LogSystem.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\LogSystem.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\LogSystem.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\LogSystem.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\LogSystem.cpp
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\LogSystem.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\LogSystem.cpp.i
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\LogSystem.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\LogSystem.cpp.i
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\LogSystem.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\LogSystem.cpp.s
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\LogSystem.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\LogSystem.cpp.s
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/ModelViewerWindow.cpp
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\ModelViewerWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\ModelViewerWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\ModelViewerWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\ModelViewerWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\ModelViewerWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\ModelViewerWindow.cpp
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\ModelViewerWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\ModelViewerWindow.cpp.i
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\ModelViewerWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\ModelViewerWindow.cpp.i
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\ModelViewerWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\ModelViewerWindow.cpp.s
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\ModelViewerWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\ModelViewerWindow.cpp.s
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/PhaseDiagramWindow.cpp
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\PhaseDiagramWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\PhaseDiagramWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\PhaseDiagramWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\PhaseDiagramWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\PhaseDiagramWindow.cpp.i
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp.i
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\PhaseDiagramWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\PhaseDiagramWindow.cpp.s
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\PhaseDiagramWindow.cpp.s
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/SettingsWindow.cpp
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\SettingsWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\SettingsWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\SettingsWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\SettingsWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\SettingsWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\SettingsWindow.cpp
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\SettingsWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\SettingsWindow.cpp.i
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\SettingsWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\SettingsWindow.cpp.i
 
-CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\SettingsWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\SettingsWindow.cpp.s
+CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\SettingsWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\analysis_window_gui\SettingsWindow.cpp.s
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp.i
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternEditorCanvas.cpp.s
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp.i
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternMakerWindow.cpp.s
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp.i
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\crease_pattern_maker_window_gui\CreasePatternSettingsPanel.cpp.s
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.cpp
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\gui\data_loader_window_gui\DataLoaderWindow.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\gui\data_loader_window_gui\DataLoaderWindow.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\data_loader_window_gui\DataLoaderWindow.cpp
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\data_loader_window_gui\DataLoaderWindow.cpp > CMakeFiles\ReserchAssistTool.dir\src\gui\data_loader_window_gui\DataLoaderWindow.cpp.i
+
+CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\data_loader_window_gui\DataLoaderWindow.cpp -o CMakeFiles\ReserchAssistTool.dir\src\gui\data_loader_window_gui\DataLoaderWindow.cpp.s
 
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: CMakeFiles/ReserchAssistTool.dir/flags.make
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/src/main.cpp
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\src\main.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\src\main.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\src\main.cpp
 
 CMakeFiles/ReserchAssistTool.dir/src/main.cpp.i: cmake_force
@@ -240,7 +255,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj: CMakeFiles/Re
 CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj: CMakeFiles/ReserchAssistTool.dir/includes_C.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glad/src/glad.c
 CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj"
 	C:\msys64\ucrt64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\glad\src\glad.c.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\glad\src\glad.c.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\glad\src\glad.c
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.i: cmake_force
@@ -255,7 +270,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/Re
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.i: cmake_force
@@ -270,7 +285,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFil
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_draw.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_draw.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_draw.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui_draw.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.i: cmake_force
@@ -285,7 +300,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeF
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_tables.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_tables.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_tables.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui_tables.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.i: cmake_force
@@ -300,7 +315,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMake
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_widgets.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_widgets.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_widgets.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui_widgets.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.i: cmake_force
@@ -315,7 +330,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj: CMa
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_glfw.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_impl_glfw.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_impl_glfw.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui_impl_glfw.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.i: cmake_force
@@ -330,7 +345,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj: 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_opengl3.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_impl_opengl3.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\imgui\imgui_impl_opengl3.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\imgui\imgui_impl_opengl3.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.i: cmake_force
@@ -345,7 +360,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj: CMakeFiles/
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\implot\implot.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\implot\implot.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\implot\implot.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.i: cmake_force
@@ -360,7 +375,7 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj: CMake
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj: CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_items.cpp
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj: CMakeFiles/ReserchAssistTool.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj -MF CMakeFiles\ReserchAssistTool.dir\dependencies\implot\implot_items.cpp.obj.d -o CMakeFiles\ReserchAssistTool.dir\dependencies\implot\implot_items.cpp.obj -c C:\Users\kawa0\Documents\ReserchAssistTool\dependencies\implot\implot_items.cpp
 
 CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.i: cmake_force
@@ -373,16 +388,17 @@ CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.s: cmake_f
 
 # Object files for target ReserchAssistTool
 ReserchAssistTool_OBJECTS = \
-"CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj" \
 "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj" \
 "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj" \
-"CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj" \
+"CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj" \
 "CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj" \
 "CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj" \
 "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj" \
@@ -397,16 +413,17 @@ ReserchAssistTool_OBJECTS = \
 # External object files for target ReserchAssistTool
 ReserchAssistTool_EXTERNAL_OBJECTS =
 
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternEditorCanvas.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternMakerWindow.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/crease_pattern_maker_gui/CreasePatternSettingsPanel.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/DynamicalSystemToolWindow.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/LogSystem.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/ModelViewerWindow.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/PhaseDiagramWindow.cpp.obj
-ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/SettingsWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/LogSystem.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj
+ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj
@@ -423,7 +440,7 @@ ReserchAssistTool.exe: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/G
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/linkLibs.rsp
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/objects1.rsp
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Linking CXX executable ReserchAssistTool.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\kawa0\Documents\ReserchAssistTool\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Linking CXX executable ReserchAssistTool.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ReserchAssistTool.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

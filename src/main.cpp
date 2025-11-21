@@ -12,7 +12,8 @@
 // 各クラスのヘッダーをインクルード
 #include "LogSystem.h"
 #include "DynamicalSystemToolWindow.h"
-#include "crease_pattern_maker_gui/CreasePatternMakerWindow.h"
+#include "CreasePatternMakerWindow.h"
+#include "DataLoaderWindow.h"
 
 LogSystem g_LogSystem;
 DynamicalSystemToolWindow g_DynamicalSystemToolWindow;
@@ -25,6 +26,7 @@ static void glfw_error_callback(int error, const char *description)
 int main(int, char **)
 {
     CreasePatternMakerWindow crease_pattern_window;
+    DataLoaderWindow data_loader_window; // ★ DataLoaderWindow のインスタンスを作成
 
     // --- 1. GLFW とウィンドウの初期化 ---
     glfwSetErrorCallback(glfw_error_callback);
@@ -136,6 +138,7 @@ int main(int, char **)
             }
 
             // ★ ユーザー指定のウィンドウ名でドッキング ★
+            ImGui::DockBuilderDockWindow("データ読み込みウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("解析ウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("折り目作成ツール", dock_id_top);
             ImGui::DockBuilderDockWindow("出力コンソール", dock_id_bottom);
@@ -147,6 +150,12 @@ int main(int, char **)
         // ★ 各ウィンドウの描画 ★
 
         // --- 上部 ---
+        ImGui::Begin("データ読み込みウィンドウ");
+        {
+            data_loader_window.DrawContents();
+        }
+        ImGui::End();
+
         // ★ Begin の名前を DockBuilder と一致させる ★
         ImGui::Begin("解析ウィンドウ");
         {
