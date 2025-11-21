@@ -1,0 +1,149 @@
+#include "PhaseDiagramWindow.h"
+#include "implot_internal.h"
+#include "LogSystem.h"
+#include <cmath>
+#include <algorithm> // std::max のため
+
+// --- コンストラクタ ---
+PhaseDiagramWindow::PhaseDiagramWindow() : m_last_update_time(0.0) {}
+
+// ★ --- 軌道操作関数の「定義」 --- ★
+void PhaseDiagramWindow::AddStaticOrbit(const Orbit &orbit, int group_index)
+{
+    int index = group_index % NUM_COLOR_GROUPS;
+    m_static_x_data[index].insert(m_static_x_data[index].end(), orbit.x_data.begin(), orbit.x_data.end());
+    m_static_y_data[index].insert(m_static_y_data[index].end(), orbit.y_data.begin(), orbit.y_data.end());
+}
+
+void PhaseDiagramWindow::StartAnimatingOrbit(ImVec2 initial_point)
+{
+    m_animating_orbits.clear();
+    Orbit new_orbit;
+    new_orbit.initial_point = initial_point;
+    new_orbit.x_data.push_back(initial_point.x);
+    new_orbit.y_data.push_back(initial_point.y);
+    m_animating_orbits.push_back(new_orbit);
+    m_last_update_time = ImGui::GetTime();
+}
+
+void PhaseDiagramWindow::ClearAllOrbits()
+{
+    for (int i = 0; i < NUM_COLOR_GROUPS; ++i)
+    {
+        m_static_x_data[i].clear();
+        m_static_y_data[i].clear();
+    }
+    m_animating_orbits.clear();
+}
+
+// ★ --- アニメーション更新の「定義」 --- ★
+void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const DynamicalSystem *system)
+{
+    if (!system || m_animating_orbits.empty())
+        return;
+    double current_time = ImGui::GetTime();
+    if ((current_time - m_last_update_time) * 1000.0 < settings.animation_interval_ms)
+        return;
+    m_last_update_time = current_time;
+    for (auto &orbit : m_animating_orbits)
+    {
+        if (orbit.x_data.size() >= settings.max_iterations)
+            continue;
+        ImVec2 last_point = ImVec2(orbit.x_data.back(), orbit.y_data.back());
+        ImVec2 next_point = system->mapFunction(last_point, settings);
+        bool has_error = (std::isnan(next_point.x) || std::isnan(next_point.y) || std::isinf(next_point.x) || std::isinf(next_point.y));
+        if (has_error)
+        {
+            g_LogSystem.AddLog("アニメーション軌道で計算エラーが発生しました。");
+            if (settings.stop_on_error)
+            {
+                orbit.x_data.resize(settings.max_iterations);
+                continue;
+            }
+        }
+        if (!has_error || !settings.discard_on_error)
+        {
+            orbit.x_data.push_back(next_point.x);
+            orbit.y_data.push_back(next_point.y);
+        }
+    }
+}
+
+// --- メインの描画関数 ---
+std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings, const DynamicalSystem *system)
+{
+    std::optional<ImVec2> clicked_point = std::nullopt;
+
+    if (settings.current_mode == DrawMode::Click)
+    {
+        UpdateAnimations(settings, system);
+    }
+
+    ImPlotFlags flags = ImPlotFlags_NoTitle | ImPlotFlags_NoLegend;
+    if (ImPlot::BeginPlot("Phase Diagram", ImVec2(-1, -1), flags))
+    {
+        ImPlot::SetupAxes(u8"d\u2098", u8"\u03C1\u2098");
+
+        // 1. 軸の表示範囲を「常に」設定ウィンドウと同期させる
+        ImPlot::SetupAxisLimits(ImAxis_X1, settings.domain_x_min, settings.domain_x_max);
+        ImPlot::SetupAxisLimits(ImAxis_Y1, settings.domain_y_min, settings.domain_y_max);
+
+        // --- A. 静的な軌道 (グリッド描画) ---
+        for (int i = 0; i < NUM_COLOR_GROUPS; ++i)
+        {
+            if (m_static_x_data[i].empty())
+                continue;
+            ImPlot::SetNextLineStyle(ImPlot::GetColormapColor(i));
+            ImPlot::SetNextMarkerStyle(ImPlotMarker_Circle, settings.marker_size, IMPLOT_AUTO_COL, IMPLOT_AUTO, IMPLOT_AUTO_COL);
+            ImPlot::PlotScatter("StaticOrbit", m_static_x_data[i].data(), m_static_y_data[i].data(), m_static_x_data[i].size());
+        }
+
+        // --- B. アニメーション中の軌道 (クリック描画) ---
+        ImVec4 animation_color;
+        ImGui::ColorConvertHSVtoRGB(0.166f, 1.0f, 0.7f, animation_color.x, animation_color.y, animation_color.z);
+        animation_color.w = 1.0f;
+        for (const auto &orbit : m_animating_orbits)
+        {
+            if (orbit.x_data.empty())
+                continue;
+            ImPlot::SetNextMarkerStyle(ImPlotMarker_Circle, settings.marker_size, animation_color, IMPLOT_AUTO, animation_color);
+            ImPlot::PlotScatter("AnimOrbit", orbit.x_data.data(), orbit.y_data.data(), orbit.x_data.size());
+            if (orbit.x_data.size() >= 2)
+            {
+                float arrow_x[2] = {orbit.x_data[orbit.x_data.size() - 2], orbit.x_data.back()};
+                float arrow_y[2] = {orbit.y_data[orbit.y_data.size() - 2], orbit.y_data.back()};
+                ImPlot::PushStyleColor(ImPlotCol_Line, animation_color);
+                ImPlot::PlotLine("##ArrowLine", arrow_x, arrow_y, 2);
+                ImPlot::SetNextMarkerStyle(ImPlotMarker_Up, settings.marker_size * 2.5f, animation_color, IMPLOT_AUTO, animation_color);
+                ImPlot::PlotScatter("##ArrowHead", &arrow_x[1], &arrow_y[1], 1);
+                ImPlot::PopStyleColor();
+            }
+        }
+
+        // --- C. クリックモードの処理 ---
+        if (settings.current_mode == DrawMode::Click &&
+            ImPlot::IsPlotHovered() &&
+            ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+        {
+            ImPlotPoint mouse_pos = ImPlot::GetPlotMousePos(ImAxis_X1, ImAxis_Y1);
+            clicked_point = ImVec2((float)mouse_pos.x, (float)mouse_pos.y);
+        }
+
+        ImPlotRect current = ImPlot::GetPlotLimits();
+
+        // 前回と比較してズーム・パン検出
+        static ImPlotRect prev;
+        if (memcmp(&current, &prev, sizeof(ImPlotRect)) != 0)
+        {
+            settings.domain_x_min = (float)current.X.Min;
+            settings.domain_x_max = (float)current.X.Max;
+            settings.domain_y_min = (float)current.Y.Min;
+            settings.domain_y_max = (float)current.Y.Max;
+            prev = current;
+        }
+
+        ImPlot::EndPlot();
+    }
+
+    return clicked_point;
+}
