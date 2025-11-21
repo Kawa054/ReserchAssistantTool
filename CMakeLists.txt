@@ -75,6 +75,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${GLM_DIR}"
     "${IMGUI_DIR}"
     "${IMPLOT_DIR}"
+    "${CMAKE_SOURCE_DIR}/dependencies/nlohmann" # ★ nlohmann/json のパスを追加
 )
 
 # コンパイル定義の追加 (ImGuiローダー)

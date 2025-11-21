@@ -61,6 +61,7 @@ int main(int, char **)
     ImGuiIO &io = ImGui::GetIO();
     (void)io;
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    // io.IniFilename = NULL; // ★ レイアウトの保存/復元を有効に戻すため、この行を削除またはコメントアウトします
 
     ImGui::StyleColorsDark();
 
@@ -141,8 +142,8 @@ int main(int, char **)
             ImGui::DockBuilderDockWindow("データ読み込みウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("解析ウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("折り目作成ツール", dock_id_top);
-            ImGui::DockBuilderDockWindow("出力コンソール", dock_id_bottom);
             ImGui::DockBuilderDockWindow("関数グラフ", dock_id_bottom);
+            ImGui::DockBuilderDockWindow("出力コンソール", dock_id_bottom);
             ImGui::DockBuilderFinish(dockspace_id);
         }
         ImGui::End(); // DockSpace Host Window
@@ -170,27 +171,27 @@ int main(int, char **)
         ImGui::End();
 
         // --- 下部 ---
-        g_LogSystem.Draw("出力コンソール");
-
         ImGui::Begin("関数グラフ");
         {
             ImGui::Text("ここは「関数グラフ」タブの中身です。");
             static float values[90] = {};
             static int values_offset = 0;
             static double refresh_time = 0.0;
-            if (refresh_time == 0.0)
+            if (refresh_time == 0.0) // NOLINT
                 refresh_time = ImGui::GetTime();
             while (refresh_time < ImGui::GetTime())
             {
                 static float phase = 0.0f;
                 values[values_offset] = cosf(phase);
                 values_offset = (values_offset + 1) % IM_ARRAYSIZE(values);
-                phase += 0.10f;
+                phase += 0.10f; // NOLINT
                 refresh_time += 1.0f / 60.0f;
             }
             ImGui::PlotLines("sin(t)", values, IM_ARRAYSIZE(values), values_offset, NULL, -1.0f, 1.0f, ImVec2(0, 200));
         }
         ImGui::End();
+
+        g_LogSystem.Draw("出力コンソール");
 
         // --- 5. ImGuiのレンダリング ---
         ImGui::Render();

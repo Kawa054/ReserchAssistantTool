@@ -298,4 +298,5 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/OrigamiData.h
