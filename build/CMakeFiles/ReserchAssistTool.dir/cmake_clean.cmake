@@ -23,6 +23,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.obj.d"
   "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj"
   "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj.d"
+  "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj"
+  "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj.d"
   "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj"
   "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj.d"
   "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj"

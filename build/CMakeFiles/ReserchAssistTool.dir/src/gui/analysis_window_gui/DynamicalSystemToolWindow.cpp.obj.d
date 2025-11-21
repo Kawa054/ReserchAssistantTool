@@ -288,4 +288,5 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/movrsintrin.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxmovrsintrin.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/OrigamiMap.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h

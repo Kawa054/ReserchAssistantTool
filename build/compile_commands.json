@@ -19,6 +19,12 @@
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\OrigamiMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\OrigamiMap.cpp",
+  "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/OrigamiMap.cpp",
+  "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj"
+},
+{
+  "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\StandardMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\StandardMap.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj"

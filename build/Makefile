@@ -416,6 +416,30 @@ src/dynamical_system/DynamicalSystem.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.s
 .PHONY : src/dynamical_system/DynamicalSystem.cpp.s
 
+src/dynamical_system/OrigamiMap.obj: src/dynamical_system/OrigamiMap.cpp.obj
+.PHONY : src/dynamical_system/OrigamiMap.obj
+
+# target to build an object file
+src/dynamical_system/OrigamiMap.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj
+.PHONY : src/dynamical_system/OrigamiMap.cpp.obj
+
+src/dynamical_system/OrigamiMap.i: src/dynamical_system/OrigamiMap.cpp.i
+.PHONY : src/dynamical_system/OrigamiMap.i
+
+# target to preprocess a source file
+src/dynamical_system/OrigamiMap.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.i
+.PHONY : src/dynamical_system/OrigamiMap.cpp.i
+
+src/dynamical_system/OrigamiMap.s: src/dynamical_system/OrigamiMap.cpp.s
+.PHONY : src/dynamical_system/OrigamiMap.s
+
+# target to generate assembly for a file
+src/dynamical_system/OrigamiMap.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.s
+.PHONY : src/dynamical_system/OrigamiMap.cpp.s
+
 src/dynamical_system/StandardMap.obj: src/dynamical_system/StandardMap.cpp.obj
 .PHONY : src/dynamical_system/StandardMap.obj
 
@@ -701,6 +725,9 @@ help:
 	@echo ... src/dynamical_system/DynamicalSystem.obj
 	@echo ... src/dynamical_system/DynamicalSystem.i
 	@echo ... src/dynamical_system/DynamicalSystem.s
+	@echo ... src/dynamical_system/OrigamiMap.obj
+	@echo ... src/dynamical_system/OrigamiMap.i
+	@echo ... src/dynamical_system/OrigamiMap.s
 	@echo ... src/dynamical_system/StandardMap.obj
 	@echo ... src/dynamical_system/StandardMap.i
 	@echo ... src/dynamical_system/StandardMap.s

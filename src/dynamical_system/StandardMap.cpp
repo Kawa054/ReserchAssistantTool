@@ -14,7 +14,7 @@ StandardMap::~StandardMap() {}
 
 ImVec2 StandardMap::mapFunction(const ImVec2 &point, const DiagramSettings &settings) const
 {
-    const float K = settings.param_d;
+    const float K = settings.param_N;
 
     const float theta_current = point.x;
     const float p_current = point.y;

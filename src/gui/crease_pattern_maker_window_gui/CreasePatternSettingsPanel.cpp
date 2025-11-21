@@ -84,6 +84,8 @@ void CreasePatternSettingsPanel::SyncFromManager()
         if (i < data.sigma.size())
             m_l_is_valley[i] = (data.sigma[i] == "V");
     }
+    // ★ ロードした値を新しいデフォルト値として設定する
+    UpdateDefaultValues();
 }
 
 // ★ UIの変更をマネージャへ送る
@@ -114,6 +116,18 @@ void CreasePatternSettingsPanel::ApplyToManager()
     }
 
     m_manager->UpdateData(data);
+}
+
+/**
+ * @brief 現在の値をデフォルト値として保存する
+ */
+void CreasePatternSettingsPanel::UpdateDefaultValues()
+{
+    m_default_s = m_s;
+    m_default_n = m_n;
+    m_default_l_params = m_l_params;
+    m_default_g_checks = m_g_checks;
+    m_default_l_is_valley = m_l_is_valley;
 }
 
 void CreasePatternSettingsPanel::export_to_json(const std::string &filename)

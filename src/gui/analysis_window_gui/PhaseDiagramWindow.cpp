@@ -79,10 +79,17 @@ std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings
         UpdateAnimations(settings, system);
     }
 
+    // 右ドラッグによるズーム機能の有効/無効を切り替える
     ImPlotFlags flags = ImPlotFlags_NoTitle | ImPlotFlags_NoLegend;
+    if (!settings.enable_zoom_by_drag)
+    {
+        // チェックボックスがオフの場合、ボックス選択（右ドラッグズーム）を無効にする
+        flags |= ImPlotFlags_NoBoxSelect;
+    }
+
     if (ImPlot::BeginPlot("Phase Diagram", ImVec2(-1, -1), flags))
     {
-        ImPlot::SetupAxes(u8"d\u2098", u8"\u03C1\u2098");
+        ImPlot::SetupAxes(u8"d_m", u8"\u03C1_m");
 
         // 1. 軸の表示範囲を「常に」設定ウィンドウと同期させる
         ImPlot::SetupAxisLimits(ImAxis_X1, settings.domain_x_min, settings.domain_x_max);
@@ -110,13 +117,22 @@ std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings
             ImPlot::PlotScatter("AnimOrbit", orbit.x_data.data(), orbit.y_data.data(), orbit.x_data.size());
             if (orbit.x_data.size() >= 2)
             {
-                float arrow_x[2] = {orbit.x_data[orbit.x_data.size() - 2], orbit.x_data.back()};
-                float arrow_y[2] = {orbit.y_data[orbit.y_data.size() - 2], orbit.y_data.back()};
-                ImPlot::PushStyleColor(ImPlotCol_Line, animation_color);
-                ImPlot::PlotLine("##ArrowLine", arrow_x, arrow_y, 2);
-                ImPlot::SetNextMarkerStyle(ImPlotMarker_Up, settings.marker_size * 2.5f, animation_color, IMPLOT_AUTO, animation_color);
-                ImPlot::PlotScatter("##ArrowHead", &arrow_x[1], &arrow_y[1], 1);
-                ImPlot::PopStyleColor();
+                // ★ 最後の2点が異なる場合のみ矢印を描画する (固定点でのエラー回避)
+                const float p1x = orbit.x_data[orbit.x_data.size() - 2];
+                const float p1y = orbit.y_data[orbit.y_data.size() - 2];
+                const float p2x = orbit.x_data.back();
+                const float p2y = orbit.y_data.back();
+
+                if (std::abs(p1x - p2x) > 1e-6 || std::abs(p1y - p2y) > 1e-6)
+                {
+                    float arrow_x[2] = {p1x, p2x};
+                    float arrow_y[2] = {p1y, p2y};
+                    ImPlot::PushStyleColor(ImPlotCol_Line, animation_color);
+                    ImPlot::PlotLine("##ArrowLine", arrow_x, arrow_y, 2);
+                    ImPlot::SetNextMarkerStyle(ImPlotMarker_Up, settings.marker_size * 2.5f, animation_color, IMPLOT_AUTO, animation_color);
+                    ImPlot::PlotScatter("##ArrowHead", &arrow_x[1], &arrow_y[1], 1);
+                    ImPlot::PopStyleColor();
+                }
             }
         }
 

@@ -70,7 +70,8 @@ private:
     // ★ 追加: データマネージャへのポインタ
     OrigamiDataManager *m_manager;
 
-    // ★ 追加: マネージャとの同期関数
+    // ★ 追加: マネージャとの同期・更新関数
     void SyncFromManager();
     void ApplyToManager();
+    void UpdateDefaultValues();
 };
