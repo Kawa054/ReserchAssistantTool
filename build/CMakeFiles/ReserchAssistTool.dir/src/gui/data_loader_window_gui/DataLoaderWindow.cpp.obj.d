@@ -112,7 +112,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
- C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\data_loader_window_gui\OrigamiData.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/msys64/ucrt64/include/windows.h C:/msys64/ucrt64/include/sdkddkver.h \
  C:/msys64/ucrt64/include/excpt.h C:/msys64/ucrt64/include/windef.h \
  C:/msys64/ucrt64/include/winapifamily.h \
@@ -524,4 +524,4 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow
  C:/msys64/ucrt64/include/c++/15.2.0/any \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/detail/macro_unscope.hpp \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/nlohmann/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/LogSystem.h
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h

@@ -1,30 +1,40 @@
 #include "DynamicalSystemToolWindow.h"
 #include "imgui_internal.h"
-#include "StandardMap.h"
+#include "StandardMap.h" // 不要なら削除
+#include "OrigamiMap.h"  // ★ 追加: OrigamiMap を使う
 #include "LogSystem.h"
 
-// コンストラクタ: m_settings の初期化をここで行う
-DynamicalSystemToolWindow::DynamicalSystemToolWindow()
+// コンストラクタ
+DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager)
+    : m_manager(manager)
 {
-    // ★ SettingsWindow から初期化ロジックを移動
-    m_settings.domain_x_min = 0.0f;
-    m_settings.domain_x_max = 6.28f; // 2*PI
-    m_settings.domain_y_min = 0.0f;
-    m_settings.domain_y_max = 6.28f; // 2*PI
-    m_settings.marker_size = 2.0f;
-    m_settings.param_d = 0.97f;
-    m_settings.param_n = 10;
-    m_settings.max_iterations = 200;
-    m_settings.stop_on_error = true;
-    m_settings.discard_on_error = false;
-    m_settings.animation_interval_ms = 200.0f;
-    m_settings.current_mode = DrawMode::Grid;
-    m_settings.grid_divisions_x = 10;
-    m_settings.grid_divisions_y = 10;
+    // 設定の初期値 (StandardMap用だったものは適宜変更)
+    m_settings.domain_x_min = 0.100f; // Pythonコードの d_min に合わせる
+    m_settings.domain_x_max = 0.800f; // Pythonコードの d_max に合わせる
+    m_settings.domain_y_min = -3.14f; // -PI
+    m_settings.domain_y_max = 3.14f;  // +PI
 
-    // 力学系を初期化
-    m_system = std::make_unique<StandardMap>();
-    g_LogSystem.AddLog("StandardMap システムを初期化しました。");
+    m_settings.marker_size = 1.0f;
+    // m_settings.param_n などは OrigamiData 側が優先されますが、
+    // UI上の表示整合性のために合わせておくと良いです。
+    // ★ DataManagerから現在のNの値を取得して、UIの初期値として設定します。
+    const OrigamiData &initial_data = m_manager->GetData();
+    m_settings.param_N = static_cast<float>(initial_data.N);
+
+    m_settings.max_iterations = 200; // Pythonコードの iterations に合わせる
+    m_settings.stop_on_error = true;
+    m_settings.discard_on_error = true; // 途中でNaNになったら描画しない設定
+
+    m_settings.animation_interval_ms = 60.0f;
+    m_settings.current_mode = DrawMode::Grid;
+    m_settings.grid_divisions_x = 15;
+    m_settings.grid_divisions_y = 15;
+
+    // ★ 力学系の実体を StandardMap から OrigamiMap に変更
+    // マネージャを渡して初期化します
+    m_system = std::make_unique<OrigamiMap>(m_manager);
+
+    g_LogSystem.AddLog("OrigamiMap システムを初期化しました。");
 }
 
 void DynamicalSystemToolWindow::DrawContents()
@@ -37,32 +47,32 @@ void DynamicalSystemToolWindow::DrawContents()
         ImGui::TableSetupColumn("3DModelView", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableNextRow();
 
-        // --- 1列目 (Settings) ---
         ImGui::TableSetColumnIndex(0);
         ImGui::BeginChild("ParametersChild", ImVec2(0, 0), true);
-        // ★ m_settings を参照で渡す
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
-        // --- 2列目 (Phase Diagram) ---
         ImGui::TableSetColumnIndex(1);
-        // ★ m_settings を参照で渡す
         std::optional<ImVec2> plot_clicked_point = m_phaseDiagramWindow.DrawContents(m_settings, m_system.get());
 
-        // --- 3列目 (3D Model Viewer) ---
         ImGui::TableSetColumnIndex(2);
         ImGui::BeginChild("3DModelChild", ImVec2(0, 0), true);
-        // ★ m_settings を const参照で渡す
         m_modelViewerWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
         ImGui::EndTable();
 
-        // === イベントの処理 ===
         switch (action)
         {
         case SettingsAction::RunGrid:
-            RunGridSimulation(m_settings); // ★ メンバー変数を渡す
+        {
+            // ★ UIで設定されたNの値をDataManagerに反映させる
+            OrigamiData data = m_manager->GetData();
+            data.N = static_cast<int>(m_settings.param_N); // floatからintにキャスト
+            m_manager->UpdateData(data);
+            g_LogSystem.AddLog("シミュレーションのモジュール数を %d に設定しました。", data.N);
+        }
+            RunGridSimulation(m_settings);
             break;
         case SettingsAction::ClearGrid:
             m_phaseDiagramWindow.ClearAllOrbits();
@@ -80,8 +90,7 @@ void DynamicalSystemToolWindow::DrawContents()
     }
 }
 
-// ★ --- ヘルパー関数の「定義」 (これが無いとエラーになる) --- ★
-
+// (ヘルパー関数は変更なし)
 void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &settings)
 {
     if (!m_system)

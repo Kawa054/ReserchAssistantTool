@@ -2,21 +2,22 @@
 #include "imgui_internal.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-#include "implot.h" // ★ ImPlot をインクルード
+#include "implot.h"
 #include <stdio.h>
 
-// OpenGLローダー (Gladなど)
+// OpenGLローダー
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
-// 各クラスのヘッダーをインクルード
+// 各クラスのヘッダー
 #include "LogSystem.h"
 #include "DynamicalSystemToolWindow.h"
 #include "CreasePatternMakerWindow.h"
 #include "DataLoaderWindow.h"
+#include "OrigamiDataManager.h" // ★ 追加: データマネージャのヘッダー
 
 LogSystem g_LogSystem;
-DynamicalSystemToolWindow g_DynamicalSystemToolWindow;
+// DynamicalSystemToolWindow g_DynamicalSystemToolWindow; // ★ 削除: グローバル変数を廃止し、main内に移動します
 
 static void glfw_error_callback(int error, const char *description)
 {
@@ -25,8 +26,17 @@ static void glfw_error_callback(int error, const char *description)
 
 int main(int, char **)
 {
-    CreasePatternMakerWindow crease_pattern_window;
-    DataLoaderWindow data_loader_window; // ★ DataLoaderWindow のインスタンスを作成
+    // --- ★ データ共有マネージャの作成 ---
+    // これがシステム全体で唯一のデータの実体となります
+    OrigamiDataManager sharedDataManager;
+
+    // --- ★ 各ウィンドウのインスタンス化 ---
+    // コンストラクタ経由でマネージャのポインタを渡します
+    CreasePatternMakerWindow crease_pattern_window(&sharedDataManager);
+    DataLoaderWindow data_loader_window(&sharedDataManager);
+
+    // グローバルからローカル変数に変更しました。名前も変数規則に合わせて変更しています。
+    DynamicalSystemToolWindow dynamical_system_window(&sharedDataManager);
 
     // --- 1. GLFW とウィンドウの初期化 ---
     glfwSetErrorCallback(glfw_error_callback);
@@ -39,7 +49,6 @@ int main(int, char **)
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
-    // ★ ユーザー指定の 1600x900, "解析ツール" に設定 ★
     GLFWwindow *window = glfwCreateWindow(1600, 900, "解析ツール", NULL, NULL);
     if (window == NULL)
         return 1;
@@ -56,38 +65,37 @@ int main(int, char **)
     // --- 3. ImGui と ImPlot の初期化 ---
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
-    ImPlot::CreateContext(); // ★ ImPlot のコンテキストを作成 ★
+    ImPlot::CreateContext();
 
     ImGuiIO &io = ImGui::GetIO();
     (void)io;
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    // io.IniFilename = NULL; // ★ レイアウトの保存/復元を有効に戻すため、この行を削除またはコメントアウトします
+    // io.IniFilename = NULL;
 
     ImGui::StyleColorsDark();
 
-    // ★ 日本語フォントのロード ★
+    // フォント設定
     const char *font_path = "C:\\Windows\\Fonts\\meiryo.ttc";
     float font_size = 18.0f;
     static const ImWchar ranges[] = {
         0x0020,
-        0x007E, // Basic Latin (ASCII)
+        0x007E,
         0x0370,
-        0x03FF, // ★ ギリシャ文字 (ρ は 0x03C1)
+        0x03FF,
         0x2070,
-        0x209F, // ★ 添え字 (m は 0x2098)
+        0x209F,
         0x3000,
-        0x30FF, // CJK Symbols (句読点など)
+        0x30FF,
         0x3040,
-        0x309F, // Hiragana (ひらがな)
+        0x309F,
         0x30A0,
-        0x30FF, // Katakana (カタカナ)
+        0x30FF,
         0x4E00,
-        0x9FFF, // CJK Unified Ideographs (漢字)
-        0,      // 範囲の終端
+        0x9FFF,
+        0,
     };
     io.Fonts->AddFontFromFileTTF(font_path, font_size, NULL, ranges);
 
-    // バックエンドの初期化
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init(glsl_version);
 
@@ -102,7 +110,7 @@ int main(int, char **)
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        // ★ ドッキングレイアウトの構築 ★
+        // ドッキングスペースの構築
         ImGuiViewport *viewport = ImGui::GetMainViewport();
         ImGui::SetNextWindowPos(viewport->WorkPos);
         ImGui::SetNextWindowSize(viewport->WorkSize);
@@ -117,7 +125,6 @@ int main(int, char **)
         ImGuiID dockspace_id = ImGui::GetID("MyDockSpace");
         ImGui::DockSpace(dockspace_id, ImVec2(0.0f, 0.0f), ImGuiDockNodeFlags_None);
 
-        // ★ 初回レイアウト定義 (ユーザー指定の 0.64f 分割) ★
         static bool first_time = true;
         if (first_time)
         {
@@ -138,7 +145,6 @@ int main(int, char **)
                 bottom_node->LocalFlags |= ImGuiDockNodeFlags_NoResizeY;
             }
 
-            // ★ ユーザー指定のウィンドウ名でドッキング ★
             ImGui::DockBuilderDockWindow("データ読み込みウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("解析ウィンドウ", dock_id_top);
             ImGui::DockBuilderDockWindow("折り目作成ツール", dock_id_top);
@@ -146,21 +152,20 @@ int main(int, char **)
             ImGui::DockBuilderDockWindow("出力コンソール", dock_id_bottom);
             ImGui::DockBuilderFinish(dockspace_id);
         }
-        ImGui::End(); // DockSpace Host Window
+        ImGui::End();
 
-        // ★ 各ウィンドウの描画 ★
+        // --- ウィンドウ描画 ---
 
-        // --- 上部 ---
         ImGui::Begin("データ読み込みウィンドウ");
         {
             data_loader_window.DrawContents();
         }
         ImGui::End();
 
-        // ★ Begin の名前を DockBuilder と一致させる ★
         ImGui::Begin("解析ウィンドウ");
         {
-            g_DynamicalSystemToolWindow.DrawContents();
+            // ★ グローバル変数ではなくローカル変数を使用
+            dynamical_system_window.DrawContents();
         }
         ImGui::End();
 
@@ -170,21 +175,20 @@ int main(int, char **)
         }
         ImGui::End();
 
-        // --- 下部 ---
         ImGui::Begin("関数グラフ");
         {
             ImGui::Text("ここは「関数グラフ」タブの中身です。");
             static float values[90] = {};
             static int values_offset = 0;
             static double refresh_time = 0.0;
-            if (refresh_time == 0.0) // NOLINT
+            if (refresh_time == 0.0)
                 refresh_time = ImGui::GetTime();
             while (refresh_time < ImGui::GetTime())
             {
                 static float phase = 0.0f;
                 values[values_offset] = cosf(phase);
                 values_offset = (values_offset + 1) % IM_ARRAYSIZE(values);
-                phase += 0.10f; // NOLINT
+                phase += 0.10f;
                 refresh_time += 1.0f / 60.0f;
             }
             ImGui::PlotLines("sin(t)", values, IM_ARRAYSIZE(values), values_offset, NULL, -1.0f, 1.0f, ImVec2(0, 200));
@@ -193,7 +197,7 @@ int main(int, char **)
 
         g_LogSystem.Draw("出力コンソール");
 
-        // --- 5. ImGuiのレンダリング ---
+        // --- 5. レンダリング ---
         ImGui::Render();
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
@@ -205,7 +209,7 @@ int main(int, char **)
     }
 
     // --- 6. クリーンアップ ---
-    ImPlot::DestroyContext(); // ★ ImPlot のコンテキストを破棄 ★
+    ImPlot::DestroyContext();
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();

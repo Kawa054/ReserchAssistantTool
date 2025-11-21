@@ -6,27 +6,27 @@
 #include "PhaseDiagramWindow.h"
 #include "ModelViewerWindow.h"
 #include "DynamicalSystem.h"
+#include "OrigamiDataManager.h" // ★ 追加
 
 class DynamicalSystemToolWindow
 {
 private:
-    // ★ 唯一の設定情報 (Single source of truth)
     DiagramSettings m_settings;
 
-    // ★ ウィンドウクラス (m_settings を持たない)
     SettingsWindow m_settingsWindow;
     PhaseDiagramWindow m_phaseDiagramWindow;
     ModelViewerWindow m_modelViewerWindow;
 
     std::unique_ptr<DynamicalSystem> m_system;
 
-    // ヘルパー関数
+    // ★ マネージャへのポインタ
+    OrigamiDataManager *m_manager;
+
     void RunGridSimulation(const DiagramSettings &settings);
     void StartClickAnimation(ImVec2 initial_point);
 
 public:
-    DynamicalSystemToolWindow(); // ★ コンストラクタで m_settings を初期化
+    // ★ コンストラクタ変更
+    DynamicalSystemToolWindow(OrigamiDataManager *manager);
     void DrawContents();
 };
-
-extern DynamicalSystemToolWindow g_DynamicalSystemToolWindow;

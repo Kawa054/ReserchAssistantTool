@@ -1,13 +1,15 @@
 #include "DataLoaderWindow.h"
 #include "imgui.h"   // ImGuiの機能を使うためにインクルード
-#include <windows.h> // Windows APIを使うためにインクルード
+#include <windows.h> // Windows APIを使うためにインクルード (ファイルダイアログ用)
 
 // JSONとファイル読み込み用
 #include <fstream>
 #include <nlohmann/json.hpp>
 #include "LogSystem.h" // 出力コンソールにログを出すためにインクルード
 
-DataLoaderWindow::DataLoaderWindow()
+// ★ コンストラクタ: マネージャを受け取り、メンバ変数に保存する
+DataLoaderWindow::DataLoaderWindow(OrigamiDataManager *manager)
+    : m_manager(manager)
 {
     // ファイルパスのバッファを初期化
     memset(m_filePathBuffer, 0, sizeof(m_filePathBuffer));
@@ -47,17 +49,17 @@ void DataLoaderWindow::DrawIntroductionTab()
     if (ImGui::CollapsingHeader("データ読み込みウィンドウ"))
     {
         ImGui::Indent();  // テキストを少しインデントして見やすくする
-        ImGui::Spacing(); // ★ ヘッダーと最初のテキストの間に余白を追加
+        ImGui::Spacing(); // ヘッダーと最初のテキストの間に余白を追加
         ImGui::TextWrapped("「データロード」タブから、解析対象となる折り紙の構造を定義したJSONファイルを読み込みます。");
         ImGui::Spacing();
         ImGui::BulletText("「...」ボタンを押してファイルを選択してください。");
         ImGui::BulletText("ファイルパスが設定されたら、「ロード」ボタンを押してデータを読み込みます。");
         ImGui::BulletText("読み込みの成否は下部の「出力コンソール」に表示されます。");
-        ImGui::Spacing(); // ★ 最後のテキストとUnindentの間に余白を追加
+        ImGui::Spacing(); // 最後のテキストとUnindentの間に余白を追加
         ImGui::Unindent();
     }
 
-    ImGui::Spacing(); // ★ ヘッダー同士の間に余白を追加
+    ImGui::Spacing(); // ヘッダー同士の間に余白を追加
 
     if (ImGui::CollapsingHeader("解析ウィンドウ"))
     {
@@ -68,7 +70,7 @@ void DataLoaderWindow::DrawIntroductionTab()
         ImGui::Unindent();
     }
 
-    ImGui::Spacing(); // ★ ヘッダー同士の間に余白を追加
+    ImGui::Spacing(); // ヘッダー同士の間に余白を追加
 
     if (ImGui::CollapsingHeader("折り目作成ツール"))
     {
@@ -93,9 +95,9 @@ void DataLoaderWindow::DrawDataLoaderTab()
     ImGui::Separator();
     ImGui::Spacing();
 
-    ImGui::PushItemWidth(400.0f); // ★ 入力欄の幅を400ピクセルに固定
+    ImGui::PushItemWidth(400.0f); // 入力欄の幅を400ピクセルに固定
     ImGui::InputText("ファイルパス", m_filePathBuffer, sizeof(m_filePathBuffer));
-    ImGui::PopItemWidth(); // ★ 幅の指定を元に戻す
+    ImGui::PopItemWidth(); // 幅の指定を元に戻す
     ImGui::SameLine();
     if (ImGui::Button("...##OpenFile"))
     {
@@ -113,7 +115,7 @@ void DataLoaderWindow::DrawDataLoaderTab()
         ofn.lpstrFileTitle = NULL;
         ofn.nMaxFileTitle = 0;
         ofn.lpstrInitialDir = NULL;
-        ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR; // ★ カレントディレクトリを変更しないフラグを追加
+        ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR; // カレントディレクトリを変更しないフラグを追加
 
         if (GetOpenFileNameA(&ofn) == TRUE)
         {
@@ -155,14 +157,20 @@ void DataLoaderWindow::DrawDataLoaderTab()
             m_origamiData.l_L = j["data"]["l_L"].get<std::vector<double>>();
             m_origamiData.l_M = j["data"]["l_M"].get<std::vector<double>>();
             m_origamiData.l_R = j["data"]["l_R"].get<std::vector<double>>();
-            m_origamiData.loaded = true;
+            m_origamiData.isLoaded = true; // 読み込み成功フラグを立てる
 
-            g_LogSystem.AddLog("[成功] ファイルをロードしました: %s", m_filePathBuffer);
+            // ★ ここが重要: 読み込んだデータをデータ共有マネージャに渡す
+            if (m_manager)
+            {
+                m_manager->SetData(m_origamiData);
+            }
+
+            g_LogSystem.AddLog("[成功] ファイルをロードし、システム全体に反映しました: %s", m_filePathBuffer);
         }
         catch (const nlohmann::json::exception &e)
         {
             g_LogSystem.AddLog("[エラー] JSONのパースに失敗しました: %s", e.what());
-            m_origamiData.loaded = false;
+            m_origamiData.isLoaded = false;
         }
     }
     ImGui::Spacing();

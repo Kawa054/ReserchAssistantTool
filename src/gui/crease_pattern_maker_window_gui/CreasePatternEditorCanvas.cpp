@@ -17,7 +17,7 @@ float CreasePatternEditorCanvas::dist(Point p1, Point p2)
 // コンストラクタ
 CreasePatternEditorCanvas::CreasePatternEditorCanvas()
     : m_settings_panel(nullptr),
-      m_offset(0, 0), m_zoom(50.0f),
+      m_offset(-300, 0), m_zoom(300.0f),
       m_canvas_pos(0, 0), m_canvas_size(0, 0),
       m_selected_point_idx(-1)
 {

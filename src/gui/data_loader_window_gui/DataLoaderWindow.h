@@ -3,26 +3,25 @@
 #include "imgui.h"
 #include <string>
 #include <vector>
-#include "OrigamiData.h" // ★ OrigamiData構造体をインクルード
+#include "OrigamiDataManager.h" // ★ Managerヘッダー
 
 class DataLoaderWindow
 {
 public:
-    DataLoaderWindow();
+    // ★ コンストラクタ変更
+    DataLoaderWindow(OrigamiDataManager *manager);
 
-    // ウィンドウの中身を描画する
     void DrawContents();
 
 private:
-    // 「使い方」タブを描画する
     void DrawIntroductionTab();
-
-    // 「データロード」タブを描画する
     void DrawDataLoaderTab();
 
-    // ファイルパスを保持するバッファ
     char m_filePathBuffer[256];
 
-    // ロードしたデータを保持する
+    // 内部保持用データ（必要に応じてManagerと同期）
     OrigamiData m_origamiData;
+
+    // ★ Managerへのポインタ
+    OrigamiDataManager *m_manager;
 };

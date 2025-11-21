@@ -52,7 +52,8 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     ImGui::Separator();
 
     ImGui::Text("パラメータ初期設定");
-    ImGui::SliderFloat("パラメータ d (K)", &settings.param_d, 0.0f, 4.0f);
+    // スライダーから浮動小数点数入力に変更し、ラベルをNに対応させる
+    ImGui::InputFloat("モジュール数 N", &settings.param_N, 0.01f, 0.1f, "%.2f");
     ImGui::InputInt("イテレーション数", &settings.max_iterations, 100);
     ImGui::Separator();
 
@@ -61,6 +62,9 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     ImGui::InputFloat2("X 範囲", &settings.domain_x_min);
     ImGui::InputFloat2("Y 範囲", &settings.domain_y_min);
     ImGui::SliderFloat("マーカーサイズ", &settings.marker_size, 0.1f, 5.0f, "%.1f px");
+
+    // ★ 右ドラッグによるズーム機能のオン/オフ用チェックボックスを追加
+    ImGui::Checkbox("右ドラッグでズーム", &settings.enable_zoom_by_drag);
     ImGui::Separator();
 
     ImGui::Text("計算ルール");

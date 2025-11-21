@@ -66,6 +66,7 @@ add_executable(${PROJECT_NAME}
 # インクルードディレクトリ
 target_include_directories(${PROJECT_NAME} PRIVATE
     "src" # src フォルダもインクルードパスに追加
+    "src/common"
     "src/dynamical_system"
     "src/gui/data_loader_window_gui"
     "src/gui/analysis_window_gui"
