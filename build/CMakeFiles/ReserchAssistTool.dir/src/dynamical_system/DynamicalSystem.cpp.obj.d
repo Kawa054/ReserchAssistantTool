@@ -82,7 +82,7 @@ CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
  C:/msys64/ucrt64/include/c++/15.2.0/tuple \
- C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/SettingsWindow.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \
  C:/msys64/ucrt64/include/math.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/specfun.h \
