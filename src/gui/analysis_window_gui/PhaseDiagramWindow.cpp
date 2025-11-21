@@ -58,6 +58,7 @@ void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const
             if (settings.stop_on_error)
             {
                 orbit.x_data.resize(settings.max_iterations);
+                orbit.y_data.resize(settings.max_iterations);
                 continue;
             }
         }
