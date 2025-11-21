@@ -1,7 +1,18 @@
 #include "CreasePatternSettingsPanel.h"
 #include "imgui.h"
-#include <cstdio> // sprintf のために追加
-#include <cmath>  // sqrt のために追加
+#include <cstdio>  // sprintf のために追加
+#include <cmath>   // sqrt のために追加
+#include <fstream> // ファイル書き出しのため
+#include <iomanip> // JSONの整形出力 (std::setw) のため
+// nlohmann/jsonライブラリをインクルードします。パスは適宜調整してください。
+#include "nlohmann/json.hpp"
+
+// Windowsファイルダイアログ用
+#include <windows.h>
+#include <GLFW/glfw3.h>
+#define GLFW_EXPOSE_NATIVE_WIN32
+#include <GLFW/glfw3native.h>
+#include "imgui_internal.h" // ImGuiViewport のために追加
 
 // コンストラクタ
 CreasePatternSettingsPanel::CreasePatternSettingsPanel()
@@ -9,6 +20,28 @@ CreasePatternSettingsPanel::CreasePatternSettingsPanel()
       m_s(1.0),
       m_auto_apply(true) // デフォルトは自動反映です
 {
+    // --- デフォルト値を設定 ---
+    m_default_s = 1.0;
+    m_default_n = 3;
+    m_default_l_params.resize(m_default_n);
+    m_default_g_checks.resize(m_default_n, false);
+    m_default_l_is_valley.resize(m_default_n, false);
+
+    // (l0,L, l0,M, l0,R) = (1, 0.620284, 1)
+    m_default_l_params[0].l = 1.0;
+    m_default_l_params[0].m = 0.620284;
+    m_default_l_params[0].r = 1.0;
+
+    // (l1,L, l1,M, l1,R) = (1, sqrt(2), 1)
+    m_default_l_params[1].l = 1.0;
+    m_default_l_params[1].m = sqrt(2.0);
+    m_default_l_params[1].r = 1.0;
+
+    // (l2,L, l2,M, l2,R) = (0.712417, 0.620284, 0.712417)
+    m_default_l_params[2].l = 0.712417;
+    m_default_l_params[2].m = 0.620284;
+    m_default_l_params[2].r = 0.712417;
+
     reset_to_default();
 }
 
@@ -17,30 +50,58 @@ CreasePatternSettingsPanel::CreasePatternSettingsPanel()
  */
 void CreasePatternSettingsPanel::reset_to_default()
 {
-    m_s = 1.0;
-    m_n = 3;
-    m_l_params.clear();
-    m_g_checks.clear();
-    m_l_is_valley.clear();
-    m_l_params.resize(m_n);
-    m_g_checks.resize(m_n, false);
-    m_l_is_valley.resize(m_n, false); // 全て山折り(M)で初期化
+    m_s = m_default_s;
+    m_n = m_default_n;
+    m_l_params = m_default_l_params;
+    m_g_checks = m_default_g_checks;
+    m_l_is_valley = m_default_l_is_valley;
+}
 
-    // ご指定のパラメータを設定
-    // (l0,L, l0,M, l0,R) = (1, 0.620284, 1)
-    m_l_params[0].l = 1.0;
-    m_l_params[0].m = 0.620284;
-    m_l_params[0].r = 1.0;
+/**
+ * @brief 現在の設定をJSON形式でファイルにエクスポートする
+ */
+void CreasePatternSettingsPanel::export_to_json(const std::string &filename)
+{
+    nlohmann::ordered_json j;
 
-    // (l1,L, l1,M, l1,R) = (1, sqrt(2), 1)
-    m_l_params[1].l = 1.0;
-    m_l_params[1].m = sqrt(2.0);
-    m_l_params[1].r = 1.0;
+    // metadata
+    j["metadata"]["description"] = "Origami Tessellation Simulation Data";
 
-    // (l2,L, l2,M, l2,R) = (0.712417, 0.620284, 0.712417)
-    m_l_params[2].l = 0.712417;
-    m_l_params[2].m = 0.620284;
-    m_l_params[2].r = 0.712417;
+    // parameters
+    // Nは現在UIにないため、固定値として12を設定します。
+    j["parameters"]["n"] = m_n;
+    j["parameters"]["s"] = m_s;
+    j["parameters"]["N"] = 12;
+
+    // data
+    std::vector<int> k_data; // g_frag に対応
+    std::vector<std::string> sigma_data;
+    std::vector<double> l_L_data, l_M_data, l_R_data;
+
+    for (int i = 0; i < m_n; ++i)
+    {
+        // k: g_checks (bool) を 0/1 (int) に変換
+        k_data.push_back(m_g_checks[i] ? 1 : 0);
+
+        // sigma: m_l_is_valley (bool) を "M"/"V" (string) に変換
+        sigma_data.push_back(m_l_is_valley[i] ? "V" : "M");
+
+        // lパラメータ
+        l_L_data.push_back(m_l_params[i].l);
+        l_M_data.push_back(m_l_params[i].m);
+        l_R_data.push_back(m_l_params[i].r);
+    }
+
+    // data1_default_origami.json の順番に合わせる
+    j["data"]["k"] = k_data;
+    j["data"]["sigma"] = sigma_data;
+    j["data"]["l_L"] = l_L_data;
+    j["data"]["l_M"] = l_M_data;
+    j["data"]["l_R"] = l_R_data;
+
+    // ファイルに書き出し
+    std::ofstream ofs(filename);
+    ofs << std::setw(4) << j << std::endl;
 }
 
 // --- UI 描画関数 ---
@@ -72,6 +133,35 @@ SettingsChangeType CreasePatternSettingsPanel::draw()
         }
     }
     ImGui::Spacing();
+
+    // --- エクスポートボタン ---
+    if (ImGui::Button("Export to JSON", ImVec2(-1, 0)))
+    {
+        // Windowsの「名前を付けて保存」ダイアログを開く
+        OPENFILENAMEA ofn;
+        CHAR szFile[MAX_PATH] = "data1_default_origami.json"; // デフォルトのファイル名
+        ZeroMemory(&ofn, sizeof(ofn));
+        ofn.lStructSize = sizeof(ofn);
+
+        // ウィンドウハンドルを取得
+        ImGuiViewport *viewport = ImGui::GetMainViewport();
+        GLFWwindow *glfw_window = (GLFWwindow *)viewport->PlatformHandle;
+        ofn.hwndOwner = glfwGetWin32Window(glfw_window);
+
+        ofn.lpstrFile = szFile;
+        ofn.nMaxFile = sizeof(szFile);
+        ofn.lpstrFilter = "JSON Files (*.json)\0*.json\0All Files (*.*)\0*.*\0";
+        ofn.nFilterIndex = 1;
+        ofn.lpstrDefExt = "json";
+        ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR; // imgui.iniが生成されないようOFN_NOCHANGEDIRを追加
+
+        if (GetSaveFileNameA(&ofn) == TRUE)
+        {
+            // ユーザーが選択したファイルパスでJSONをエクスポート
+            export_to_json(ofn.lpstrFile);
+        }
+    }
+    ImGui::Separator();
 
     // --- 2. 'n' の設定 ---
     ImGui::PushItemWidth(220.0f); // 幅を少し小さくする

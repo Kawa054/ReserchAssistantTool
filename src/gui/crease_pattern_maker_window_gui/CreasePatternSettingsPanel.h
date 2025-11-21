@@ -1,6 +1,7 @@
 #pragma once
 
 #include "imgui.h"
+#include <string>
 #include <vector>
 
 // -----------------------------------------------------------------
@@ -67,9 +68,21 @@ public:
     std::vector<bool> m_g_checks;         // G_i のチェック状態 (サイズ n)
     std::vector<bool> m_l_is_valley;      // l_{i,M} が谷折り(V)か (サイズ n)
 
+    // --- デフォルト用データ ---
+    int m_default_n;                              // パラメータ 'n'
+    double m_default_s;                           // パラメータ 's'
+    std::vector<CreaseParams> m_default_l_params; // l_{i, R/M/L} の配列 (サイズ n)
+    std::vector<bool> m_default_g_checks;         // G_i のチェック状態 (サイズ n)
+    std::vector<bool> m_default_l_is_valley;      // l_{i,M} が谷折り(V)か (サイズ n)
+
     // --- モード管理 ---
     bool m_auto_apply; // 自動反映モードか否か
 
 private:
+    /**
+     * @brief 現在の設定をJSON形式でファイルにエクスポートする
+     */
+    void export_to_json(const std::string &filename);
+
     // (リセットは内部で管理せず、enumで通知する)
 };
