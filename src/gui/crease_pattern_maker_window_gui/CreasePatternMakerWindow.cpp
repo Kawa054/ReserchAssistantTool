@@ -1,5 +1,6 @@
 #include "CreasePatternMakerWindow.h"
 // imgui.h は CreasePatternMakerWindow.h でインクルード済み
+#include "imgui_internal.h"
 
 // コンストラクタ
 CreasePatternMakerWindow::CreasePatternMakerWindow()
@@ -15,8 +16,14 @@ CreasePatternMakerWindow::~CreasePatternMakerWindow() {}
 // 縦スプリッターのヘルパー
 static void VerticalSplitter(float *width, float min_width, float max_width, float splitter_width = 8.0f)
 {
+    ImGuiContext &g = *GImGui;
+    ImGuiWindow *window = g.CurrentWindow;
+
     ImGui::InvisibleButton("vsplitter", ImVec2(splitter_width, ImGui::GetContentRegionAvail().y));
-    if (ImGui::IsItemActive())
+
+    const bool hovered = ImGui::IsItemHovered();
+    const bool held = ImGui::IsItemActive();
+    if (held)
     {
         *width += ImGui::GetIO().MouseDelta.x;
     }
@@ -24,10 +31,16 @@ static void VerticalSplitter(float *width, float min_width, float max_width, flo
         *width = min_width;
     if (*width > max_width)
         *width = max_width;
-    if (ImGui::IsItemHovered())
+    if (hovered || held)
     {
         ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeEW);
     }
+
+    // 縦線を描画
+    ImU32 col = ImGui::GetColorU32(held ? ImGuiCol_SeparatorActive : hovered ? ImGuiCol_SeparatorHovered
+                                                                             : ImGuiCol_Separator);
+    float x = window->DC.CursorPos.x + splitter_width * 0.5f;
+    window->DrawList->AddLine(ImVec2(x, window->DC.CursorPos.y), ImVec2(x, window->DC.CursorPos.y + ImGui::GetContentRegionAvail().y), col, 1.0f);
 }
 
 // --- メイン描画関数 (配置のみ) ---

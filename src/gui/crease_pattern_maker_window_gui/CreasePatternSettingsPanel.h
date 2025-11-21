@@ -62,8 +62,10 @@ public:
 
     // --- EditorCanvas がアクセスするデータ ---
     int m_n;                              // パラメータ 'n'
+    double m_s;                           // パラメータ 's'
     std::vector<CreaseParams> m_l_params; // l_{i, R/M/L} の配列 (サイズ n)
     std::vector<bool> m_g_checks;         // G_i のチェック状態 (サイズ n)
+    std::vector<bool> m_l_is_valley;      // l_{i,M} が谷折り(V)か (サイズ n)
 
     // --- モード管理 ---
     bool m_auto_apply; // 自動反映モードか否か
