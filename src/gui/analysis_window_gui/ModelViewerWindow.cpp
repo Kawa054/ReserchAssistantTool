@@ -140,11 +140,36 @@ void ModelViewerWindow::RecreateFBO(int width, int height)
 
 void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
 {
+    // ★追加: パフォーマンス対策
+    // 表示フラグがOFFなら、重いOpenGL処理を一切行わずに終了
+    if (!settings.view_settings.is_visible)
+    {
+        // 黒い四角とメッセージだけ出して戻る
+        ImVec2 size = ImGui::GetContentRegionAvail();
+        if (size.y < 50)
+            size.y = 50;
+
+        ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
+        ImGui::BeginChild("DisabledView", size, true);
+
+        // 中央に文字を表示
+        ImVec2 textSize = ImGui::CalcTextSize("3D Viewer Disabled");
+        ImGui::SetCursorPos(ImVec2((size.x - textSize.x) * 0.5f, (size.y - textSize.y) * 0.5f));
+        ImGui::TextDisabled("3D Viewer Disabled");
+
+        ImGui::EndChild();
+        ImGui::PopStyleColor();
+        return;
+    }
+
     if (!m_isInitialized)
     {
         InitOpenGL();
         m_isInitialized = true;
     }
+
+    // ... (以下、既存の描画ロジック: FBO生成、カメラ計算、glDrawElementsなどはそのまま) ...
+    // ...
     ImVec2 vSize = ImGui::GetContentRegionAvail();
     if (vSize.x <= 0)
         vSize.x = 1;
@@ -154,6 +179,8 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     {
         RecreateFBO((int)vSize.x, (int)vSize.y);
     }
+
+    // (中略: カメラ計算～描画～情報オーバーレイ表示まで、既存コードそのまま)
 
     glm::vec3 forward;
     forward.x = cos(m_cameraPitch) * sin(m_cameraYaw);
@@ -211,8 +238,10 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, vs.light_pos);
         glUniform3f(glGetUniformLocation(m_shaderLighting, "lightColor"), 1.0f, 1.0f, 1.0f);
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "objectColor"), 1, vs.model_color);
+
         glUniform1f(glGetUniformLocation(m_shaderLighting, "ambientStrength"), vs.ambient_strength);
         glUniform1f(glGetUniformLocation(m_shaderLighting, "diffuseStrength"), vs.diffuse_strength);
+
         glUniform1f(glGetUniformLocation(m_shaderLighting, "specStrength"), vs.spec_strength);
         glUniform1f(glGetUniformLocation(m_shaderLighting, "specPower"), vs.spec_power);
 
@@ -250,7 +279,7 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     ImGui::SetCursorPos(ImVec2(imageStartPos.x + 10.0f, imageStartPos.y + 10.0f));
     ImGui::BeginGroup();
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.4f));
-    ImGui::BeginChild("Overlay", ImVec2(160, 100), true, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar);
+    ImGui::BeginChild("Overlay", ImVec2(200, 100), true, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar);
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "3D Model Viewer");
     ImGui::Separator();
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "FPS: %.1f", ImGui::GetIO().Framerate);

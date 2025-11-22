@@ -16,14 +16,15 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     ImGui::RadioButton("クリック描画", (int *)(&settings.current_mode), (int)DrawMode::Click);
     ImGui::Separator();
 
+    // ... (中略: グリッド設定やパラメータ設定などは変更なし) ...
     if (settings.current_mode == DrawMode::Grid)
     {
+        // ... (グリッド設定のコード)
         ImGui::Text("グリッド設定");
         int divs[2] = {settings.grid_divisions_x, settings.grid_divisions_y};
         ImGui::InputInt2("XY分割数", divs);
         settings.grid_divisions_x = (divs[0] > 0) ? divs[0] : 1;
         settings.grid_divisions_y = (divs[1] > 0) ? divs[1] : 1;
-
         if (ImGui::Button("解析実行"))
         {
             action = SettingsAction::RunGrid;
@@ -64,40 +65,49 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     if (settings.current_mode == DrawMode::Click)
     {
         ImGui::Separator();
+        // ヘッダーは常に表示
         if (ImGui::CollapsingHeader("3D Model Settings", ImGuiTreeNodeFlags_DefaultOpen))
         {
-            // カメラ
-            ImGui::TextDisabled("Camera");
-            ImGui::Checkbox("Auto-Reset Camera on Load", &settings.view_settings.auto_reset_camera);
-            ImGui::Spacing();
+            // ★追加: 表示切替チェックボックス
+            ImGui::Checkbox("Enable 3D Viewer", &settings.view_settings.is_visible);
 
-            // 表示設定
-            ImGui::TextDisabled("Appearance");
-            ImGui::ColorEdit3("Background Color", settings.view_settings.bg_color);
-            ImGui::ColorEdit3("Model Color", settings.view_settings.model_color);
-
-            ImGui::Checkbox("Show Edges", &settings.view_settings.show_edges);
-            if (settings.view_settings.show_edges)
+            // ビューワーが無効なら、以下の設定は編集できないようにする
+            if (!settings.view_settings.is_visible)
             {
-                ImGui::Indent();
-                ImGui::ColorEdit4("Edge Color", settings.view_settings.edge_color);
-                ImGui::Unindent();
+                ImGui::TextDisabled("Viewer is disabled to save performance.");
             }
-
-            ImGui::Spacing();
-
-            // ライティング
-            if (ImGui::TreeNode("Lighting & Material"))
+            else
             {
-                ImGui::DragFloat3("Light Position", settings.view_settings.light_pos, 0.1f);
+                // カメラ
+                ImGui::TextDisabled("Camera");
+                ImGui::Checkbox("Auto-Reset Camera on Load", &settings.view_settings.auto_reset_camera);
+                ImGui::Spacing();
 
-                // ★復活: AmbientとDiffuseの直接調整
-                ImGui::SliderFloat("Ambient (Shadow Brightness)", &settings.view_settings.ambient_strength, 0.0f, 1.0f);
-                ImGui::SliderFloat("Diffuse (Light Brightness)", &settings.view_settings.diffuse_strength, 0.0f, 1.0f);
+                // 表示設定
+                ImGui::TextDisabled("Appearance");
+                ImGui::ColorEdit3("Background Color", settings.view_settings.bg_color);
+                ImGui::ColorEdit3("Model Color", settings.view_settings.model_color);
 
-                ImGui::SliderFloat("Specular", &settings.view_settings.spec_strength, 0.0f, 1.0f);
-                ImGui::SliderFloat("Shininess", &settings.view_settings.spec_power, 1.0f, 128.0f);
-                ImGui::TreePop();
+                ImGui::Checkbox("Show Edges", &settings.view_settings.show_edges);
+                if (settings.view_settings.show_edges)
+                {
+                    ImGui::Indent();
+                    ImGui::ColorEdit4("Edge Color", settings.view_settings.edge_color);
+                    ImGui::Unindent();
+                }
+
+                ImGui::Spacing();
+
+                // ライティング
+                if (ImGui::TreeNode("Lighting & Material"))
+                {
+                    ImGui::DragFloat3("Light Position", settings.view_settings.light_pos, 0.1f);
+                    ImGui::SliderFloat("Ambient (Shadow Brightness)", &settings.view_settings.ambient_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Diffuse (Light Brightness)", &settings.view_settings.diffuse_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Specular", &settings.view_settings.spec_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Shininess", &settings.view_settings.spec_power, 1.0f, 128.0f);
+                    ImGui::TreePop();
+                }
             }
         }
     }

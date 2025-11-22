@@ -15,6 +15,9 @@ enum class SettingsAction
 
 struct ModelViewSettings
 {
+    // ★追加: 3Dビューワー自体の表示/非表示フラグ (デフォルトはON)
+    bool is_visible = true;
+
     // カメラ制御
     bool auto_reset_camera = true;
 
@@ -28,13 +31,8 @@ struct ModelViewSettings
 
     // ライティング設定
     float light_pos[3] = {10.0f, 10.0f, 10.0f};
-
-    // ★復活: Ambient (影の明るさ)
-    float ambient_strength = 0.857f;
-
-    // ★Diffuse (光の強さ)
-    float diffuse_strength = 0.537f;
-
+    float ambient_strength = 0.4f;
+    float diffuse_strength = 0.6f;
     float spec_strength = 0.0f;
     float spec_power = 40.0f;
 };
