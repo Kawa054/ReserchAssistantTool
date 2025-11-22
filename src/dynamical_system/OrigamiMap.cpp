@@ -112,8 +112,9 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
 
         ImVec2 resF = funcF(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val);
 
-        if (std::isnan(resF.x) || std::isnan(resF.y))
+        if (std::isnan(resF.x) || std::isnan(resF.y) || resF.x < 0.0)
         {
+            // d < 0 もエラーとして扱う
             return ImVec2(nan_val, nan_val);
         }
         d_curr = resF.x;
@@ -137,8 +138,9 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
             // Python: g(d, rho, l_L, l_R, N)
             ImVec2 resG = funcG(d_curr, rho_curr, cur_L, cur_R, N);
 
-            if (std::isnan(resG.x) || std::isnan(resG.y))
+            if (std::isnan(resG.x) || std::isnan(resG.y) || resG.x < 0.0)
             {
+                // d < 0 もエラーとして扱う
                 return ImVec2(nan_val, nan_val);
             }
             d_curr = resG.x;
