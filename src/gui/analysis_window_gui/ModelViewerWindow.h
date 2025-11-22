@@ -5,28 +5,40 @@
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <vector>
+#include <memory>
 
-// Vertex名の衝突回避
-struct ModelVertex
-{
-    glm::vec3 Position;
-    glm::vec3 Normal;
-};
+// ★OrigamiModeler.h をインクルードすることで ModelVertex も使えるようになる
+#include "OrigamiModeler.h"
+#include "OrigamiDataManager.h"
+
+// ★削除: struct ModelVertex { ... }; (OrigamiModeler.hにあるため)
 
 class ModelViewerWindow
 {
+public:
+    ModelViewerWindow(OrigamiDataManager *manager);
+    ~ModelViewerWindow();
+
+    void DrawContents(const DiagramSettings &settings);
+    void SetModelData(const std::vector<ModelVertex> &vertices, const std::vector<unsigned int> &indices);
+    void StartAnimation(double d0, double rho0, const DiagramSettings &settings);
+
 private:
-    bool m_isInitialized = false;
+    // --- Logic ---
+    std::unique_ptr<OrigamiModeler> m_modeler;
+    bool m_isAnimating = false;
+    float m_animationTimer = 0.0f;
 
     // --- OpenGL Resources ---
+    bool m_isInitialized = false;
     GLuint m_VAO = 0, m_VBO = 0, m_EBO = 0;
     GLuint m_shaderLighting = 0;
     GLuint m_shaderBlack = 0;
 
-    // --- Framebuffers (Simple: No MSAA) ---
-    GLuint m_fbo = 0;      // 描画用FBO
-    GLuint m_texColor = 0; // 表示用テクスチャ
-    GLuint m_rboDepth = 0; // 深度バッファ
+    // --- Framebuffers ---
+    GLuint m_fbo = 0;
+    GLuint m_texColor = 0;
+    GLuint m_rboDepth = 0;
     ImVec2 m_lastViewportSize = {0, 0};
 
     // --- Camera State ---
@@ -47,11 +59,4 @@ private:
     GLuint CompileShader(GLenum type, const char *src);
     GLuint CreateLightingShader();
     GLuint CreateBlackShader();
-
-public:
-    ModelViewerWindow();
-    ~ModelViewerWindow();
-
-    void DrawContents(const DiagramSettings &settings);
-    void SetModelData(const std::vector<ModelVertex> &vertices, const std::vector<unsigned int> &indices);
 };

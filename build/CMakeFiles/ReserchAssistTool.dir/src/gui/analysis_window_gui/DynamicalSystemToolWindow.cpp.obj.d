@@ -307,6 +307,13 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glm/glm/detail/type_half.inl \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glm/glm/integer.hpp \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glm/glm/detail/func_integer.inl \
+ C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\OrigamiModeler.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/algorithm \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_algo.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/algorithmfwd.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_heap.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/uniform_int_dist.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_algorithm_defs.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/msys64/ucrt64/include/c++/15.2.0/string \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
@@ -441,6 +448,5 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemTool
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/avx10_2copyintrin.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/movrsintrin.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/amxmovrsintrin.h \
- C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/OrigamiMap.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h

@@ -4,10 +4,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <string>
+#include <algorithm> // min, max用
 
-ModelViewerWindow::ModelViewerWindow()
+ModelViewerWindow::ModelViewerWindow(OrigamiDataManager *manager)
 {
-    // モデルデータ用配列
+    m_modeler = std::make_unique<OrigamiModeler>(manager);
+
+    // --- ダミー初期化 ---
     std::vector<ModelVertex> vertices;
     std::vector<unsigned int> indices;
 
@@ -47,12 +50,12 @@ ModelViewerWindow::ModelViewerWindow()
     glm::vec3 p6(s, s, -s);
     glm::vec3 p7(-s, s, -s);
 
-    addIndentedFace(p0, p1, p2, p3); // 前
-    addIndentedFace(p5, p4, p7, p6); // 後
-    addIndentedFace(p4, p0, p3, p7); // 左
-    addIndentedFace(p1, p5, p6, p2); // 右
-    addIndentedFace(p3, p2, p6, p7); // 上
-    addIndentedFace(p4, p5, p1, p0); // 下
+    addIndentedFace(p0, p1, p2, p3);
+    addIndentedFace(p5, p4, p7, p6);
+    addIndentedFace(p4, p0, p3, p7);
+    addIndentedFace(p1, p5, p6, p2);
+    addIndentedFace(p3, p2, p6, p7);
+    addIndentedFace(p4, p5, p1, p0);
 
     m_vertices = vertices;
     m_indices = indices;
@@ -76,6 +79,27 @@ ModelViewerWindow::~ModelViewerWindow()
         glDeleteProgram(m_shaderLighting);
     if (m_shaderBlack)
         glDeleteProgram(m_shaderBlack);
+}
+
+void ModelViewerWindow::StartAnimation(double d0, double rho0, const DiagramSettings &settings)
+{
+    if (!m_modeler)
+        return;
+
+    m_modeler->Initialize(settings, d0, rho0);
+
+    auto data = m_modeler->GetCurrentMesh();
+    SetModelData(data.vertices, data.indices);
+
+    m_isAnimating = true;
+    m_animationTimer = 0.0f;
+
+    // アニメーション開始時はリセット
+    if (settings.view_settings.auto_reset_camera && !data.vertices.empty())
+    {
+        m_cameraTarget = glm::vec3(0.0f);
+        m_cameraDistance = 8.0f;
+    }
 }
 
 void ModelViewerWindow::InitOpenGL()
@@ -140,23 +164,16 @@ void ModelViewerWindow::RecreateFBO(int width, int height)
 
 void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
 {
-    // ★追加: パフォーマンス対策
-    // 表示フラグがOFFなら、重いOpenGL処理を一切行わずに終了
     if (!settings.view_settings.is_visible)
     {
-        // 黒い四角とメッセージだけ出して戻る
         ImVec2 size = ImGui::GetContentRegionAvail();
         if (size.y < 50)
             size.y = 50;
-
         ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
         ImGui::BeginChild("DisabledView", size, true);
-
-        // 中央に文字を表示
         ImVec2 textSize = ImGui::CalcTextSize("3D Viewer Disabled");
         ImGui::SetCursorPos(ImVec2((size.x - textSize.x) * 0.5f, (size.y - textSize.y) * 0.5f));
         ImGui::TextDisabled("3D Viewer Disabled");
-
         ImGui::EndChild();
         ImGui::PopStyleColor();
         return;
@@ -168,8 +185,55 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         m_isInitialized = true;
     }
 
-    // ... (以下、既存の描画ロジック: FBO生成、カメラ計算、glDrawElementsなどはそのまま) ...
-    // ...
+    // アニメーション更新
+    if (m_isAnimating && m_modeler)
+    {
+        m_animationTimer += ImGui::GetIO().DeltaTime * 1000.0f;
+        if (m_animationTimer >= settings.animation_interval_ms)
+        {
+            m_animationTimer = 0.0f;
+            bool hasNext = m_modeler->Step(settings);
+            auto data = m_modeler->GetCurrentMesh();
+            SetModelData(data.vertices, data.indices);
+            if (!hasNext)
+                m_isAnimating = false;
+        }
+    }
+
+    // ★追加・修正: memo.cpp方式のカメラ自動追従 (全体が収まるように調整)
+    if (settings.view_settings.auto_reset_camera && !m_vertices.empty())
+    {
+        glm::vec3 minPos(FLT_MAX), maxPos(-FLT_MAX);
+        for (const auto &v : m_vertices)
+        {
+            minPos = glm::min(minPos, v.Position);
+            maxPos = glm::max(maxPos, v.Position);
+        }
+
+        // 中心座標
+        glm::vec3 center = (minPos + maxPos) * 0.5f;
+
+        // モデルのサイズ (対角線の長さ)
+        float dist = glm::length(maxPos - minPos);
+
+        // 中心をターゲットに設定
+        m_cameraTarget = center;
+
+        // カメラ距離をモデルサイズに合わせて自動調整 (memo.cpp: maxDist * 1.5)
+        // 最低でも 5.0f は離れる
+        float targetDist = std::max(5.0f, dist * 1.5f);
+
+        // 急にパッと変わると見づらい場合は補間しても良いですが、
+        // memo.cppの挙動に合わせて即時反映させます
+        m_cameraDistance = targetDist;
+
+        // ※memo.cppではYaw/Pitchも0にリセットしていましたが、
+        // 回転操作ができなくなるため、ここでは距離とターゲットのみ追従させます。
+        // もし回転も固定したい場合は以下を有効にしてください:
+        // m_cameraYaw = 0.0f;
+        // m_cameraPitch = 0.0f;
+    }
+
     ImVec2 vSize = ImGui::GetContentRegionAvail();
     if (vSize.x <= 0)
         vSize.x = 1;
@@ -180,8 +244,7 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         RecreateFBO((int)vSize.x, (int)vSize.y);
     }
 
-    // (中略: カメラ計算～描画～情報オーバーレイ表示まで、既存コードそのまま)
-
+    // カメラ位置計算
     glm::vec3 forward;
     forward.x = cos(m_cameraPitch) * sin(m_cameraYaw);
     forward.y = sin(m_cameraPitch);
@@ -189,11 +252,16 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     glm::vec3 right = glm::normalize(glm::cross(forward, glm::vec3(0, 1, 0)));
     glm::vec3 up = glm::normalize(glm::cross(right, forward));
 
+    // マウス操作 (自動追従がOFFの時、または手動操作で介入したい場合)
     if (ImGui::IsWindowHovered())
     {
         ImGuiIO &io = ImGui::GetIO();
+
+        // 自動追従中でもズーム操作だけは許可するか、あるいは完全に無効化するかですが、
+        // ここでは「操作したら距離が変わる」ようにしておきます（次のフレームで自動補正されますが）
         if (io.MouseWheel != 0)
             m_cameraDistance *= (io.MouseWheel > 0) ? 0.9f : 1.1f;
+
         if (ImGui::IsMouseDown(0))
         {
             m_cameraYaw -= io.MouseDelta.x * 0.005f;
@@ -212,11 +280,11 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     }
     m_cameraPos = m_cameraTarget - forward * m_cameraDistance;
 
+    // --- 描画 ---
     glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
     glViewport(0, 0, (int)vSize.x, (int)vSize.y);
     glEnable(GL_DEPTH_TEST);
-    glEnable(GL_CULL_FACE);
-    glCullFace(GL_BACK);
+    glDisable(GL_CULL_FACE);
 
     glClearColor(settings.view_settings.bg_color[0], settings.view_settings.bg_color[1], settings.view_settings.bg_color[2], 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -224,11 +292,18 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     if (!m_indices.empty())
     {
         glm::mat4 view = glm::lookAt(m_cameraPos, m_cameraTarget, glm::vec3(0, 1, 0));
-        glm::mat4 projection = glm::perspective(glm::radians(45.0f), vSize.x / vSize.y, 1.0f, 100.0f);
+
+        // ★修正: Far Plane (描画限界距離) を動的に設定
+        // カメラ距離の10倍まで描画するようにすれば、遠ざかっても消えません
+        float farPlane = std::max(200.0f, m_cameraDistance * 10.0f);
+
+        // Near Planeは 1.0f (Zファイティング対策)
+        glm::mat4 projection = glm::perspective(glm::radians(45.0f), vSize.x / vSize.y, 1.0f, farPlane);
+
         glm::mat4 model = glm::mat4(1.0f);
         glm::mat4 mvp = projection * view * model;
 
-        // 1. 本体
+        // 1. 本体描画
         glUseProgram(m_shaderLighting);
         glUniformMatrix4fv(glGetUniformLocation(m_shaderLighting, "model"), 1, GL_FALSE, glm::value_ptr(model));
         glUniformMatrix4fv(glGetUniformLocation(m_shaderLighting, "view"), 1, GL_FALSE, glm::value_ptr(view));
@@ -239,9 +314,13 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         glUniform3f(glGetUniformLocation(m_shaderLighting, "lightColor"), 1.0f, 1.0f, 1.0f);
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "objectColor"), 1, vs.model_color);
 
+        // Ambient計算
+        float ambientVal = 1.0f - vs.ambient_strength; // 変数名は shadow_strength の名残かもしれませんが、今は ambient_strength として渡ってきます
+        // 設定ウィンドウのUIに合わせて調整してください。
+        // SettingsWindow.cpp で "Ambient" として 0.0~1.0 を渡しているならそのまま使います。
         glUniform1f(glGetUniformLocation(m_shaderLighting, "ambientStrength"), vs.ambient_strength);
-        glUniform1f(glGetUniformLocation(m_shaderLighting, "diffuseStrength"), vs.diffuse_strength);
 
+        glUniform1f(glGetUniformLocation(m_shaderLighting, "diffuseStrength"), vs.diffuse_strength);
         glUniform1f(glGetUniformLocation(m_shaderLighting, "specStrength"), vs.spec_strength);
         glUniform1f(glGetUniformLocation(m_shaderLighting, "specPower"), vs.spec_power);
 
@@ -252,22 +331,27 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         glDrawElements(GL_TRIANGLES, (GLsizei)m_indices.size(), GL_UNSIGNED_INT, 0);
         glDisable(GL_POLYGON_OFFSET_FILL);
 
-        // 2. 輪郭線
+        // 2. 輪郭線描画
         if (vs.show_edges)
         {
             glUseProgram(m_shaderBlack);
             glUniformMatrix4fv(glGetUniformLocation(m_shaderBlack, "MVP"), 1, GL_FALSE, glm::value_ptr(mvp));
             glUniform4fv(glGetUniformLocation(m_shaderBlack, "edgeColor"), 1, vs.edge_color);
             glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+
+            // スムージング
             glEnable(GL_BLEND);
             glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
             glEnable(GL_LINE_SMOOTH);
-            // glLineWidth(vs.line_width);
+            glLineWidth(1.5f);
+
             glDrawElements(GL_TRIANGLES, (GLsizei)m_indices.size(), GL_UNSIGNED_INT, 0);
+
             glDisable(GL_LINE_SMOOTH);
             glDisable(GL_BLEND);
         }
     }
+
     glDisable(GL_CULL_FACE);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -285,12 +369,19 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "FPS: %.1f", ImGui::GetIO().Framerate);
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "Vertices: %zu", m_vertices.size());
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "Faces: %zu", m_indices.size() / 3);
+
+    if (m_modeler)
+    {
+        ImGui::TextColored(ImVec4(1, 1, 1, 1), "Step: %d", m_modeler->GetCurrentStep());
+    }
+
     ImGui::EndChild();
     ImGui::PopStyleColor();
     ImGui::EndGroup();
 }
 
-// シェーダー系関数 (変更なし)
+// (シェーダー関数などは変更なし)
+// ...
 GLuint ModelViewerWindow::CompileShader(GLenum type, const char *src)
 {
     GLuint shader = glCreateShader(type);

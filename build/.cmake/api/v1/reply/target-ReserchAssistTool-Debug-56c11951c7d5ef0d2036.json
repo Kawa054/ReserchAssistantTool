@@ -160,15 +160,16 @@
 				20,
 				22,
 				24,
-				27,
+				26,
 				29,
-				30,
 				31,
 				32,
 				33,
 				34,
 				35,
-				36
+				36,
+				37,
+				38
 			]
 		},
 		{
@@ -243,7 +244,7 @@
 			"language" : "C",
 			"sourceIndexes" : 
 			[
-				28
+				30
 			]
 		}
 	],
@@ -328,8 +329,7 @@
 				20,
 				22,
 				24,
-				27,
-				28,
+				26,
 				29,
 				30,
 				31,
@@ -337,7 +337,9 @@
 				33,
 				34,
 				35,
-				36
+				36,
+				37,
+				38
 			]
 		},
 		{
@@ -357,7 +359,8 @@
 				21,
 				23,
 				25,
-				26
+				27,
+				28
 			]
 		}
 	],
@@ -438,6 +441,17 @@
 		{
 			"backtrace" : 1,
 			"path" : "src/gui/analysis_window_gui/ModelViewerWindow.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/gui/analysis_window_gui/OrigamiModeler.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"path" : "src/gui/analysis_window_gui/OrigamiModeler.h",
 			"sourceGroupIndex" : 1
 		},
 		{
