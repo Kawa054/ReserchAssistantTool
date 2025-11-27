@@ -20,6 +20,7 @@ struct ModelViewSettings
 
     // カメラ制御
     bool auto_reset_camera = true;
+    bool auto_adjust_light = true;
 
     // 表示オプション
     bool show_edges = true;
@@ -30,7 +31,7 @@ struct ModelViewSettings
     float bg_color[3] = {0.9f, 0.9f, 0.9f};
 
     // ライティング設定
-    float light_pos[3] = {10.0f, 10.0f, 10.0f};
+    float light_pos[3] = {10.0f, 10.0f, -20.0f};
     float ambient_strength = 0.4f;
     float diffuse_strength = 0.6f;
     float spec_strength = 0.0f;

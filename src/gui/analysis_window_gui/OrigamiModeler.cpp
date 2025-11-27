@@ -10,14 +10,6 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-namespace
-{
-    const double S_PARAM = 1.0;
-    const double r01 = 1.0, r02 = 0.620284, sigma1 = 1.0, k1 = 0.0;
-    const double r11 = 1.0, r12 = std::sqrt(2.0), sigma2 = 1.0, k2 = 0.0;
-    const double r21 = 0.712417, r22 = 0.620284, sigma3 = 1.0, k3 = 0.0;
-}
-
 OrigamiModeler::OrigamiModeler(OrigamiDataManager *manager)
     : m_manager(manager)
 {
@@ -35,15 +27,20 @@ void OrigamiModeler::Initialize(const DiagramSettings &settings, double d0, doub
     if (m_N < 3)
         m_N = 3;
 
-    m_scaleFactor = 30.0 / (double)m_N;
-
-    m_current_d = d0;
-    m_current_rho = rho0;
+    // 3. モデリング用定数をデータマネージャから取得
+    OrigamiData data = m_manager->GetData();
+    m_n = data.n;
+    m_k = data.k;
+    m_sigma = data.sigma;
+    m_l_L = data.l_L;
+    m_l_R = data.l_R;
+    m_l_M = data.l_M;
+    m_d = d0;
+    m_rho = rho0;
     m_currentStep = 0;
 
     // 3. 初期リング生成
-    GenerateInitialModel(m_current_d, m_current_rho, r11, m_N, m_scaleFactor);
-
+    GenerateInitialModel(d0, rho0, m_l_L.back(), m_l_R.back(), m_N);
     RecalculateNormals();
 }
 
@@ -54,20 +51,32 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
         return false;
     }
 
-    double s_pow = std::pow(S_PARAM, (double)m_currentStep + 1.0);
+    for (int i = 0; i < m_n; i++)
+    {
+        // 毎回のジグザグの3点を取得
+        glm::dvec3 r_U1 = glm::dvec3(m_vertices[m_currentZigzagIndices[0]].Position);
+        glm::dvec3 r_U2 = glm::dvec3(m_vertices[m_currentZigzagIndices[1]].Position);
+        glm::dvec3 r_U3 = glm::dvec3(m_vertices[m_currentZigzagIndices[2]].Position);
+        int MV_sign = (m_sigma[i] == "M" ? 1 : -1);
 
-    m_current_d = f1(m_current_d, m_current_rho, r21, m_N, r01, r02, sigma1);
-    m_current_rho = f2(m_current_d, m_current_rho, r21, m_N, r01, r02, sigma1);
-    GenerateNextZigzag(m_current_d, s_pow * r01, s_pow * r02, m_N, sigma1, k1, m_scaleFactor);
-
-    m_current_d = f1(m_current_d, m_current_rho, r01, m_N, r11, r12, sigma2);
-    m_current_rho = f2(m_current_d, m_current_rho, r01, m_N, r11, r12, sigma2);
-    GenerateNextZigzag(m_current_d, s_pow * r11, s_pow * r12, m_N, sigma2, k2, m_scaleFactor);
-
-    m_current_d = f1(m_current_d, m_current_rho, r11, m_N, r21, r22, sigma3);
-    m_current_rho = f2(m_current_d, m_current_rho, r11, m_N, r21, r22, sigma3);
-    GenerateNextZigzag(m_current_d, s_pow * r21, s_pow * r22, m_N, sigma3, k3, m_scaleFactor);
-
+        std::cout << m_d << std::endl;
+        if (i == 0)
+        {
+            // 初期だけ更新なし
+            if (m_currentStep != 0)
+            {
+                m_d = f1(r_U1, r_U3);
+                m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L.back(), m_l_R.back());
+            }
+            GenerateNextZigzag(m_d, m_rho, m_l_L.back(), m_l_R.back(), m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
+        }
+        else
+        {
+            m_d = f1(r_U1, r_U3);
+            m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
+            GenerateNextZigzag(m_d, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
+        }
+    }
     m_currentStep++;
 
     RecalculateNormals();
@@ -76,31 +85,31 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
 }
 
 double OrigamiModeler::max_zero(double x) const { return std::max(0.0, x); }
-double OrigamiModeler::A(double d, double l, double r1, double r2) const
+double OrigamiModeler::calc_alpha(double d, double l_L, double l_R) const
 {
-    double inside = -(4 * d * d * r2 * r2 + std::pow(l, 4) - 2 * l * l * (r1 * r1 + r2 * r2) + std::pow(r1 * r1 - r2 * r2, 2)) / (r1 - d);
-    return std::sqrt(max_zero(inside));
+    if (std::abs(d) < 1e-9)
+        return 0.0;
+    return (l_L * l_L + 4 * d * d - l_R * l_R) / (4 * l_L * d);
 }
-double OrigamiModeler::B(double d, double l, double r1, double r2) const { return -2 * d * d + l * l + r1 * r1 - r2 * r2; }
-double OrigamiModeler::C(double d, double l) const { return std::sqrt(max_zero((l - d) * (d + l))); }
-double OrigamiModeler::L(double d, double r1) const { return std::sqrt(max_zero(r1 - d)); }
-
-double OrigamiModeler::f1(double d, double rho, double l, int N, double r1, double r2, double sigma) const
+double OrigamiModeler::calc_beta(double d, double l_L, double l_R) const
 {
-    double c_val = C(d, l);
-    if (c_val == 0)
-        return d;
-    double sin_pi_n = std::sin(M_PI / N);
-    return (sin_pi_n * (std::sin(rho) * B(d, l, r1, r2) - sigma * std::cos(rho) * L(d, r1) * A(d, l, r1, r2) + 2 * d * c_val / std::tan(M_PI / N)) / (2 * c_val));
+    double alpha = calc_alpha(d, l_L, l_R);
+    return std::sqrt(max_zero(1 - alpha * alpha));
 }
 
-double OrigamiModeler::f2(double d, double rho, double l, int N, double r1, double r2, double sigma) const
+double OrigamiModeler::f1(glm::dvec3 r_U1, glm::dvec3 r_U3) const
 {
-    double c_val = C(d, l);
-    if (c_val == 0)
-        return rho;
-    double x = (-std::cos(rho) * B(d, l, r1, r2) - sigma * std::sin(rho) * L(d, r1) * A(d, l, r1, r2)) / (2 * c_val);
-    double y = (std::cos(M_PI / N) * (sigma * std::cos(rho) * c_val * L(d, r1) * A(d, l, r1, r2) - c_val * std::sin(rho) * B(d, l, r1, r2))) / (2 * c_val * c_val) + d * std::sin(M_PI / N);
+    return glm::length(r_U1 - r_U3) / 2.0;
+}
+
+double OrigamiModeler::f2(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, double d, double l_L, double l_R) const
+{
+    glm::dvec3 e_X(1, 0, 0);
+    glm::dvec3 u = (r_U3 - r_U1) / (2.0 * d);
+    glm::dvec3 v = r_U2 - r_U1 - (l_L * calc_alpha(d, l_L, l_R)) * u;
+    double x = glm::dot(v / glm::normalize(v), e_X);
+    double y = glm::dot(glm::cross(-v / glm::normalize(v), e_X), u);
+
     return std::atan2(y, x);
 }
 
@@ -109,116 +118,120 @@ glm::dvec3 OrigamiModeler::rotate_around_x_axis(glm::dvec3 point, double theta) 
     return glm::rotateX(point, theta);
 }
 
-glm::dvec3 OrigamiModeler::get_three_sphere_intersection(glm::dvec3 r_V, glm::dvec3 r_U, glm::dvec3 r_V_prime, double r1, double r2, double d, double MV_sign) const
+glm::dvec3 OrigamiModeler::get_three_sphere_intersection(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, double d, double rho, double l_L, double l_R, double r1, double r2, double r3, double MV_sign) const
 {
-    double r3 = r1;
-    glm::dvec3 e1 = r_U - r_V;
-    double norm_e1 = glm::length(e1);
-    if (norm_e1 == 0)
-        return r_V;
-    e1 = e1 / norm_e1;
-    glm::dvec3 vec_v_vp = r_V_prime - r_V;
-    glm::dvec3 e2_numerator = vec_v_vp - glm::dot(vec_v_vp, e1) * e1;
-    double norm_e2 = glm::length(e2_numerator);
-    if (norm_e2 == 0)
-        return r_V;
-    glm::dvec3 e2 = -e2_numerator / norm_e2;
-    glm::dvec3 e3 = glm::cross(e1, e2);
-    double comp_e1 = (r1 * r1 + norm_e1 * norm_e1 - r2 * r2) / (2.0 * norm_e1);
-    double dot_v_vp_e1 = glm::dot(vec_v_vp, e1);
-    double dot_v_vp_e2 = glm::dot(vec_v_vp, e2);
-    if (dot_v_vp_e2 == 0)
-        return r_V;
-    double comp_e2 = (r1 * r1 - r3 * r3 + dot_v_vp_e1 * dot_v_vp_e1 + dot_v_vp_e2 * dot_v_vp_e2 - 2.0 * comp_e1 * dot_v_vp_e1) / (2.0 * dot_v_vp_e2);
-    double inside_sqrt = r1 * r1 - comp_e1 * comp_e1 - comp_e2 * comp_e2;
-    double comp_e3 = MV_sign * std::sqrt(max_zero(inside_sqrt));
-    return r_V + comp_e1 * e1 + comp_e2 * e2 + comp_e3 * e3;
+    // ローカル座標のベクトルを計算するので、簡約化した式は使えない
+    glm::dvec3 u21 = r_U2 - r_U1;
+    glm::dvec3 u31 = r_U3 - r_U1;
+    double dist_12 = glm::length(u21); // |U2 - U1|
+    glm::dvec3 e1 = glm::normalize(u21);
+    glm::dvec3 plane_normal = glm::cross(u21, u31);
+    glm::dvec3 e3 = glm::normalize(plane_normal);
+    glm::dvec3 e2 = glm::cross(e3, e1);
+    double e1_comp = (r1 * r1 + dist_12 * dist_12 - r2 * r2) / (2.0 * dist_12);
+
+    double u31_dot_e1 = glm::dot(u31, e1);
+    double u31_dot_e2 = glm::dot(u31, e2);
+
+    double e2_comp = (r1 * r1 - r3 * r3 + glm::dot(u31, u31) - 2.0 * e1_comp * u31_dot_e1) / (2.0 * u31_dot_e2);
+
+    double inside_root = r1 * r1 - e1_comp * e1_comp - e2_comp * e2_comp;
+    double e3_comp = MV_sign * std::sqrt(max_zero(inside_root));
+
+    return r_U1 + e1_comp * e1 + e2_comp * e2 + e3_comp * e3;
 }
 
-void OrigamiModeler::GenerateInitialModel(double d0, double rho0, double r2, int N, double scale)
+void OrigamiModeler::GenerateInitialModel(double d0, double rho0, double l_L, double l_R, int N)
 {
-    double tan_pi_n = std::tan(M_PI / N);
-    double common_z = d0 / tan_pi_n;
-    glm::dvec3 V(0.0, -d0, common_z);
-    double sqrt_part = std::sqrt(max_zero(r2 * r2 - d0 * d0));
-    glm::dvec3 U_offset(sqrt_part * std::cos(rho0), 0.0, sqrt_part * std::sin(rho0));
-    glm::dvec3 U = glm::dvec3(0.0, 0.0, common_z) + U_offset;
-    glm::dvec3 V_prime(0.0, d0, common_z);
+    // 初期頂点の生成
+    double common_part = d0 / std::tan(M_PI / N);
+    glm::dvec3 U1(0.0, d0, common_part);
+    glm::dvec3 U3(0.0, -d0, common_part);
+    glm::dvec3 U2 = U1 + glm::dvec3(0.0, -l_L * calc_alpha(d0, l_L, l_R), 0.0) + l_L * calc_beta(d0, l_L, l_R) * glm::dvec3(std::cos(rho0), 0.0, std::sin(rho0));
 
-    m_vertices.push_back({glm::vec3(V * scale), glm::vec3(0)});
-    m_vertices.push_back({glm::vec3(U * scale), glm::vec3(0)});
-    m_vertices.push_back({glm::vec3(V_prime * scale), glm::vec3(0)});
+    // 法線ベクトル情報も入れておく
+    m_vertices.push_back({U1, glm::vec3(0)});
+    m_vertices.push_back({U2, glm::vec3(0)});
+    m_vertices.push_back({U3, glm::vec3(0)});
 
+    // 初期のジグザグを0, 1, 2として登録
     m_currentZigzagIndices = {0, 1, 2};
     int vertex_num = 2;
 
     for (int i = 0; i < N - 1; ++i)
     {
         double rot_angle = (2.0 * M_PI / N) * (i + 1);
-        glm::dvec3 rotated_U = rotate_around_x_axis(U, -rot_angle);
-        glm::dvec3 rotated_V_prime = rotate_around_x_axis(V_prime, -rot_angle);
+        glm::dvec3 rotated_U = rotate_around_x_axis(U2, rot_angle);
+        glm::dvec3 rotated_V_prime = rotate_around_x_axis(U3, rot_angle);
 
+        // 最後のジグザグ以外
         if (i != N - 2)
         {
-            m_vertices.push_back({glm::vec3(rotated_U * scale), glm::vec3(0)});
-            m_vertices.push_back({glm::vec3(rotated_V_prime * scale), glm::vec3(0)});
+            m_vertices.push_back({rotated_U, glm::vec3(0)});
+            m_vertices.push_back({rotated_V_prime, glm::vec3(0)});
 
             int idx1 = vertex_num + (2 * i) + 1;
             int idx2 = idx1 + 1;
-            int idx3 = idx1 + 2;
+            // int idx3 = idx1 + 2;
+            m_currentZigzagIndices.push_back(idx1);
             m_currentZigzagIndices.push_back(idx2);
-            m_currentZigzagIndices.push_back(idx3);
         }
+        // 最後のジグザグの処理(作る頂点数が異なる)
         else
         {
-            m_vertices.push_back({glm::vec3(rotated_U * scale), glm::vec3(0)});
+            m_vertices.push_back({rotated_U, glm::vec3(0)});
             int idx2 = vertex_num + (2 * i) + 1;
             m_currentZigzagIndices.push_back(idx2);
         }
     }
 }
 
-void OrigamiModeler::GenerateNextZigzag(double d, double r1, double r2, int N, double MV_sign, double k, double scale)
+void OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k)
 {
-    std::vector<int> nextZigzagIndices;
+    std::vector<int> nextZigzagIndices; // 今回作成するジグザグ情報用配列
     int start_vertex_count = (int)m_vertices.size();
 
-    glm::dvec3 V = glm::dvec3(m_vertices[m_currentZigzagIndices[0]].Position);
-    glm::dvec3 U = glm::dvec3(m_vertices[m_currentZigzagIndices[1]].Position);
-    glm::dvec3 V_prime = glm::dvec3(m_vertices[m_currentZigzagIndices[2]].Position);
+    // 前回のジグザグを使用
+    glm::dvec3 r_U1 = glm::dvec3(m_vertices[m_currentZigzagIndices[0]].Position);
+    glm::dvec3 r_U2 = glm::dvec3(m_vertices[m_currentZigzagIndices[1]].Position);
+    glm::dvec3 r_U3 = glm::dvec3(m_vertices[m_currentZigzagIndices[2]].Position);
 
-    glm::dvec3 nextP = get_three_sphere_intersection(V, U, V_prime, r1 * scale, r2 * scale, d, MV_sign);
-
+    // 三球交差点を求め頂点へ追加
+    glm::dvec3 nextP = get_three_sphere_intersection(r_U1, r_U2, r_U3, d, rho, l_L, l_R, r1, r2, r3, MV_sign);
     m_vertices.push_back({glm::vec3(nextP), glm::vec3(0)});
+
     int idx_P = start_vertex_count;
 
-    int idx_V = m_currentZigzagIndices[0];
-    int idx_U = m_currentZigzagIndices[1];
-    int idx_V_prime = m_currentZigzagIndices[2];
+    int idx_r_U1 = m_currentZigzagIndices[0];
+    int idx_r_U2 = m_currentZigzagIndices[1];
+    int idx_r_U3 = m_currentZigzagIndices[2];
 
-    m_indices.push_back(idx_V);
-    m_indices.push_back(idx_U);
-    m_indices.push_back(idx_P);
-    m_indices.push_back(idx_U);
-    m_indices.push_back(idx_V_prime);
-    m_indices.push_back(idx_P);
+    // 頂点の接続情報を追加
+    m_indices.push_back(idx_r_U1);
+    m_indices.push_back(idx_r_U2);
+    m_indices.push_back(idx_P); // 3頂点U1, U2, Pの面を作る
+    m_indices.push_back(idx_r_U2);
+    m_indices.push_back(idx_r_U3);
+    m_indices.push_back(idx_P); // 3頂点U2, U3, Pの面を作る
 
     if (k == 0)
     {
+        // Gなし → 初期の頂点をずらしてP, U3にしておく(下でR_x(2π/N)Pを入れる)
         nextZigzagIndices.push_back(idx_P);
-        nextZigzagIndices.push_back(idx_V_prime);
+        nextZigzagIndices.push_back(idx_r_U3);
     }
     else
     {
-        nextZigzagIndices.push_back(idx_V);
+        // Gあり → 初期の頂点をP, U3にしておく(下でR_x(2π/N)Pを入れる)// 行わない場合, 初期の頂点をP, U3にしておく(下でR_x(2π/N)Pを入れる)
+        nextZigzagIndices.push_back(idx_r_U1);
         nextZigzagIndices.push_back(idx_P);
-        nextZigzagIndices.push_back(idx_V_prime);
+        nextZigzagIndices.push_back(idx_r_U3);
     }
 
     for (int i = 0; i < N - 1; ++i)
     {
         double rot_angle = (2.0 * M_PI / N) * (i + 1);
-        glm::dvec3 rotated_P = rotate_around_x_axis(nextP, -rot_angle);
+        glm::dvec3 rotated_P = rotate_around_x_axis(nextP, rot_angle);
 
         m_vertices.push_back({glm::vec3(rotated_P), glm::vec3(0)});
         int current_new_idx = start_vertex_count + i + 1;

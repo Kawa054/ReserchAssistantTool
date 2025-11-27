@@ -3667,6 +3667,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glm/glm/vector_relational.hpp
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imconfig.h
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.h
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h
  C:/msys64/ucrt64/include/_mingw.h
  C:/msys64/ucrt64/include/_mingw_mac.h
  C:/msys64/ucrt64/include/_mingw_off_t.h

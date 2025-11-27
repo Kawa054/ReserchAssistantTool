@@ -47,7 +47,7 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
 
     ImGui::Text("パラメータ初期設定");
     ImGui::InputFloat("モジュール数 N", &settings.param_N, 0.01f, 0.1f, "%.2f");
-    ImGui::InputInt("イテレーション数", &settings.max_iterations, 100);
+    ImGui::InputInt("イテレーション数", &settings.max_iterations, 20);
     ImGui::Separator();
 
     ImGui::Text("相図描画設定");

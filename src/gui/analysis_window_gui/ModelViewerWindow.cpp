@@ -162,7 +162,7 @@ void ModelViewerWindow::RecreateFBO(int width, int height)
     m_lastViewportSize = ImVec2((float)width, (float)height);
 }
 
-void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
+void ModelViewerWindow::DrawContents(DiagramSettings &settings)
 {
     if (!settings.view_settings.is_visible)
     {
@@ -196,12 +196,23 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
             auto data = m_modeler->GetCurrentMesh();
             SetModelData(data.vertices, data.indices);
             if (!hasNext)
+            {
                 m_isAnimating = false;
+
+                // ★追加: アニメーション完了時に動的ライト位置を設定に反映
+                if (settings.view_settings.auto_adjust_light)
+                {
+                    settings.view_settings.light_pos[0] = m_dynamicLightPos.x;
+                    settings.view_settings.light_pos[1] = m_dynamicLightPos.y;
+                    settings.view_settings.light_pos[2] = m_dynamicLightPos.z;
+                    m_isLightPosDynamic = false; // 動的モードをオフにする
+                }
+            }
         }
     }
 
-    // ★追加・修正: memo.cpp方式のカメラ自動追従 (全体が収まるように調整)
-    if (settings.view_settings.auto_reset_camera && !m_vertices.empty())
+    // ★修正: アニメーション中のみカメラを自動追従させる
+    if (m_isAnimating && settings.view_settings.auto_reset_camera && !m_vertices.empty())
     {
         glm::vec3 minPos(FLT_MAX), maxPos(-FLT_MAX);
         for (const auto &v : m_vertices)
@@ -232,6 +243,15 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         // もし回転も固定したい場合は以下を有効にしてください:
         // m_cameraYaw = 0.0f;
         // m_cameraPitch = 0.0f;
+
+        // ★追加: ライトの位置も自動調整する
+        if (settings.view_settings.auto_adjust_light)
+        {
+            // ★修正: ライトの位置をモデルの中心から、モデルサイズの半分だけオフセットし、Z方向はマイナス（奥側）に設定
+            // これにより、モデルが大きくなってもライトが適切な距離を保つ
+            m_dynamicLightPos = center + glm::vec3(dist * 0.5f, dist * 0.5f, -dist * 0.5f);
+            m_isLightPosDynamic = true;
+        }
     }
 
     ImVec2 vSize = ImGui::GetContentRegionAvail();
@@ -293,12 +313,10 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
     {
         glm::mat4 view = glm::lookAt(m_cameraPos, m_cameraTarget, glm::vec3(0, 1, 0));
 
-        // ★修正: Far Plane (描画限界距離) を動的に設定
-        // カメラ距離の10倍まで描画するようにすれば、遠ざかっても消えません
+        // ★修正: カメラ距離に応じて描画範囲(Near/Far Plane)を動的に調整
+        float nearPlane = std::max(0.1f, m_cameraDistance * 0.01f);
         float farPlane = std::max(200.0f, m_cameraDistance * 10.0f);
-
-        // Near Planeは 1.0f (Zファイティング対策)
-        glm::mat4 projection = glm::perspective(glm::radians(45.0f), vSize.x / vSize.y, 1.0f, farPlane);
+        glm::mat4 projection = glm::perspective(glm::radians(45.0f), vSize.x / vSize.y, nearPlane, farPlane);
 
         glm::mat4 model = glm::mat4(1.0f);
         glm::mat4 mvp = projection * view * model;
@@ -310,7 +328,17 @@ void ModelViewerWindow::DrawContents(const DiagramSettings &settings)
         glUniformMatrix4fv(glGetUniformLocation(m_shaderLighting, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
         const auto &vs = settings.view_settings;
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "viewPos"), 1, glm::value_ptr(m_cameraPos));
-        glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, vs.light_pos);
+
+        // ★修正: ライト位置を動的に設定
+        if (m_isLightPosDynamic && settings.view_settings.auto_adjust_light)
+        {
+            glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, glm::value_ptr(m_dynamicLightPos));
+        }
+        else
+        {
+            glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, vs.light_pos);
+        }
+
         glUniform3f(glGetUniformLocation(m_shaderLighting, "lightColor"), 1.0f, 1.0f, 1.0f);
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "objectColor"), 1, vs.model_color);
 

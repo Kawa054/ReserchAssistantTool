@@ -4,7 +4,7 @@
 #include <cmath>
 #include <algorithm>
 #include <glm/glm.hpp>
-
+#include "OrigamiDataManager.h"
 #include "SettingsWindow.h"
 // ★削除: #include "analysis_window_gui/ModelViewerWindow.h" (循環参照の原因)
 
@@ -48,28 +48,35 @@ private:
     std::vector<int> m_currentZigzagIndices;
 
     // 計算用ステート
-    double m_current_d = 0.0;
-    double m_current_rho = 0.0;
+    double m_d = 0.0;
+    double m_rho = 0.0;
     int m_currentStep = 0;
     double m_scaleFactor = 1.0;
     int m_N = 30;
+    int m_n = 3;
+
+    std::vector<int> m_k;             // 折り目の種類 (0 or 1)
+    std::vector<std::string> m_sigma; // 山折り・谷折り ("V" or "M")
+    std::vector<double> m_l_L;        // 左側のリンク長
+    std::vector<double> m_l_M;        // 中央のリンク長
+    std::vector<double> m_l_R;        // 右側のリンク長
 
     // --- 数学ヘルパー ---
     double max_zero(double x) const;
-    double A(double d, double l, double r1, double r2) const;
-    double B(double d, double l, double r1, double r2) const;
-    double C(double d, double l) const;
-    double L(double d, double r1) const;
+    double calc_alpha(double d, double l_L, double l_R) const;
+    double calc_beta(double d, double l_L, double l_R) const;
 
-    double f1(double d, double rho, double l, int N, double r1, double r2, double sigma) const;
-    double f2(double d, double rho, double l, int N, double r1, double r2, double sigma) const;
+    // 作用変数計算関数
+    double f1(glm::dvec3 r_U1, glm::dvec3 r_U3) const;
+    // 角変数計算関数
+    double f2(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, double d, double l_L, double l_R) const;
 
     // 幾何計算
     glm::dvec3 rotate_around_x_axis(glm::dvec3 point, double theta) const;
-    glm::dvec3 get_three_sphere_intersection(glm::dvec3 r_V, glm::dvec3 r_U, glm::dvec3 r_V_prime, double r1, double r2, double d, double MV_sign) const;
+    glm::dvec3 get_three_sphere_intersection(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, double d, double rho, double l_L, double l_R, double r1, double r2, double r3, double MV_sign) const;
 
     // 生成ヘルパー
-    void GenerateInitialModel(double d0, double rho0, double r2, int N, double scale);
-    void GenerateNextZigzag(double d, double r1, double r2, int N, double MV_sign, double k, double scale);
+    void GenerateInitialModel(double d0, double rho0, double l_L, double l_R, int N);
+    void GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k);
     void RecalculateNormals();
 };

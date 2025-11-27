@@ -19,7 +19,7 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
     const OrigamiData &initial_data = m_manager->GetData();
     m_settings.param_N = static_cast<float>(initial_data.N);
 
-    m_settings.max_iterations = 200;
+    m_settings.max_iterations = 20;
     m_settings.stop_on_error = true;
     m_settings.discard_on_error = true;
 
@@ -47,6 +47,15 @@ void DynamicalSystemToolWindow::DrawContents()
         ImGui::BeginChild("ParametersChild", ImVec2(0, 0), true);
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
+
+        // ★追加: Nの値がUIで変更されたら、即座にデータマネージャに反映する
+        OrigamiData current_data = m_manager->GetData();
+        if (static_cast<int>(m_settings.param_N) != current_data.N)
+        {
+            current_data.N = static_cast<int>(m_settings.param_N);
+            m_manager->UpdateData(current_data);
+            g_LogSystem.AddLog("シミュレーションのモジュール数を %d に変更しました。", current_data.N);
+        }
 
         ImGui::TableSetColumnIndex(1);
         std::optional<ImVec2> plot_clicked_point = m_phaseDiagramWindow.DrawContents(m_settings, m_system.get());

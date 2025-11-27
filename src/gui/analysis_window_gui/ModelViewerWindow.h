@@ -19,7 +19,7 @@ public:
     ModelViewerWindow(OrigamiDataManager *manager);
     ~ModelViewerWindow();
 
-    void DrawContents(const DiagramSettings &settings);
+    void DrawContents(DiagramSettings &settings);
     void SetModelData(const std::vector<ModelVertex> &vertices, const std::vector<unsigned int> &indices);
     void StartAnimation(double d0, double rho0, const DiagramSettings &settings);
 
@@ -47,6 +47,9 @@ private:
     float m_cameraYaw = 0.0f;
     float m_cameraPitch = 0.0f;
     glm::vec3 m_cameraPos = {0.0f, 0.0f, 5.0f};
+    // ★追加: 動的ライト位置
+    glm::vec3 m_dynamicLightPos = {10.0f, 10.0f, -20.0f};
+    bool m_isLightPosDynamic = false;
 
     // --- Model Data ---
     std::vector<ModelVertex> m_vertices;
