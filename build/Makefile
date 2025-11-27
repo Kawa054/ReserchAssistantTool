@@ -512,6 +512,30 @@ src/gui/analysis_window_gui/ModelViewerWindow.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.s
 .PHONY : src/gui/analysis_window_gui/ModelViewerWindow.cpp.s
 
+src/gui/analysis_window_gui/OrigamiModeler.obj: src/gui/analysis_window_gui/OrigamiModeler.cpp.obj
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.obj
+
+# target to build an object file
+src/gui/analysis_window_gui/OrigamiModeler.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.obj
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.cpp.obj
+
+src/gui/analysis_window_gui/OrigamiModeler.i: src/gui/analysis_window_gui/OrigamiModeler.cpp.i
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.i
+
+# target to preprocess a source file
+src/gui/analysis_window_gui/OrigamiModeler.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.i
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.cpp.i
+
+src/gui/analysis_window_gui/OrigamiModeler.s: src/gui/analysis_window_gui/OrigamiModeler.cpp.s
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.s
+
+# target to generate assembly for a file
+src/gui/analysis_window_gui/OrigamiModeler.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ReserchAssistTool.dir\build.make CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.s
+.PHONY : src/gui/analysis_window_gui/OrigamiModeler.cpp.s
+
 src/gui/analysis_window_gui/PhaseDiagramWindow.obj: src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj
 .PHONY : src/gui/analysis_window_gui/PhaseDiagramWindow.obj
 
@@ -737,6 +761,9 @@ help:
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.obj
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.i
 	@echo ... src/gui/analysis_window_gui/ModelViewerWindow.s
+	@echo ... src/gui/analysis_window_gui/OrigamiModeler.obj
+	@echo ... src/gui/analysis_window_gui/OrigamiModeler.i
+	@echo ... src/gui/analysis_window_gui/OrigamiModeler.s
 	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.obj
 	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.i
 	@echo ... src/gui/analysis_window_gui/PhaseDiagramWindow.s

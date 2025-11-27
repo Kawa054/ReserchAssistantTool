@@ -43,6 +43,12 @@
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp",
+  "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/OrigamiModeler.cpp",
+  "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.obj"
+},
+{
+  "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj"

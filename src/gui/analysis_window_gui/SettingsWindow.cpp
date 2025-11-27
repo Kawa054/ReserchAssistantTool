@@ -1,36 +1,32 @@
 #include "SettingsWindow.h"
 #include "LogSystem.h"
-#include <cmath>
 
-// ★ コンストラクタは空になる (初期化は親が行う)
 SettingsWindow::SettingsWindow()
 {
 }
 
-// ★ 引数で DiagramSettings& を受け取る
 SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
 {
     SettingsAction action = SettingsAction::None;
 
-    // ★ すべて m_settings. ではなく settings. を参照する
-
+    // --- 描画モード ---
     ImGui::Text("描画モード");
     ImGui::RadioButton("グリッド描画", (int *)(&settings.current_mode), (int)DrawMode::Grid);
     ImGui::SameLine();
     ImGui::RadioButton("クリック描画", (int *)(&settings.current_mode), (int)DrawMode::Click);
     ImGui::Separator();
 
+    // ... (中略: グリッド設定やパラメータ設定などは変更なし) ...
     if (settings.current_mode == DrawMode::Grid)
     {
+        // ... (グリッド設定のコード)
         ImGui::Text("グリッド設定");
         int divs[2] = {settings.grid_divisions_x, settings.grid_divisions_y};
         ImGui::InputInt2("XY分割数", divs);
         settings.grid_divisions_x = (divs[0] > 0) ? divs[0] : 1;
         settings.grid_divisions_y = (divs[1] > 0) ? divs[1] : 1;
-
         if (ImGui::Button("解析実行"))
         {
-            g_LogSystem.AddLog("グリッド解析を実行: %dx%d 分割", settings.grid_divisions_x, settings.grid_divisions_y);
             action = SettingsAction::RunGrid;
         }
         ImGui::SameLine();
@@ -39,37 +35,82 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
             action = SettingsAction::ClearGrid;
         }
     }
-    else
+    else // DrawMode::Click
     {
-        ImGui::Text("クリックモード設定 (アニメーション)");
-        ImGui::TextWrapped("相図ウィンドウ内をクリックすると、その点を初期値とした軌道が描画されます。");
+        ImGui::Text("クリックモード設定");
+        ImGui::TextWrapped("相図内をクリックして初期値(d, rho)を与えます。");
         ImGui::InputFloat("アニメーション間隔 (ms)", &settings.animation_interval_ms, 1.0f, 10.0f, "%.1f");
         if (settings.animation_interval_ms < 0.0f)
-        {
             settings.animation_interval_ms = 0.0f;
-        }
     }
     ImGui::Separator();
 
     ImGui::Text("パラメータ初期設定");
-    // スライダーから浮動小数点数入力に変更し、ラベルをNに対応させる
     ImGui::InputFloat("モジュール数 N", &settings.param_N, 0.01f, 0.1f, "%.2f");
-    ImGui::InputInt("イテレーション数", &settings.max_iterations, 100);
+    ImGui::InputInt("イテレーション数", &settings.max_iterations, 20);
     ImGui::Separator();
 
-    ImGui::Text("描画設定");
-    // ★ この InputFloat2 がズームによって動的に更新される
+    ImGui::Text("相図描画設定");
     ImGui::InputFloat2("X 範囲", &settings.domain_x_min);
     ImGui::InputFloat2("Y 範囲", &settings.domain_y_min);
     ImGui::SliderFloat("マーカーサイズ", &settings.marker_size, 0.1f, 5.0f, "%.1f px");
-
-    // ★ 右ドラッグによるズーム機能のオン/オフ用チェックボックスを追加
     ImGui::Checkbox("右ドラッグでズーム", &settings.enable_zoom_by_drag);
     ImGui::Separator();
 
     ImGui::Text("計算ルール");
     ImGui::Checkbox("計算エラー時に打ち切り", &settings.stop_on_error);
     ImGui::Checkbox("エラー軌道は描画しない", &settings.discard_on_error);
+
+    // --- 3D設定 ---
+    if (settings.current_mode == DrawMode::Click)
+    {
+        ImGui::Separator();
+        // ヘッダーは常に表示
+        if (ImGui::CollapsingHeader("3D Model Settings", ImGuiTreeNodeFlags_DefaultOpen))
+        {
+            // ★追加: 表示切替チェックボックス
+            ImGui::Checkbox("Enable 3D Viewer", &settings.view_settings.is_visible);
+
+            // ビューワーが無効なら、以下の設定は編集できないようにする
+            if (!settings.view_settings.is_visible)
+            {
+                ImGui::TextDisabled("Viewer is disabled to save performance.");
+            }
+            else
+            {
+                // カメラ
+                ImGui::TextDisabled("Camera");
+                ImGui::Checkbox("Auto-Reset Camera on Load", &settings.view_settings.auto_reset_camera);
+                ImGui::Spacing();
+
+                // 表示設定
+                ImGui::TextDisabled("Appearance");
+                ImGui::ColorEdit3("Background Color", settings.view_settings.bg_color);
+                ImGui::ColorEdit3("Model Color", settings.view_settings.model_color);
+
+                ImGui::Checkbox("Show Edges", &settings.view_settings.show_edges);
+                if (settings.view_settings.show_edges)
+                {
+                    ImGui::Indent();
+                    ImGui::ColorEdit4("Edge Color", settings.view_settings.edge_color);
+                    ImGui::Unindent();
+                }
+
+                ImGui::Spacing();
+
+                // ライティング
+                if (ImGui::TreeNode("Lighting & Material"))
+                {
+                    ImGui::DragFloat3("Light Position", settings.view_settings.light_pos, 0.1f);
+                    ImGui::SliderFloat("Ambient (Shadow Brightness)", &settings.view_settings.ambient_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Diffuse (Light Brightness)", &settings.view_settings.diffuse_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Specular", &settings.view_settings.spec_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("Shininess", &settings.view_settings.spec_power, 1.0f, 128.0f);
+                    ImGui::TreePop();
+                }
+            }
+        }
+    }
 
     return action;
 }

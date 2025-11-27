@@ -51,7 +51,9 @@ void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const
             continue;
         ImVec2 last_point = ImVec2(orbit.x_data.back(), orbit.y_data.back());
         ImVec2 next_point = system->mapFunction(last_point, settings);
-        bool has_error = (std::isnan(next_point.x) || std::isnan(next_point.y) || std::isinf(next_point.x) || std::isinf(next_point.y));
+        bool has_error = (next_point.x < 0.0f || // d < 0 もエラーとして扱う
+                          std::isnan(next_point.x) || std::isnan(next_point.y) ||
+                          std::isinf(next_point.x) || std::isinf(next_point.y));
         if (has_error)
         {
             g_LogSystem.AddLog("アニメーション軌道で計算エラーが発生しました。");
