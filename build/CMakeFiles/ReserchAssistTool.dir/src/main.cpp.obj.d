@@ -263,16 +263,34 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_memory_defs.h \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/execution_defs.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h \
- C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
- C:/msys64/ucrt64/include/c++/15.2.0/vector \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
- C:/msys64/ucrt64/include/c++/15.2.0/initializer_list \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/string \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/clocale \
+ C:/msys64/ucrt64/include/locale.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/cctype \
+ C:/msys64/ucrt64/include/ctype.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/range_access.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
+ C:/msys64/ucrt64/include/c++/15.2.0/initializer_list \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/string_view \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc \
+ C:/msys64/ucrt64/include/c++/15.2.0/ext/string_conversions.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
+ C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cstddef \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/vector \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_bvector.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/vector.tcc \
  C:/msys64/ucrt64/include/c++/15.2.0/optional \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
@@ -435,24 +453,6 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uniform_int_dist.h \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_algorithm_defs.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
- C:/msys64/ucrt64/include/c++/15.2.0/string \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h \
- C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++locale.h \
- C:/msys64/ucrt64/include/c++/15.2.0/clocale \
- C:/msys64/ucrt64/include/locale.h \
- C:/msys64/ucrt64/include/c++/15.2.0/cctype \
- C:/msys64/ucrt64/include/ctype.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.h \
- C:/msys64/ucrt64/include/c++/15.2.0/string_view \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/string_view.tcc \
- C:/msys64/ucrt64/include/c++/15.2.0/ext/string_conversions.h \
- C:/msys64/ucrt64/include/c++/15.2.0/cstdio \
- C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.h \

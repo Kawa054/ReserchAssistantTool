@@ -1,6 +1,12 @@
 #include "SettingsWindow.h"
 #include "LogSystem.h"
 
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#include <commdlg.h>
+#endif
+
 SettingsWindow::SettingsWindow()
 {
 }
@@ -107,6 +113,32 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
                     ImGui::SliderFloat("Specular", &settings.view_settings.spec_strength, 0.0f, 1.0f);
                     ImGui::SliderFloat("Shininess", &settings.view_settings.spec_power, 1.0f, 128.0f);
                     ImGui::TreePop();
+                }
+
+                ImGui::Spacing();
+                ImGui::Separator();
+                ImGui::Text("Export Model");
+                if (ImGui::Button("Export .obj..."))
+                {
+#ifdef _WIN32
+                    OPENFILENAMEA ofn;
+                    char szFile[260] = "model.obj";
+                    ZeroMemory(&ofn, sizeof(ofn));
+                    ofn.lStructSize = sizeof(ofn);
+                    ofn.hwndOwner = NULL;
+                    ofn.lpstrFile = szFile;
+                    ofn.nMaxFile = sizeof(szFile);
+                    ofn.lpstrFilter = "Wavefront OBJ (*.obj)\0*.obj\0All Files (*.*)\0*.*\0";
+                    ofn.nFilterIndex = 1;
+                    ofn.Flags = OFN_PATHMUSTEXIST | OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR;
+                    if (GetSaveFileNameA(&ofn) == TRUE)
+                    {
+                        settings.export_filename = ofn.lpstrFile;
+                        action = SettingsAction::ExportObj;
+                    }
+#else
+                    g_LogSystem.AddLog("File dialog is not supported on this platform.");
+#endif
                 }
             }
         }

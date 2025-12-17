@@ -1,6 +1,7 @@
 #include "ModelViewerWindow.h"
 #include "LogSystem.h"
 #include <iostream>
+#include <fstream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <string>
@@ -439,6 +440,32 @@ GLuint ModelViewerWindow::CreateLightingShader()
     glDeleteShader(vs);
     glDeleteShader(fs);
     return prog;
+}
+
+void ModelViewerWindow::SaveToObj(const std::string &filename)
+{
+    std::ofstream out(filename);
+    if (!out)
+    {
+        g_LogSystem.AddLog("Failed to open file for export: %s", filename.c_str());
+        return;
+    }
+
+    out << "# Exported from Origami Analysis Tool\n";
+    for (const auto &v : m_vertices)
+    {
+        out << "v " << v.Position.x << " " << v.Position.y << " " << v.Position.z << "\n";
+        out << "vn " << v.Normal.x << " " << v.Normal.y << " " << v.Normal.z << "\n";
+    }
+
+    for (size_t i = 0; i < m_indices.size(); i += 3)
+    {
+        // OBJ format uses 1-based indexing
+        out << "f " << (m_indices[i] + 1) << "//" << (m_indices[i] + 1) << " "
+            << (m_indices[i + 1] + 1) << "//" << (m_indices[i + 1] + 1) << " "
+            << (m_indices[i + 2] + 1) << "//" << (m_indices[i + 2] + 1) << "\n";
+    }
+    g_LogSystem.AddLog("Model exported to %s", filename.c_str());
 }
 
 GLuint ModelViewerWindow::CreateBlackShader()

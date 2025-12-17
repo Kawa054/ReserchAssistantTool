@@ -82,6 +82,9 @@ void DynamicalSystemToolWindow::DrawContents()
             m_phaseDiagramWindow.ClearAllOrbits();
             g_LogSystem.AddLog("静的軌道をクリアしました。");
             break;
+        case SettingsAction::ExportObj:
+            m_modelViewerWindow.SaveToObj(m_settings.export_filename);
+            break;
         case SettingsAction::None:
         default:
             break;

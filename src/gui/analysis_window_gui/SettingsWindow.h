@@ -1,5 +1,6 @@
 #pragma once
 #include "imgui.h"
+#include <string>
 
 enum class DrawMode
 {
@@ -10,7 +11,8 @@ enum class SettingsAction
 {
     None,
     RunGrid,
-    ClearGrid
+    ClearGrid,
+    ExportObj
 };
 
 struct ModelViewSettings
@@ -52,6 +54,7 @@ struct DiagramSettings
     int grid_divisions_x, grid_divisions_y;
 
     ModelViewSettings view_settings;
+    std::string export_filename;
 };
 
 class SettingsWindow

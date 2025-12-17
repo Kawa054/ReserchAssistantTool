@@ -22,6 +22,7 @@ public:
     void DrawContents(DiagramSettings &settings);
     void SetModelData(const std::vector<ModelVertex> &vertices, const std::vector<unsigned int> &indices);
     void StartAnimation(double d0, double rho0, const DiagramSettings &settings);
+    void SaveToObj(const std::string &filename);
 
 private:
     // --- Logic ---

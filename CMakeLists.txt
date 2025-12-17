@@ -90,6 +90,7 @@ target_link_libraries(${PROJECT_NAME} glfw
     ${GLFW_LIBRARY} # GLFW本体
     opengl32
     gdi32
+    comdlg32
 )
 
 add_compile_options(-finput-charset=UTF-8)
