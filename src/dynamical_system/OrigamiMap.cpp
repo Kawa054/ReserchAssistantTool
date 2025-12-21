@@ -167,7 +167,11 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     const float nan_val = std::numeric_limits<float>::quiet_NaN();
     const double eps = 1e-9;
 
-    // tan(pi/N)
+    // --- 特異点フィルタ (入力時点) ---
+    // dが極小の場合、角度計算が不定になり暴れるため、ここで弾く
+    if (std::abs(d) < 1e-4)
+        return ImVec2(nan_val, nan_val);
+
     double tan_val = std::tan(M_PI / (double)N);
 
     // r_U1, r_U3
@@ -187,7 +191,7 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     Vec3 r_U2 = Vec3(0, d - cur_L * u2_term, d / tan_val) +
                 cur_L * sqrt_u2 * Vec3(std::cos(rho), 0, std::sin(rho));
 
-    // 三球交差法による r_V_sigma (r_U1_next) の計算
+    // 三球交差
     Vec3 vec_U12 = r_U2 - r_U1;
     Vec3 vec_U13 = r_U3 - r_U1;
     double norm_U12 = vec_U12.norm();
@@ -203,6 +207,8 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
 
     Vec3 vec_e2 = (vec_U13 - U13_e1 * vec_e1) / denom_e2;
     double U13_e2 = vec_U13.dot(vec_e2);
+    if (std::abs(U13_e2) < eps)
+        return ImVec2(nan_val, nan_val);
 
     double e1 = (r1 * r1 + norm_U12 * norm_U12 - r2 * r2) / (2 * norm_U12);
     double e2 = ((r1 * r1 - r3 * r3 + U13_e1 * U13_e1) + U13_e2 * U13_e2 - 2 * e1 * U13_e1) / (2 * U13_e2);
@@ -211,41 +217,49 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     if (term_e3 < 0)
         return ImVec2(nan_val, nan_val);
 
+    // 複号の選択 (sigma)
     double e3 = sigma * std::sqrt(term_e3);
     Vec3 vec_e3 = vec_e1.cross(vec_e2);
-
     Vec3 r_V_sigma = r_U1 + e1 * vec_e1 + e2 * vec_e2 + e3 * vec_e3;
 
-    // 次のステップへの座標変換
+    // 次のステップへの変換
     Vec3 r_U1_next = r_V_sigma;
-    Vec3 r_U2_next = r_U3;
 
     double c = std::cos(2 * M_PI / (double)N);
     double s = std::sin(2 * M_PI / (double)N);
 
-    // X軸周りの回転行列 R_x @ r_U1_next
-    // [1  0  0]
-    // [0  c -s]
-    // [0  s  c]
+    // 回転 (U3_next)
     Vec3 r_U3_next(
         r_U1_next.x,
         c * r_U1_next.y - s * r_U1_next.z,
         s * r_U1_next.y + c * r_U1_next.z);
 
-    // d_next
-    double d_next = (r_U3_next - r_U1_next).norm() / 2.0;
+    // -----------------------------------------------------------------
+    // 【修正】d_next の計算（絶対値に戻し、特異点を弾く）
+    // -----------------------------------------------------------------
+    double dist_next = (r_U3_next - r_U1_next).norm();
+    double d_next = dist_next / 2.0;
+
+    Vec3 n_vector = Vec3(0, std::cos(M_PI / (double)N), std::sin(M_PI / (double)N));
+
+    // 対称の場合に打ち切るため。折り返し部分を
+    if ((r_U3_next - r_U1_next).dot(n_vector) > 0)
+    {
+        return ImVec2(nan_val, nan_val);
+    }
 
     // rho_next の計算
     double l_next_L = r3;
     double l_next_R = r1;
-    double denom_v = (2 * l_next_L * (2 * d_next));
+    double denom_v = (2 * l_next_L * dist_next); // 2*d_next = dist_next
     if (std::abs(denom_v) < eps)
         return ImVec2(nan_val, nan_val);
 
-    double geom_term = l_next_L * l_next_L + (2 * d_next) * (2 * d_next) - l_next_R * l_next_R;
+    double geom_term = l_next_L * l_next_L + dist_next * dist_next - l_next_R * l_next_R;
 
     Vec3 base_diff = r_U3_next - r_U1_next;
-    Vec3 term2 = (l_next_L * geom_term / denom_v) * (base_diff / (2 * d_next));
+    Vec3 term2 = (l_next_L * geom_term / denom_v) * (base_diff / dist_next);
+    Vec3 r_U2_next = r_U3; // 定義による
     Vec3 v = r_U2_next - (r_U1_next + term2);
 
     double norm_v = v.norm();
@@ -256,7 +270,7 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     Vec3 v_norm = v / norm_v;
 
     double cos_comp = v_norm.dot(e_x);
-    Vec3 base_vector = base_diff / (2 * d_next);
+    Vec3 base_vector = base_diff / dist_next;
     double sin_comp_raw = v_norm.cross(e_x).dot(base_vector);
 
     double rho_next = std::atan2(-sin_comp_raw, cos_comp);
