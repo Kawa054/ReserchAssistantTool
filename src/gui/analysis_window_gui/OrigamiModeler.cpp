@@ -71,24 +71,29 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
                 m_d = f1(r_U1, r_U3);
                 m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L.back(), m_l_R.back());
             }
-            GenerateNextZigzag(m_d, m_rho, pow(m_s, m_currentStep - 1) * m_l_L.back(), pow(m_s, m_currentStep - 1) * m_l_R.back(), pow(m_s, m_currentStep - 1) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep - 1) * m_l_R[i], m_N, MV_sign, m_k[i]);
+            GenerateNextZigzag(m_d, m_rho, m_l_L.back(), m_l_R.back(), m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
         }
         else if (i == m_n - 1)
         {
             // ドリフト処理 + スケーリングの調整
             m_d = f1(r_U1, r_U3);
             m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
-            GenerateNextZigzag(m_d + m_mu, m_rho, m_l_L.back(), m_l_R.back(), pow(m_s, m_currentStep) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep) * m_l_R[i], m_N, MV_sign, m_k[i]);
+            GenerateNextZigzag(m_d + m_mu, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_s * m_l_L[i], m_l_M[i], m_s * m_l_R[i], m_N, MV_sign, m_k[i]);
         }
         else
         {
             m_d = f1(r_U1, r_U3);
             m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
-            GenerateNextZigzag(m_d, m_rho, pow(m_s, m_currentStep - 1) * m_l_L[i - 1], pow(m_s, m_currentStep - 1) * m_l_R[i - 1], pow(m_s, m_currentStep - 1) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep - 1) * m_l_R[i], m_N, MV_sign, m_k[i]);
+            GenerateNextZigzag(m_d, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
         }
     }
     m_currentStep++;
-
+    for (int i = 0; i < m_n; i++)
+    {
+        m_l_L[i] = m_s * m_l_L[i];
+        m_l_R[i] = m_s * m_l_R[i];
+        m_l_M[i] = m_s * m_l_M[i];
+    }
     RecalculateNormals();
 
     return true;
