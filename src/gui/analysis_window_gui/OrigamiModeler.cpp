@@ -5,6 +5,7 @@
 #include <iostream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/rotate_vector.hpp>
+#include <cmath>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -30,6 +31,8 @@ void OrigamiModeler::Initialize(const DiagramSettings &settings, double d0, doub
     // 3. モデリング用定数をデータマネージャから取得
     OrigamiData data = m_manager->GetData();
     m_n = data.n;
+    m_s = data.s;
+    m_mu = data.mu;
     m_k = data.k;
     m_sigma = data.sigma;
     m_l_L = data.l_L;
@@ -68,13 +71,20 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
                 m_d = f1(r_U1, r_U3);
                 m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L.back(), m_l_R.back());
             }
-            GenerateNextZigzag(m_d, m_rho, m_l_L.back(), m_l_R.back(), m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
+            GenerateNextZigzag(m_d, m_rho, pow(m_s, m_currentStep - 1) * m_l_L.back(), pow(m_s, m_currentStep - 1) * m_l_R.back(), pow(m_s, m_currentStep - 1) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep - 1) * m_l_R[i], m_N, MV_sign, m_k[i]);
+        }
+        else if (i == m_n - 1)
+        {
+            // ドリフト処理 + スケーリングの調整
+            m_d = f1(r_U1, r_U3);
+            m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
+            GenerateNextZigzag(m_d + m_mu, m_rho, m_l_L.back(), m_l_R.back(), pow(m_s, m_currentStep) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep) * m_l_R[i], m_N, MV_sign, m_k[i]);
         }
         else
         {
             m_d = f1(r_U1, r_U3);
             m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
-            GenerateNextZigzag(m_d, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
+            GenerateNextZigzag(m_d, m_rho, pow(m_s, m_currentStep - 1) * m_l_L[i - 1], pow(m_s, m_currentStep - 1) * m_l_R[i - 1], pow(m_s, m_currentStep - 1) * m_l_L[i], pow(m_s, m_currentStep - 1) * m_l_M[i], pow(m_s, m_currentStep - 1) * m_l_R[i], m_N, MV_sign, m_k[i]);
         }
     }
     m_currentStep++;

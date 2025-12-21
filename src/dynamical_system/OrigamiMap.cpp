@@ -162,8 +162,8 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         }
     }
 
-    d_curr = d_curr / s + mu;
-    return ImVec2((float)d_curr, (float)rho_curr);
+    d_curr = (float)(d_curr / s + mu);
+    return ImVec2(d_curr, (float)rho_curr);
 }
 
 // ---------------------------------------------------------

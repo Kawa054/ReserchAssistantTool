@@ -2,7 +2,6 @@
 #include "LogSystem.h"
 
 #ifdef _WIN32
-#define NOMINMAX
 #include <windows.h>
 #include <commdlg.h>
 #endif
@@ -52,7 +51,9 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     ImGui::Separator();
 
     ImGui::Text("パラメータ初期設定");
-    ImGui::InputFloat("モジュール数 N", &settings.param_N, 0.01f, 0.1f, "%.2f");
+    ImGui::InputInt("モジュール数 N", &settings.param_N, 20);
+    ImGui::InputFloat("スケーリング係数 s", &settings.param_s, 0.001f, 0.1f, "%.5f");
+    ImGui::InputFloat("ドリフト項 mu", &settings.param_mu, 0.001f, 0.1f, "%.5f");
     ImGui::InputInt("イテレーション数", &settings.max_iterations, 20);
     ImGui::Separator();
 

@@ -44,8 +44,10 @@ struct DiagramSettings
 {
     float domain_x_min, domain_x_max, domain_y_min, domain_y_max;
     float marker_size;
-    float param_N;
+    int param_N;
     int param_n;
+    float param_s;
+    float param_mu;
     int max_iterations;
     bool stop_on_error, discard_on_error;
     float animation_interval_ms;

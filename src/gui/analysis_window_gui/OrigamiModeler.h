@@ -54,6 +54,8 @@ private:
     double m_scaleFactor = 1.0;
     int m_N = 30;
     int m_n = 3;
+    double m_s = 1.00;
+    double m_mu = 0.00;
 
     std::vector<int> m_k;             // 折り目の種類 (0 or 1)
     std::vector<std::string> m_sigma; // 山折り・谷折り ("V" or "M")

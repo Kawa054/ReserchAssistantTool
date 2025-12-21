@@ -17,7 +17,9 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
     m_settings.marker_size = 1.0f;
 
     const OrigamiData &initial_data = m_manager->GetData();
-    m_settings.param_N = static_cast<float>(initial_data.N);
+    m_settings.param_N = initial_data.N;
+    m_settings.param_s = initial_data.s;
+    m_settings.param_mu = initial_data.mu;
 
     m_settings.max_iterations = 20;
     m_settings.stop_on_error = true;
@@ -35,6 +37,16 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
 
 void DynamicalSystemToolWindow::DrawContents()
 {
+    // データロード等を検知して設定に反映
+    if (m_manager->ConsumeDirtyFlag())
+    {
+        const OrigamiData &data = m_manager->GetData();
+        m_settings.param_N = static_cast<float>(data.N);
+        m_settings.param_s = data.s;
+        m_settings.param_mu = data.mu;
+        g_LogSystem.AddLog("データロードを検知: N=%d, s=%.4f, mu=%.4f に更新しました。", data.N, data.s, data.mu);
+    }
+
     ImGuiTableFlags flags = ImGuiTableFlags_Resizable | ImGuiTableFlags_BordersInnerV;
     if (ImGui::BeginTable("SplitView", 3, flags))
     {
@@ -48,13 +60,29 @@ void DynamicalSystemToolWindow::DrawContents()
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
-        // ★追加: Nの値がUIで変更されたら、即座にデータマネージャに反映する
+        // パラメータ(N, s, mu)がUIで変更されたら、即座にデータマネージャに反映する
         OrigamiData current_data = m_manager->GetData();
+        bool param_changed = false;
         if (static_cast<int>(m_settings.param_N) != current_data.N)
         {
             current_data.N = static_cast<int>(m_settings.param_N);
+            param_changed = true;
+        }
+        if (m_settings.param_s != current_data.s)
+        {
+            current_data.s = m_settings.param_s;
+            param_changed = true;
+        }
+        if (m_settings.param_mu != current_data.mu)
+        {
+            current_data.mu = m_settings.param_mu;
+            param_changed = true;
+        }
+
+        if (param_changed)
+        {
             m_manager->UpdateData(current_data);
-            g_LogSystem.AddLog("シミュレーションのモジュール数を %d に変更しました。", current_data.N);
+            g_LogSystem.AddLog("パラメータ変更: N=%d, s=%.4f, mu=%.4f", current_data.N, current_data.s, current_data.mu);
         }
 
         ImGui::TableSetColumnIndex(1);
@@ -72,7 +100,7 @@ void DynamicalSystemToolWindow::DrawContents()
         case SettingsAction::RunGrid:
         {
             OrigamiData data = m_manager->GetData();
-            data.N = static_cast<int>(m_settings.param_N);
+            data.N = m_settings.param_N;
             m_manager->UpdateData(data);
             g_LogSystem.AddLog("シミュレーションのモジュール数を %d に設定しました。", data.N);
         }
