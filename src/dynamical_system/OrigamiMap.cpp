@@ -86,6 +86,9 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
     if (N <= 0)
         N = 12; // 安全策
 
+    double s = data.s;   // スケ―リングパラメータ
+    double mu = data.mu; // ドリフトパラメータ
+
     // 各ステップ (Ring 0 -> Ring 1 -> ... -> Ring n-1) を計算
     for (int i = 0; i < data.n; ++i)
     {
@@ -96,6 +99,13 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         double tgt_L = data.l_L[i]; // r3
         double tgt_M = data.l_M[i]; // r2
         double tgt_R = data.l_R[i]; // r1
+
+        // スケーリングを最後のみ行う
+        if (i == data.n)
+        {
+            tgt_L = s * data.l_L[i]; // r3
+            tgt_R = s * data.l_R[i]; // r1
+        }
 
         // Sigma (M=1.0, V=-1.0)
         double sigma_val = 1.0;
@@ -152,6 +162,7 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         }
     }
 
+    d_curr = d_curr / s + mu;
     return ImVec2((float)d_curr, (float)rho_curr);
 }
 
