@@ -382,16 +382,19 @@ void CreasePatternEditorCanvas::recalculate_pattern()
     bool v1_ok, v3_ok;
 
     v2 = Point(0, 0);
-    v4 = Point(l_params[0].m, 0);
+    v4 = Point(l_params[1].m, 0);
 
-    v1_ok = calculate_intersection(v2, l_params[n - 1].l, v4, l_params[0].l, 0, v1);
-    v3_ok = calculate_intersection(v2, l_params[n - 1].r, v4, l_params[0].r, 1, v3);
+    v1_ok = calculate_intersection(v2, l_params[0].l, v4, l_params[1].l, 0, v1);
+    v3_ok = calculate_intersection(v2, l_params[0].r, v4, l_params[1].r, 1, v3);
 
     if (!v1_ok)
-        v1 = Point(v2.x, v2.y + l_params[n - 1].l);
+    {
+        v1 = Point(v2.x, v2.y + l_params[0].l);
+    }
     if (!v3_ok)
-        v3 = Point(v2.x, v2.y - l_params[n - 1].r);
-
+    {
+        v3 = Point(v2.x, v2.y - l_params[0].r);
+    }
     int v1_idx = add_point(v1, !v1_ok); // 0
     int v2_idx = add_point(v2, false);  // 1
     int v3_idx = add_point(v3, !v3_ok); // 2
@@ -416,7 +419,11 @@ void CreasePatternEditorCanvas::recalculate_pattern()
         if (num_to_generate == 1)
         {
             Point v;
-            bool ok = calculate_intersection(u1, l_params[i].l, u3, l_params[i].r, 2, v);
+            bool ok;
+            if (i != n - 1)
+                ok = calculate_intersection(u1, l_params[i + 1].l, u3, l_params[i + 1].r, 2, v);
+            else
+                ok = calculate_intersection(u1, l_params[0].l, u3, l_params[0].r, 2, v);
 
             if (!ok)
             {
@@ -436,8 +443,17 @@ void CreasePatternEditorCanvas::recalculate_pattern()
         else
         { // num_to_generate == 2
             Point v_upper, v_lower;
-            bool ok_upper = calculate_intersection(u1, l_params[i].m, u2, l_params[i].r, 0, v_upper);
-            bool ok_lower = calculate_intersection(u2, l_params[i].l, u3, l_params[i].m, 1, v_lower);
+            bool ok_upper, ok_lower;
+            if (i != n - 1)
+            {
+                ok_upper = calculate_intersection(u1, l_params[i + 1].m, u2, l_params[i + 1].r, 0, v_upper);
+                ok_lower = calculate_intersection(u2, l_params[i + 1].l, u3, l_params[i + 1].m, 1, v_lower);
+            }
+            else
+            {
+                ok_upper = calculate_intersection(u1, l_params[0].m, u2, l_params[0].r, 0, v_upper);
+                ok_lower = calculate_intersection(u2, l_params[0].l, u3, l_params[0].m, 1, v_lower);
+            }
 
             if (!ok_upper)
                 v_upper = Point(u1.x, u1.y + l_params[i].m);

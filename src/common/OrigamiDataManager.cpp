@@ -8,6 +8,8 @@ OrigamiDataManager::OrigamiDataManager()
     // 例: デフォルト値の設定など
     m_data.n = 3;
     m_data.s = 1.0;
+    m_data.mu = 0.00;
+    m_data.N = 12;
     m_data.isLoaded = false;
 }
 

@@ -9,6 +9,7 @@ struct OrigamiData
     // parameters
     int n = 0;
     double s = 0.0;
+    double mu = 0.0;
     int N = 0;
 
     // data

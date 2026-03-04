@@ -2,6 +2,7 @@
 #include "imgui_internal.h"
 #include "OrigamiMap.h"
 #include "LogSystem.h"
+#include <cmath>
 
 // コンストラクタ
 DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager)
@@ -9,19 +10,23 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
       m_modelViewerWindow(manager)
 {
     // 設定の初期値
-    m_settings.domain_x_min = 0.100f;
-    m_settings.domain_x_max = 0.800f;
-    m_settings.domain_y_min = -3.14f;
-    m_settings.domain_y_max = 3.14f;
+    m_settings.domain_x_min = -3.14f;
+    m_settings.domain_x_max = 3.14f;
+    m_settings.domain_y_min = 0.0f;
+    m_settings.domain_y_max = 1.0f;
 
     m_settings.marker_size = 1.0f;
 
     const OrigamiData &initial_data = m_manager->GetData();
-    m_settings.param_N = static_cast<float>(initial_data.N);
+    m_settings.param_N = initial_data.N;
+    m_settings.param_s = initial_data.s;
+    m_settings.param_mu = initial_data.mu;
 
     m_settings.max_iterations = 20;
     m_settings.stop_on_error = true;
     m_settings.discard_on_error = true;
+    m_settings.stop_modeling_on_error = true;
+    m_settings.allow_negative_values = false;
 
     m_settings.animation_interval_ms = 60.0f;
     m_settings.current_mode = DrawMode::Grid;
@@ -35,6 +40,16 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
 
 void DynamicalSystemToolWindow::DrawContents()
 {
+    // データロード等を検知して設定に反映
+    if (m_manager->ConsumeDirtyFlag())
+    {
+        const OrigamiData &data = m_manager->GetData();
+        m_settings.param_N = static_cast<float>(data.N);
+        m_settings.param_s = data.s;
+        m_settings.param_mu = data.mu;
+        g_LogSystem.AddLog("データロードを検知: N=%d, s=%.4f, mu=%.4f に更新しました。", data.N, data.s, data.mu);
+    }
+
     ImGuiTableFlags flags = ImGuiTableFlags_Resizable | ImGuiTableFlags_BordersInnerV;
     if (ImGui::BeginTable("SplitView", 3, flags))
     {
@@ -48,17 +63,42 @@ void DynamicalSystemToolWindow::DrawContents()
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
-        // ★追加: Nの値がUIで変更されたら、即座にデータマネージャに反映する
+        // パラメータ(N, s, mu)がUIで変更されたら、即座にデータマネージャに反映する
         OrigamiData current_data = m_manager->GetData();
+        bool param_changed = false;
         if (static_cast<int>(m_settings.param_N) != current_data.N)
         {
             current_data.N = static_cast<int>(m_settings.param_N);
+            param_changed = true;
+        }
+        if (m_settings.param_s != current_data.s)
+        {
+            current_data.s = m_settings.param_s;
+            param_changed = true;
+        }
+        if (m_settings.param_mu != current_data.mu)
+        {
+            current_data.mu = m_settings.param_mu;
+            param_changed = true;
+        }
+
+        if (param_changed)
+        {
             m_manager->UpdateData(current_data);
-            g_LogSystem.AddLog("シミュレーションのモジュール数を %d に変更しました。", current_data.N);
+            g_LogSystem.AddLog("パラメータ変更: N=%d, s=%.4f, mu=%.4f", current_data.N, current_data.s, current_data.mu);
         }
 
         ImGui::TableSetColumnIndex(1);
         std::optional<ImVec2> plot_clicked_point = m_phaseDiagramWindow.DrawContents(m_settings, m_system.get());
+
+        if (m_phaseDiagramWindow.ConsumeAnimationErrorFlag())
+        {
+            if (m_settings.stop_modeling_on_error)
+            {
+                m_modelViewerWindow.StopAnimation();
+                g_LogSystem.AddLog("相図計算エラーのため、モデリングを停止しました。");
+            }
+        }
 
         ImGui::TableSetColumnIndex(2);
         ImGui::BeginChild("3DModelChild", ImVec2(0, 0), true);
@@ -72,7 +112,7 @@ void DynamicalSystemToolWindow::DrawContents()
         case SettingsAction::RunGrid:
         {
             OrigamiData data = m_manager->GetData();
-            data.N = static_cast<int>(m_settings.param_N);
+            data.N = m_settings.param_N;
             m_manager->UpdateData(data);
             g_LogSystem.AddLog("シミュレーションのモジュール数を %d に設定しました。", data.N);
         }
@@ -81,6 +121,13 @@ void DynamicalSystemToolWindow::DrawContents()
         case SettingsAction::ClearGrid:
             m_phaseDiagramWindow.ClearAllOrbits();
             g_LogSystem.AddLog("静的軌道をクリアしました。");
+            break;
+        case SettingsAction::ExportObj:
+            m_modelViewerWindow.SaveToObj(m_settings.export_filename);
+            break;
+        case SettingsAction::StopModeling:
+            m_modelViewerWindow.StopAnimation();
+            g_LogSystem.AddLog("モデリングを停止しました。");
             break;
         case SettingsAction::None:
         default:
@@ -106,10 +153,16 @@ void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &setting
     {
         for (int j = 0; j <= settings.grid_divisions_y; ++j)
         {
-            ImVec2 initial_point = ImVec2(
+            ImVec2 initial_point_ui = ImVec2(
                 settings.domain_x_min + i * dx,
                 settings.domain_y_min + j * dy);
-            Orbit orbit = m_system->generateOrbit(initial_point, settings);
+
+            // 計算エンジンには (d, rho) = (I, theta) の順で渡す必要があるため入れ替える
+            ImVec2 initial_point_calc(initial_point_ui.y, initial_point_ui.x);
+            Orbit orbit = m_system->generateOrbit(initial_point_calc, settings);
+
+            // 結果は (d, rho) で返ってくるので、UI表示用 (theta, I) = (rho, d) に入れ替える
+            std::swap(orbit.x_data, orbit.y_data);
             m_phaseDiagramWindow.AddStaticOrbit(orbit, orbit_count++);
         }
     }
@@ -122,6 +175,7 @@ void DynamicalSystemToolWindow::StartClickAnimation(ImVec2 initial_point)
 
     m_phaseDiagramWindow.StartAnimatingOrbit(initial_point);
 
-    // ★修正: 引数を分割して渡す (ImVec2 -> double, double)
-    m_modelViewerWindow.StartAnimation((double)initial_point.x, (double)initial_point.y, m_settings);
+    // 軸変更対応: 横軸(x)=theta(rho), 縦軸(y)=I(d) なので、
+    // StartAnimation(d0, rho0, ...) には (y, x) の順で渡す
+    m_modelViewerWindow.StartAnimation((double)initial_point.y, (double)initial_point.x, m_settings);
 }

@@ -1,0 +1,1 @@
+{"metadata":{"description":"Origami Tessellation Simulation Data"},"parameters":{"n":4,"s":1.0,"mu":0.0,"N":40},"data":{"k":[1,0,1,0],"sigma":["V","V","M","M"],"l_L":[1.1342,1.1932,0.9105,0.8552],"l_M":[1.1798,0.9922,0.9236,0.9913],"l_R":[1.0774,0.8522,1.0664,0.9748]}}

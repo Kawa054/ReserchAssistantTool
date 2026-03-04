@@ -1,6 +1,7 @@
 #include "ModelViewerWindow.h"
 #include "LogSystem.h"
 #include <iostream>
+#include <fstream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <string>
@@ -100,6 +101,11 @@ void ModelViewerWindow::StartAnimation(double d0, double rho0, const DiagramSett
         m_cameraTarget = glm::vec3(0.0f);
         m_cameraDistance = 8.0f;
     }
+}
+
+void ModelViewerWindow::StopAnimation()
+{
+    m_isAnimating = false;
 }
 
 void ModelViewerWindow::InitOpenGL()
@@ -342,10 +348,6 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
         glUniform3f(glGetUniformLocation(m_shaderLighting, "lightColor"), 1.0f, 1.0f, 1.0f);
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "objectColor"), 1, vs.model_color);
 
-        // Ambient計算
-        float ambientVal = 1.0f - vs.ambient_strength; // 変数名は shadow_strength の名残かもしれませんが、今は ambient_strength として渡ってきます
-        // 設定ウィンドウのUIに合わせて調整してください。
-        // SettingsWindow.cpp で "Ambient" として 0.0~1.0 を渡しているならそのまま使います。
         glUniform1f(glGetUniformLocation(m_shaderLighting, "ambientStrength"), vs.ambient_strength);
 
         glUniform1f(glGetUniformLocation(m_shaderLighting, "diffuseStrength"), vs.diffuse_strength);
@@ -428,8 +430,8 @@ GLuint ModelViewerWindow::CompileShader(GLenum type, const char *src)
 
 GLuint ModelViewerWindow::CreateLightingShader()
 {
-    const char *vsSrc = "#version 330 core\n layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; flat out vec3 FragPos; flat out vec3 Normal; uniform mat4 model; uniform mat4 view; uniform mat4 projection; void main(){ FragPos=vec3(model*vec4(aPos,1.0)); Normal=mat3(transpose(inverse(model)))*aNormal; gl_Position=projection*view*vec4(FragPos,1.0); }";
-    const char *fsSrc = "#version 330 core\n out vec4 FragColor; flat in vec3 FragPos; flat in vec3 Normal; uniform vec3 viewPos; uniform vec3 lightPos; uniform vec3 lightColor; uniform vec3 objectColor; uniform float ambientStrength; uniform float diffuseStrength; uniform float specStrength; uniform float specPower; void main(){ vec3 ambient=ambientStrength*lightColor; vec3 norm=normalize(Normal); vec3 lightDir=normalize(lightPos-FragPos); float diff=max(dot(norm,lightDir),0.0); vec3 diffuse=diffuseStrength*diff*lightColor; vec3 viewDir=normalize(viewPos-FragPos); vec3 halfwayDir=normalize(lightDir+viewDir); float spec=pow(max(dot(norm,halfwayDir),0.0),specPower); vec3 specular=specStrength*spec*lightColor; vec3 result=(ambient+diffuse)*objectColor+specular; FragColor=vec4(result,1.0); }";
+    const char *vsSrc = "#version 330 core\n layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; out vec3 FragPos; out vec3 Normal; uniform mat4 model; uniform mat4 view; uniform mat4 projection; void main(){ FragPos=vec3(model*vec4(aPos,1.0)); Normal=mat3(transpose(inverse(model)))*aNormal; gl_Position=projection*view*vec4(FragPos,1.0); }";
+    const char *fsSrc = "#version 330 core\n out vec4 FragColor; in vec3 FragPos; in vec3 Normal; uniform vec3 viewPos; uniform vec3 lightPos; uniform vec3 lightColor; uniform vec3 objectColor; uniform float ambientStrength; uniform float diffuseStrength; uniform float specStrength; uniform float specPower; void main(){ vec3 ambient=ambientStrength*lightColor; vec3 norm=normalize(Normal); vec3 lightDir=normalize(lightPos-FragPos); float diff=max(dot(norm,lightDir),0.0); vec3 diffuse=diffuseStrength*diff*lightColor; vec3 viewDir=normalize(viewPos-FragPos); vec3 halfwayDir=normalize(lightDir+viewDir); float spec=pow(max(dot(norm,halfwayDir),0.0),specPower); vec3 specular=specStrength*spec*lightColor; vec3 result=(ambient+diffuse)*objectColor+specular; FragColor=vec4(result,1.0); }";
     GLuint prog = glCreateProgram();
     GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSrc);
     GLuint fs = CompileShader(GL_FRAGMENT_SHADER, fsSrc);
@@ -439,6 +441,32 @@ GLuint ModelViewerWindow::CreateLightingShader()
     glDeleteShader(vs);
     glDeleteShader(fs);
     return prog;
+}
+
+void ModelViewerWindow::SaveToObj(const std::string &filename)
+{
+    std::ofstream out(filename);
+    if (!out)
+    {
+        g_LogSystem.AddLog("Failed to open file for export: %s", filename.c_str());
+        return;
+    }
+
+    out << "# Exported from Origami Analysis Tool\n";
+    for (const auto &v : m_vertices)
+    {
+        out << "v " << v.Position.x << " " << v.Position.y << " " << v.Position.z << "\n";
+        out << "vn " << v.Normal.x << " " << v.Normal.y << " " << v.Normal.z << "\n";
+    }
+
+    for (size_t i = 0; i < m_indices.size(); i += 3)
+    {
+        // OBJ format uses 1-based indexing
+        out << "f " << (m_indices[i] + 1) << "//" << (m_indices[i] + 1) << " "
+            << (m_indices[i + 1] + 1) << "//" << (m_indices[i + 1] + 1) << " "
+            << (m_indices[i + 2] + 1) << "//" << (m_indices[i + 2] + 1) << "\n";
+    }
+    g_LogSystem.AddLog("Model exported to %s", filename.c_str());
 }
 
 GLuint ModelViewerWindow::CreateBlackShader()

@@ -54,6 +54,11 @@ private:
     double m_scaleFactor = 1.0;
     int m_N = 30;
     int m_n = 3;
+    double m_s = 1.00;
+    double m_mu = 0.00;
+
+    double m_cur_L;
+    double m_cur_R;
 
     std::vector<int> m_k;             // 折り目の種類 (0 or 1)
     std::vector<std::string> m_sigma; // 山折り・谷折り ("V" or "M")
@@ -77,6 +82,6 @@ private:
 
     // 生成ヘルパー
     void GenerateInitialModel(double d0, double rho0, double l_L, double l_R, int N);
-    void GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k);
+    bool GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k);
     void RecalculateNormals();
 };

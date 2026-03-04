@@ -49,7 +49,7 @@ set(IMPLOT_SOURCES
 set(GLFW_DIR "${CMAKE_SOURCE_DIR}/dependencies/GLFW")
 
 # (Filament 導入前の MinGW 用パス)
-set(GLFW_LIBRARY "${GLFW_DIR}/lib-mingw-w64/libglfw3.a")
+# set(GLFW_LIBRARY "${GLFW_DIR}/lib-mingw-w64/libglfw3.a")
 
 # ------------------------------------------------
 # --- ビルドターゲットの定義 ---
@@ -85,11 +85,19 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 # ライブラリのリンク
-find_package(glfw3 REQUIRED)
-target_link_libraries(${PROJECT_NAME} glfw
-    ${GLFW_LIBRARY} # GLFW本体
+# find_package(glfw3 REQUIRED)
+set(GLFW_LIBRARY
+    "${CMAKE_SOURCE_DIR}/dependencies/GLFW/build-mingw-static/src/libglfw3.a"
+)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+    ${GLFW_LIBRARY}
     opengl32
     gdi32
+    user32
+    shell32
+    comdlg32
 )
 
 add_compile_options(-finput-charset=UTF-8)

@@ -486,8 +486,7 @@ ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/build.make
-ReserchAssistTool.exe: C:/msys64/ucrt64/lib/libglfw3.dll.a
-ReserchAssistTool.exe: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/GLFW/lib-mingw-w64/libglfw3.a
+ReserchAssistTool.exe: C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/GLFW/build-mingw-static/src/libglfw3.a
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/linkLibs.rsp
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/objects1.rsp
 ReserchAssistTool.exe: CMakeFiles/ReserchAssistTool.dir/link.txt

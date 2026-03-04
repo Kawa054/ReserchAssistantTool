@@ -3,13 +3,13 @@
 
 # compile C with C:/msys64/ucrt64/bin/gcc.exe
 # compile CXX with C:/msys64/ucrt64/bin/g++.exe
-C_DEFINES = -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD
+C_DEFINES = -DIMGUI_IMPL_OPENGL_LOADER_GLAD
 
 C_INCLUDES = @CMakeFiles/ReserchAssistTool.dir/includes_C.rsp
 
 C_FLAGS = -g
 
-CXX_DEFINES = -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD
+CXX_DEFINES = -DIMGUI_IMPL_OPENGL_LOADER_GLAD
 
 CXX_INCLUDES = @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp
 

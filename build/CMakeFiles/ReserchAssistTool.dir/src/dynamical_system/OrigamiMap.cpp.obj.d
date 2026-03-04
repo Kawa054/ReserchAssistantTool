@@ -84,7 +84,6 @@ CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
  C:/msys64/ucrt64/include/c++/15.2.0/tuple \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.h \
- C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/msys64/ucrt64/include/c++/15.2.0/string \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/char_traits.h \
@@ -115,6 +114,8 @@ CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DiagramSettings.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cmath \
  C:/msys64/ucrt64/include/math.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/specfun.h \

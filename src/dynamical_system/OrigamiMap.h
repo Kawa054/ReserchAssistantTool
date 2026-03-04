@@ -38,7 +38,7 @@ private:
                  double cur_L, double cur_R,
                  int N,
                  double tgt_R, double tgt_M, double tgt_L,
-                 double sigma) const;
+                 double sigma, bool allow_negative_values) const;
 
     /**
      * @brief 写像 G (連結変換 / Connectivity Transformation)

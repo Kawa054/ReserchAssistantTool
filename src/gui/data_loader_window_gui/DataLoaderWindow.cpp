@@ -151,6 +151,7 @@ void DataLoaderWindow::DrawDataLoaderTab()
             // JSONからOrigamiData構造体にデータを移す
             m_origamiData.n = j["parameters"]["n"];
             m_origamiData.s = j["parameters"]["s"];
+            m_origamiData.mu = j["parameters"]["mu"];
             m_origamiData.N = j["parameters"]["N"];
             m_origamiData.k = j["data"]["k"].get<std::vector<int>>();
             m_origamiData.sigma = j["data"]["sigma"].get<std::vector<std::string>>();
