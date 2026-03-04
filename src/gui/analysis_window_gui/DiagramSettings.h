@@ -9,15 +9,16 @@ struct ModelViewerSettings
 {
     bool is_visible = true;
     bool auto_reset_camera = true;
-    float bg_color[3] = {0.1f, 0.1f, 0.12f};
-    float model_color[3] = {0.8f, 0.8f, 0.8f};
+    bool auto_adjust_light = true;
+    float bg_color[3] = {0.9f, 0.9f, 0.9f};
+    float model_color[3] = {0.39f, 0.70f, 0.86f};
     bool show_edges = true;
-    float edge_color[4] = {0.1f, 0.1f, 0.1f, 0.5f};
-    float light_pos[3] = {1.0f, 1.0f, 1.0f};
-    float ambient_strength = 0.3f;
-    float diffuse_strength = 1.0f;
-    float spec_strength = 0.5f;
-    float spec_power = 32.0f;
+    float edge_color[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    float light_pos[3] = {10.0f, 10.0f, -20.0f};
+    float ambient_strength = 0.4f;
+    float diffuse_strength = 0.6f;
+    float spec_strength = 0.0f;
+    float spec_power = 40.0f;
 };
 
 enum class DrawMode
@@ -36,13 +37,15 @@ struct DiagramSettings
 
     // Parameters
     float param_N;
-    float param_mu;
-    float param_s;
+    float param_mu; // ★追加
+    float param_s;  // ★追加
 
     // Simulation
     int max_iterations;
     bool stop_on_error;
     bool discard_on_error;
+    bool stop_modeling_on_error;
+    bool allow_negative_values;
 
     // Mode
     DrawMode current_mode;

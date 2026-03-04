@@ -6,6 +6,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/rotate_vector.hpp>
 #include <cmath>
+#include <limits>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -56,38 +57,68 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
 
     for (int i = 0; i < m_n; i++)
     {
-        // 毎回のジグザグの3点を取得
+        // 1. インデックスの解決
+        // i=0 のときは前のリングの最後(n-1)から接続、それ以外は i-1 から接続
+        int prev_idx = (i == 0) ? m_n - 1 : i - 1;
+
+        // 毎回のジグザグの3点を取得（これは prev_idx に対応するジグザグの頂点）
         glm::dvec3 r_U1 = glm::dvec3(m_vertices[m_currentZigzagIndices[0]].Position);
         glm::dvec3 r_U2 = glm::dvec3(m_vertices[m_currentZigzagIndices[1]].Position);
         glm::dvec3 r_U3 = glm::dvec3(m_vertices[m_currentZigzagIndices[2]].Position);
+
         int MV_sign = (m_sigma[i] == "M" ? 1 : -1);
 
-        std::cout << m_d << std::endl;
+        // 2. 前回のジグザグの長さを取得
+        double prev_lL = m_l_L[prev_idx];
+        double prev_lR = m_l_R[prev_idx];
+
+        // 3. スワップ処理 (Case 1 対策)
+        // 前回のステップがCase 1 (k=1) だった場合、前回のジグザグの「出力」としての左右は入れ替わっている
+        if (m_k[prev_idx] == 1)
+        {
+            std::swap(prev_lL, prev_lR);
+        }
+
+        // 4. d, rho の計算と次世代の生成
         if (i == 0)
         {
-            // 初期だけ更新なし
+            // 初回ステップ(currentStep==0)以外は、前の形状から d, rho を計測
             if (m_currentStep != 0)
             {
                 m_d = f1(r_U1, r_U3);
-                m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L.back(), m_l_R.back());
+                // 修正: f2には「U1...U3を形成しているエッジ長」を渡す必要があるので prev を使う
+                m_rho = f2(r_U1, r_U2, r_U3, m_d, prev_lL, prev_lR);
             }
-            GenerateNextZigzag(m_d, m_rho, m_l_L.back(), m_l_R.back(), m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
-        }
-        else if (i == m_n - 1)
-        {
-            // ドリフト処理 + スケーリングの調整
-            m_d = f1(r_U1, r_U3);
-            m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
-            GenerateNextZigzag(m_d + m_mu, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_s * m_l_L[i], m_l_M[i], m_s * m_l_R[i], m_N, MV_sign, m_k[i]);
+            // 修正: 第3,4引数にスワップ済みの prev_lL, prev_lR を渡す
+            if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+            {
+                return false;
+            }
         }
         else
         {
-            m_d = f1(r_U1, r_U3);
-            m_rho = f2(r_U1, r_U2, r_U3, m_d, m_l_L[i], m_l_R[i]);
-            GenerateNextZigzag(m_d, m_rho, m_l_L[i - 1], m_l_R[i - 1], m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]);
+            // ドリフト項の適用判定 (i == m_n - 1 の場合のみ)
+            double current_d = f1(r_U1, r_U3);
+            if (i == m_n - 1)
+            {
+                current_d += m_mu; // ドリフト加算
+            }
+            m_d = current_d;
+
+            // 修正: ここでも prev_lL, prev_lR を使用 (元のコードの m_l_L[i] は誤りである可能性が高い)
+            m_rho = f2(r_U1, r_U2, r_U3, m_d - (i == m_n - 1 ? m_mu : 0.0), prev_lL, prev_lR);
+
+            // 修正: 第3,4引数にスワップ済みの prev_lL, prev_lR を渡す
+            if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+            {
+                return false;
+            }
         }
     }
+
     m_currentStep++;
+
+    // スケーリングの適用
     for (int i = 0; i < m_n; i++)
     {
         m_l_L[i] = m_s * m_l_L[i];
@@ -135,25 +166,66 @@ glm::dvec3 OrigamiModeler::rotate_around_x_axis(glm::dvec3 point, double theta) 
 
 glm::dvec3 OrigamiModeler::get_three_sphere_intersection(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, double d, double rho, double l_L, double l_R, double r1, double r2, double r3, double MV_sign) const
 {
-    // ローカル座標のベクトルを計算するので、簡約化した式は使えない
-    glm::dvec3 u21 = r_U2 - r_U1;
-    glm::dvec3 u31 = r_U3 - r_U1;
-    double dist_12 = glm::length(u21); // |U2 - U1|
-    glm::dvec3 e1 = glm::normalize(u21);
-    glm::dvec3 plane_normal = glm::cross(u21, u31);
-    glm::dvec3 e3 = glm::normalize(plane_normal);
-    glm::dvec3 e2 = glm::cross(e3, e1);
-    double e1_comp = (r1 * r1 + dist_12 * dist_12 - r2 * r2) / (2.0 * dist_12);
+    // --- 1. Define Local Coordinate System (Source: 802-803) ---
+    // Origin is at r_U1.
 
+    // e1 definition: unit vector along U1->U2
+    glm::dvec3 u21 = r_U2 - r_U1;
+    double dist_u21 = glm::length(u21); // |r_U2 - r_U1|
+    glm::dvec3 e1 = glm::normalize(u21);
+
+    // e2 definition: derived from U3
+    // According to the paper, e2 is in the plane of U1,U2,U3 and perpendicular to e1.
+    // It is calculated by projecting U3 onto the plane perpendicular to e1.
+    glm::dvec3 u31 = r_U3 - r_U1;
     double u31_dot_e1 = glm::dot(u31, e1);
+
+    // Gram-Schmidt orthogonalization to get the vector component perpendicular to e1
+    glm::dvec3 u31_perp = u31 - u31_dot_e1 * e1;
+    glm::dvec3 e2 = glm::normalize(u31_perp);
+
+    // e3 definition: e3 = e1 x e2
+    glm::dvec3 e3 = glm::cross(e1, e2);
+
+    // --- 2. Calculate Coefficients (Source: 804-806) ---
+    // We denote the coefficients as epsilon_1, epsilon_2, epsilon_3 corresponding to e1, e2, e3.
+
+    // Calculate epsilon_1 (Equation B1) [cite: 804]
+    // e1 = (r1^2 + |u21|^2 - r2^2) / (2 * |u21|)
+    double epsilon_1 = (r1 * r1 + dist_u21 * dist_u21 - r2 * r2) / (2.0 * dist_u21);
+
+    // Calculate epsilon_2 (Equation B2)
+    // Need dot product of (r_U3 - r_U1) and e2.
     double u31_dot_e2 = glm::dot(u31, e2);
 
-    double e2_comp = (r1 * r1 - r3 * r3 + glm::dot(u31, u31) - 2.0 * e1_comp * u31_dot_e1) / (2.0 * u31_dot_e2);
+    // The formula in the paper:
+    // e2 = (1 / (2 * (u31 . e2))) * (r1^2 - r3^2 + (u31 . e1)^2 + (u31 . e2)^2 - 2 * epsilon_1 * (u31 . e1))
+    // Note: ((r_U3 - r_U1) . e1) is u31_dot_e1
+    //       ((r_U3 - r_U1) . e2) is u31_dot_e2
+    double term1 = r1 * r1 - r3 * r3;
+    double term2 = u31_dot_e1 * u31_dot_e1;
+    double term3 = u31_dot_e2 * u31_dot_e2;
+    double term4 = 2.0 * epsilon_1 * u31_dot_e1;
 
-    double inside_root = r1 * r1 - e1_comp * e1_comp - e2_comp * e2_comp;
-    double e3_comp = MV_sign * std::sqrt(max_zero(inside_root));
+    double epsilon_2 = (term1 + term2 + term3 - term4) / (2.0 * u31_dot_e2);
 
-    return r_U1 + e1_comp * e1 + e2_comp * e2 + e3_comp * e3;
+    // Calculate epsilon_3 (Equation B3) [cite: 806]
+    // e3 = +/- sqrt(r1^2 - epsilon_1^2 - epsilon_2^2)
+    // The sign corresponds to MV_sign (Source: 810)
+    double inside_root = r1 * r1 - epsilon_1 * epsilon_1 - epsilon_2 * epsilon_2;
+
+    // 負の値になった場合は計算不能としてNaNを返す (許容誤差 -1e-5)
+    if (inside_root < -1e-5)
+        return glm::dvec3(std::numeric_limits<double>::quiet_NaN());
+
+    // 微小な負の値は0とみなす
+    if (inside_root < 0.0)
+        inside_root = 0.0;
+    double epsilon_3 = MV_sign * std::sqrt(inside_root);
+
+    // --- 3. Construct the Intersection Vertex V (Source: 811) ---
+    // r_V = r_U1 + epsilon_1 * e1 + epsilon_2 * e2 + epsilon_3 * e3
+    return r_U1 + epsilon_1 * e1 + epsilon_2 * e2 + epsilon_3 * e3;
 }
 
 void OrigamiModeler::GenerateInitialModel(double d0, double rho0, double l_L, double l_R, int N)
@@ -201,7 +273,7 @@ void OrigamiModeler::GenerateInitialModel(double d0, double rho0, double l_L, do
     }
 }
 
-void OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k)
+bool OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k)
 {
     std::vector<int> nextZigzagIndices; // 今回作成するジグザグ情報用配列
     int start_vertex_count = (int)m_vertices.size();
@@ -213,6 +285,11 @@ void OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double
 
     // 三球交差点を求め頂点へ追加
     glm::dvec3 nextP = get_three_sphere_intersection(r_U1, r_U2, r_U3, d, rho, l_L, l_R, r1, r2, r3, MV_sign);
+
+    // 計算結果がNaNの場合は失敗として処理
+    if (std::isnan(nextP.x))
+        return false;
+
     m_vertices.push_back({glm::vec3(nextP), glm::vec3(0)});
 
     int idx_P = start_vertex_count;
@@ -284,6 +361,7 @@ void OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double
         m_indices.push_back(current_new_idx);
     }
     m_currentZigzagIndices = nextZigzagIndices;
+    return true;
 }
 
 void OrigamiModeler::RecalculateNormals()

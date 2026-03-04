@@ -43,18 +43,27 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     else // DrawMode::Click
     {
         ImGui::Text("クリックモード設定");
-        ImGui::TextWrapped("相図内をクリックして初期値(d, rho)を与えます。");
+        ImGui::TextWrapped("相図内をクリックして初期値(theta, I)を与えます。");
         ImGui::InputFloat("アニメーション間隔 (ms)", &settings.animation_interval_ms, 1.0f, 10.0f, "%.1f");
         if (settings.animation_interval_ms < 0.0f)
             settings.animation_interval_ms = 0.0f;
     }
     ImGui::Separator();
-
+    if (ImGui::Button("モデリング停止"))
+    {
+        action = SettingsAction::StopModeling;
+    }
+    ImGui::Separator();
     ImGui::Text("パラメータ初期設定");
-    ImGui::InputInt("モジュール数 N", &settings.param_N, 20);
+    int n_val = (int)settings.param_N;
+    if (ImGui::InputInt("モジュール数 N", &n_val, 1))
+    {
+        settings.param_N = (float)n_val;
+    }
     ImGui::InputFloat("スケーリング係数 s", &settings.param_s, 0.001f, 0.1f, "%.5f");
     ImGui::InputFloat("ドリフト項 mu", &settings.param_mu, 0.001f, 0.1f, "%.5f");
     ImGui::InputInt("イテレーション数", &settings.max_iterations, 20);
+
     ImGui::Separator();
 
     ImGui::Text("相図描画設定");
@@ -66,6 +75,13 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
 
     ImGui::Text("計算ルール");
     ImGui::Checkbox("計算エラー時に打ち切り", &settings.stop_on_error);
+    if (settings.stop_on_error)
+    {
+        ImGui::Indent();
+        ImGui::Checkbox("連動してモデリングも停止", &settings.stop_modeling_on_error);
+        ImGui::Unindent();
+    }
+    ImGui::Checkbox("負の値(d < 0)を許容する", &settings.allow_negative_values);
     ImGui::Checkbox("エラー軌道は描画しない", &settings.discard_on_error);
 
     // --- 3D設定 ---
@@ -141,6 +157,8 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
                     g_LogSystem.AddLog("File dialog is not supported on this platform.");
 #endif
                 }
+
+                ImGui::Separator();
             }
         }
     }

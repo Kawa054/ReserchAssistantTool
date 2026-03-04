@@ -286,6 +286,7 @@ CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h \
  C:/msys64/ucrt64/include/c++/15.2.0/cstddef \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
+ C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DiagramSettings.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.h \
  C:/msys64/ucrt64/include/c++/15.2.0/vector \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_vector.h \

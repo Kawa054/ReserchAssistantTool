@@ -107,6 +107,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
  C:/msys64/ucrt64/include/c++/15.2.0/tuple \
+ C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DiagramSettings.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.h \
  C:/msys64/ucrt64/include/windows.h C:/msys64/ucrt64/include/sdkddkver.h \
  C:/msys64/ucrt64/include/excpt.h C:/msys64/ucrt64/include/windef.h \

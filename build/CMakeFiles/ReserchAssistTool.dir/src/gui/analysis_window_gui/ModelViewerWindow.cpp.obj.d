@@ -108,6 +108,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.c
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/uses_allocator_args.h \
  C:/msys64/ucrt64/include/c++/15.2.0/tuple \
+ C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DiagramSettings.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glad/include/glad/glad.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glad/include/KHR/khrplatform.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdint.h \

@@ -294,6 +294,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.
  C:/msys64/ucrt64/include/_mingw_stdarg.h \
  C:/msys64/ucrt64/include/string.h \
  C:/msys64/ucrt64/include/sec_api/string_s.h \
+ C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DiagramSettings.h \
  C:/msys64/ucrt64/include/c++/15.2.0/iostream \
  C:/msys64/ucrt64/include/c++/15.2.0/ostream \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream.h \

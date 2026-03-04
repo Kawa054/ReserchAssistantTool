@@ -120,9 +120,9 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         // 変数名と意味の対応に注意が必要です。ここではPythonの実装ロジックに忠実に合わせます。
         // Python呼び出し: f(..., l_vals[i][2], l_vals[i][1], l_vals[i][0], ...) -> r1=R, r2=M, r3=L
 
-        ImVec2 resF = funcF(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val);
+        ImVec2 resF = funcF(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val, settings.allow_negative_values);
 
-        if (std::isnan(resF.x) || std::isnan(resF.y) || resF.x < 0.0)
+        if (std::isnan(resF.x) || std::isnan(resF.y) || (!settings.allow_negative_values && resF.x < 0.0))
         {
             // d < 0 もエラーとして扱う
             return ImVec2(nan_val, nan_val);
@@ -148,7 +148,7 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
             // Python: g(d, rho, l_L, l_R, N)
             ImVec2 resG = funcG(d_curr, rho_curr, cur_L, cur_R, N);
 
-            if (std::isnan(resG.x) || std::isnan(resG.y) || resG.x < 0.0)
+            if (std::isnan(resG.x) || std::isnan(resG.y) || (!settings.allow_negative_values && resG.x < 0.0))
             {
                 // d < 0 もエラーとして扱う
                 return ImVec2(nan_val, nan_val);
@@ -162,6 +162,7 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         }
     }
 
+    // scaling and add drifts
     d_curr = (float)(d_curr / s + mu);
     return ImVec2(d_curr, (float)rho_curr);
 }
@@ -173,7 +174,8 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
                          double cur_L, double cur_R,
                          int N,
                          double r1, double r2, double r3,
-                         double sigma) const
+                         double sigma,
+                         bool allow_negative_values) const
 {
     const float nan_val = std::numeric_limits<float>::quiet_NaN();
     const double eps = 1e-9;
@@ -195,10 +197,11 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
         return ImVec2(nan_val, nan_val);
 
     double u2_term = (cur_L * cur_L + (2 * d) * (2 * d) - cur_R * cur_R) / denom;
-    if (1.0 - u2_term * u2_term < 0)
+    // 許容誤差を含めてチェック
+    if (1.0 - u2_term * u2_term < -eps)
         return ImVec2(nan_val, nan_val);
 
-    double sqrt_u2 = std::sqrt(1.0 - u2_term * u2_term);
+    double sqrt_u2 = std::sqrt(std::max(0.0, 1.0 - u2_term * u2_term));
     Vec3 r_U2 = Vec3(0, d - cur_L * u2_term, d / tan_val) +
                 cur_L * sqrt_u2 * Vec3(std::cos(rho), 0, std::sin(rho));
 
@@ -225,11 +228,12 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     double e2 = ((r1 * r1 - r3 * r3 + U13_e1 * U13_e1) + U13_e2 * U13_e2 - 2 * e1 * U13_e1) / (2 * U13_e2);
     double term_e3 = r1 * r1 - e1 * e1 - e2 * e2;
 
-    if (term_e3 < 0)
+    // 許容誤差を含めてチェック
+    if (term_e3 < -eps)
         return ImVec2(nan_val, nan_val);
 
     // 複号の選択 (sigma)
-    double e3 = sigma * std::sqrt(term_e3);
+    double e3 = sigma * std::sqrt(std::max(0.0, term_e3));
     Vec3 vec_e3 = vec_e1.cross(vec_e2);
     Vec3 r_V_sigma = r_U1 + e1 * vec_e1 + e2 * vec_e2 + e3 * vec_e3;
 
@@ -254,7 +258,7 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     Vec3 n_vector = Vec3(0, std::cos(M_PI / (double)N), std::sin(M_PI / (double)N));
 
     // 対称の場合に打ち切るため。折り返し部分を
-    if ((r_U3_next - r_U1_next).dot(n_vector) > 0)
+    if (!allow_negative_values && (r_U3_next - r_U1_next).dot(n_vector) > 0)
     {
         return ImVec2(nan_val, nan_val);
     }
@@ -281,6 +285,7 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
     Vec3 v_norm = v / norm_v;
 
     double cos_comp = v_norm.dot(e_x);
+
     Vec3 base_vector = base_diff / dist_next;
     double sin_comp_raw = v_norm.cross(e_x).dot(base_vector);
 
@@ -302,10 +307,10 @@ ImVec2 OrigamiMap::funcG(double d, double rho, double l_L, double l_R, int N) co
 
     // S_sqrt 計算
     double term_inside = 16 * d * d * r3 * r3 - std::pow(4 * d * d + r3 * r3 - r1 * r1, 2);
-    if (term_inside < 0)
+    if (term_inside < -1e-9)
         return ImVec2(nan_val, nan_val);
 
-    double S_sqrt = std::sqrt(term_inside);
+    double S_sqrt = std::sqrt(std::max(0.0, term_inside));
     double tan_pi_N = std::tan(M_PI / (double)N);
     double cot_val = 1.0 / tan_pi_N;
     double sin_val = std::sin(M_PI / (double)N);

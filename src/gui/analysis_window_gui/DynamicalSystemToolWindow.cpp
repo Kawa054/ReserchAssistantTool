@@ -2,6 +2,7 @@
 #include "imgui_internal.h"
 #include "OrigamiMap.h"
 #include "LogSystem.h"
+#include <cmath>
 
 // コンストラクタ
 DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager)
@@ -9,10 +10,10 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
       m_modelViewerWindow(manager)
 {
     // 設定の初期値
-    m_settings.domain_x_min = 0.100f;
-    m_settings.domain_x_max = 0.800f;
-    m_settings.domain_y_min = -3.14f;
-    m_settings.domain_y_max = 3.14f;
+    m_settings.domain_x_min = -3.14f;
+    m_settings.domain_x_max = 3.14f;
+    m_settings.domain_y_min = 0.0f;
+    m_settings.domain_y_max = 1.0f;
 
     m_settings.marker_size = 1.0f;
 
@@ -24,6 +25,8 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
     m_settings.max_iterations = 20;
     m_settings.stop_on_error = true;
     m_settings.discard_on_error = true;
+    m_settings.stop_modeling_on_error = true;
+    m_settings.allow_negative_values = false;
 
     m_settings.animation_interval_ms = 60.0f;
     m_settings.current_mode = DrawMode::Grid;
@@ -88,6 +91,15 @@ void DynamicalSystemToolWindow::DrawContents()
         ImGui::TableSetColumnIndex(1);
         std::optional<ImVec2> plot_clicked_point = m_phaseDiagramWindow.DrawContents(m_settings, m_system.get());
 
+        if (m_phaseDiagramWindow.ConsumeAnimationErrorFlag())
+        {
+            if (m_settings.stop_modeling_on_error)
+            {
+                m_modelViewerWindow.StopAnimation();
+                g_LogSystem.AddLog("相図計算エラーのため、モデリングを停止しました。");
+            }
+        }
+
         ImGui::TableSetColumnIndex(2);
         ImGui::BeginChild("3DModelChild", ImVec2(0, 0), true);
         m_modelViewerWindow.DrawContents(m_settings);
@@ -113,6 +125,10 @@ void DynamicalSystemToolWindow::DrawContents()
         case SettingsAction::ExportObj:
             m_modelViewerWindow.SaveToObj(m_settings.export_filename);
             break;
+        case SettingsAction::StopModeling:
+            m_modelViewerWindow.StopAnimation();
+            g_LogSystem.AddLog("モデリングを停止しました。");
+            break;
         case SettingsAction::None:
         default:
             break;
@@ -137,10 +153,16 @@ void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &setting
     {
         for (int j = 0; j <= settings.grid_divisions_y; ++j)
         {
-            ImVec2 initial_point = ImVec2(
+            ImVec2 initial_point_ui = ImVec2(
                 settings.domain_x_min + i * dx,
                 settings.domain_y_min + j * dy);
-            Orbit orbit = m_system->generateOrbit(initial_point, settings);
+
+            // 計算エンジンには (d, rho) = (I, theta) の順で渡す必要があるため入れ替える
+            ImVec2 initial_point_calc(initial_point_ui.y, initial_point_ui.x);
+            Orbit orbit = m_system->generateOrbit(initial_point_calc, settings);
+
+            // 結果は (d, rho) で返ってくるので、UI表示用 (theta, I) = (rho, d) に入れ替える
+            std::swap(orbit.x_data, orbit.y_data);
             m_phaseDiagramWindow.AddStaticOrbit(orbit, orbit_count++);
         }
     }
@@ -153,6 +175,7 @@ void DynamicalSystemToolWindow::StartClickAnimation(ImVec2 initial_point)
 
     m_phaseDiagramWindow.StartAnimatingOrbit(initial_point);
 
-    // ★修正: 引数を分割して渡す (ImVec2 -> double, double)
-    m_modelViewerWindow.StartAnimation((double)initial_point.x, (double)initial_point.y, m_settings);
+    // 軸変更対応: 横軸(x)=theta(rho), 縦軸(y)=I(d) なので、
+    // StartAnimation(d0, rho0, ...) には (y, x) の順で渡す
+    m_modelViewerWindow.StartAnimation((double)initial_point.y, (double)initial_point.x, m_settings);
 }

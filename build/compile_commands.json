@@ -1,145 +1,145 @@
 [
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\LogSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\LogSystem.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\LogSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\LogSystem.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/common/LogSystem.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/common/LogSystem.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\OrigamiDataManager.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\OrigamiDataManager.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\common\\OrigamiDataManager.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\common\\OrigamiDataManager.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/common/OrigamiDataManager.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/common/OrigamiDataManager.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\DynamicalSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\DynamicalSystem.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\DynamicalSystem.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\DynamicalSystem.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/DynamicalSystem.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\OrigamiMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\OrigamiMap.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\OrigamiMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\OrigamiMap.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/OrigamiMap.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/OrigamiMap.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\StandardMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\StandardMap.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\dynamical_system\\StandardMap.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\dynamical_system\\StandardMap.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/StandardMap.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/dynamical_system/StandardMap.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\DynamicalSystemToolWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/DynamicalSystemToolWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\ModelViewerWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\ModelViewerWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\ModelViewerWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\ModelViewerWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/ModelViewerWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/ModelViewerWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\OrigamiModeler.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/OrigamiModeler.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/OrigamiModeler.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\PhaseDiagramWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\SettingsWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\SettingsWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\analysis_window_gui\\SettingsWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\analysis_window_gui\\SettingsWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/analysis_window_gui/SettingsWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/SettingsWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternEditorCanvas.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternEditorCanvas.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternEditorCanvas.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternEditorCanvas.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternEditorCanvas.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternMakerWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternMakerWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternMakerWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternMakerWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternMakerWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternSettingsPanel.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternSettingsPanel.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternSettingsPanel.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\crease_pattern_maker_window_gui\\CreasePatternSettingsPanel.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/crease_pattern_maker_window_gui/CreasePatternSettingsPanel.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\data_loader_window_gui\\DataLoaderWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\data_loader_window_gui\\DataLoaderWindow.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\gui\\data_loader_window_gui\\DataLoaderWindow.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\gui\\data_loader_window_gui\\DataLoaderWindow.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/gui/data_loader_window_gui/DataLoaderWindow.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/gui/data_loader_window_gui/DataLoaderWindow.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\main.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\main.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\src\\main.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\src\\main.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/src/main.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/src/main.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_C.rsp -g -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\glad\\src\\glad.c.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\glad\\src\\glad.c",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_C.rsp -g -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\glad\\src\\glad.c.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\glad\\src\\glad.c",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/glad/src/glad.c",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/glad/src/glad.c.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_draw.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_draw.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_draw.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_draw.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_draw.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_draw.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_tables.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_tables.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_tables.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_tables.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_tables.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_tables.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_widgets.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_widgets.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_widgets.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_widgets.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_widgets.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_widgets.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_impl_glfw.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_impl_glfw.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_impl_glfw.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_impl_glfw.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_glfw.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_glfw.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_impl_opengl3.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_impl_opengl3.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\imgui\\imgui_impl_opengl3.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\imgui\\imgui_impl_opengl3.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/imgui/imgui_impl_opengl3.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/imgui/imgui_impl_opengl3.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\implot\\implot.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\implot\\implot.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\implot\\implot.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\implot\\implot.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot.cpp.obj"
 },
 {
   "directory": "C:/Users/kawa0/Documents/ReserchAssistTool/build",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\implot\\implot_items.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\implot\\implot_items.cpp",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DIMGUI_IMPL_OPENGL_LOADER_GLAD @CMakeFiles/ReserchAssistTool.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\ReserchAssistTool.dir\\dependencies\\implot\\implot_items.cpp.obj -c C:\\Users\\kawa0\\Documents\\ReserchAssistTool\\dependencies\\implot\\implot_items.cpp",
   "file": "C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_items.cpp",
   "output": "CMakeFiles/ReserchAssistTool.dir/dependencies/implot/implot_items.cpp.obj"
 }

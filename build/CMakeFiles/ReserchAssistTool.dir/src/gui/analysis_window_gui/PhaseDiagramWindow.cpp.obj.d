@@ -121,6 +121,7 @@ CMakeFiles/ReserchAssistTool.dir/src/gui/analysis_window_gui/PhaseDiagramWindow.
  C:/msys64/ucrt64/include/c++/15.2.0/cerrno \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/charconv.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc \
+ C:\Users\kawa0\Documents\ReserchAssistTool\src\gui\analysis_window_gui\DiagramSettings.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/src/dynamical_system/DynamicalSystem.h \
  C:/Users/kawa0/Documents/ReserchAssistTool/dependencies/implot/implot_internal.h \
  C:/msys64/ucrt64/include/time.h C:/msys64/ucrt64/include/sys/timeb.h \
