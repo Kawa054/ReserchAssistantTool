@@ -2,7 +2,11 @@
 
 #include "imgui.h"
 #include "SettingsWindow.h"
+#ifdef __EMSCRIPTEN__
+#include <GLES3/gl3.h>
+#else
 #include <glad/glad.h>
+#endif
 #include <glm/glm.hpp>
 #include <vector>
 #include <memory>
@@ -19,10 +23,11 @@ public:
     ModelViewerWindow(OrigamiDataManager *manager);
     ~ModelViewerWindow();
 
-    void DrawContents(DiagramSettings &settings);
+    void DrawContents(DiagramSettings &settings, bool annular=true);
     void SetModelData(const std::vector<ModelVertex> &vertices, const std::vector<unsigned int> &indices);
     void StartAnimation(double d0, double rho0, const DiagramSettings &settings);
     void StopAnimation();
+    void FrameModel(bool tube, bool front=false);
     void SaveToObj(const std::string &filename);
 
 private:
@@ -34,6 +39,9 @@ private:
     // --- OpenGL Resources ---
     bool m_isInitialized = false;
     GLuint m_VAO = 0, m_VBO = 0, m_EBO = 0;
+#ifdef __EMSCRIPTEN__
+    GLuint m_edgeBuffer = 0;
+#endif
     GLuint m_shaderLighting = 0;
     GLuint m_shaderBlack = 0;
 
@@ -49,10 +57,6 @@ private:
     float m_cameraYaw = 0.0f;
     float m_cameraPitch = 0.0f;
     glm::vec3 m_cameraPos = {0.0f, 0.0f, 5.0f};
-    // ★追加: 動的ライト位置
-    glm::vec3 m_dynamicLightPos = {10.0f, 10.0f, -20.0f};
-    bool m_isLightPosDynamic = false;
-
     // --- Model Data ---
     std::vector<ModelVertex> m_vertices;
     std::vector<unsigned int> m_indices;

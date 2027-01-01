@@ -1,77 +1,43 @@
 #pragma once
+#include "BoundaryPattern.h"
+#include <optional>
 
-#include "imgui.h"
-#include <string>
-#include <vector>
-#include "OrigamiDataManager.h" // ★ 追加
-
-// -----------------------------------------------------------------
-// 型定義
-// -----------------------------------------------------------------
-using Point = ImVec2;
-
-struct CreaseParams
-{
-    double r = 1.0;
-    double m = 1.0;
-    double l = 1.0;
-};
-
-struct Line
-{
-    int p1_idx;
-    int p2_idx;
-};
-
-struct Vertex
-{
-    Point pos;
-    bool failed = false;
-};
-
-enum class SettingsChangeType
-{
-    None,
-    ValueChanged,
-    ApplyRequested,
-    ResetRequested
-};
-
-// -----------------------------------------------------------------
-
-class CreasePatternSettingsPanel
-{
+class CreasePatternSettingsPanel {
 public:
-    // ★ コンストラクタを変更
-    CreasePatternSettingsPanel(OrigamiDataManager *manager);
-
-    SettingsChangeType draw();
-    void reset_to_default();
-
-    // --- EditorCanvas がアクセスするデータ ---
-    int m_n;
-    double m_s;
-    std::vector<CreaseParams> m_l_params;
-    std::vector<bool> m_g_checks;
-    std::vector<bool> m_l_is_valley;
-
-    // --- デフォルト用データ ---
-    int m_default_n;
-    double m_default_s;
-    std::vector<CreaseParams> m_default_l_params;
-    std::vector<bool> m_default_g_checks;
-    std::vector<bool> m_default_l_is_valley;
-
-    bool m_auto_apply;
+    explicit CreasePatternSettingsPanel(OrigamiDataManager* manager);
+    void draw();
+    void sync();
+    void remember();
+    void applyGeometry();
+    void changeFold(int i, crease::Side side);
+    void exportSVG(bool full);
+    void refresh();
+    boundary::Design& design;
+    bool special() const { return design.system!=0; }
+    bool moveJoint(int i, crease::Point point);
+    OrigamiData data;
+    crease::Module module;
+    crease::Pattern unit, sheet;
+    int selected = 0;
+    std::optional<crease::Side> focusedLength;
+    int rings = 10;
+    unsigned viewVersion = 0;
 
 private:
-    void export_to_json(const std::string &filename);
-
-    // ★ 追加: データマネージャへのポインタ
-    OrigamiDataManager *m_manager;
-
-    // ★ 追加: マネージャとの同期・更新関数
-    void SyncFromManager();
-    void ApplyToManager();
-    void UpdateDefaultValues();
+    int activeSystem = 0;
+    unsigned seen = 0;
+    int completed = 0;
+    std::string issue;
+    std::optional<boundary::Design> undoDesign;
+    void drawBoundary();
+    void refreshBoundary();
+    OrigamiDataManager* manager;
+    unsigned loaded = 0;
+    OrigamiData initial;
+    std::optional<OrigamiData> previous;
+    bool automatic = true;
+    bool pending = false;
+    void modified(bool lengthsChanged);
+    void apply();
+    void saveJSON();
 };

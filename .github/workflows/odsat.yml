@@ -1,0 +1,77 @@
+name: ODSAT
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy the tested demo and Windows ZIP to GitHub Pages
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Windows app with bundled GLFW
+        run: |
+          cmake -S . -B .odsat/desktop -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+          cmake --build .odsat/desktop --parallel 4
+      - name: Verify crease topology and module editing
+        run: |
+          g++ -std=c++17 -I src/common -I dependencies/glm tests/module_pattern.cpp src/common/ModulePattern.cpp -o .odsat/module-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .odsat/module-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          g++ -std=c++17 -I src/common -I dependencies/glm tests/boundary_pattern.cpp src/common/ModulePattern.cpp src/common/BoundaryPattern.cpp src/dynamical_system/Maxwell.cpp src/dynamical_system/Spidron.cpp -o .odsat/boundary-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .odsat/boundary-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          g++ -std=c++17 -I src/common -I src/gui/analysis_window_gui -I src/dynamical_system -I dependencies/glm -I dependencies/imgui tests/model_step.cpp src/common/OrigamiDataManager.cpp src/dynamical_system/DynamicalSystem.cpp src/dynamical_system/OrigamiMap.cpp src/gui/analysis_window_gui/OrigamiModeler.cpp -o .odsat/model-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .odsat/model-test.exe
+      - name: Install local Emscripten toolchain
+        run: |
+          git clone --depth 1 --branch 4.0.23 https://github.com/emscripten-core/emsdk.git .odsat/emsdk
+          python .odsat/emsdk/emsdk.py install 4.0.23
+          python .odsat/emsdk/emsdk.py activate 4.0.23
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - run: python scripts/package_release.py
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ODSAT
+          path: dist/
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: .odsat/site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish only the static site
+        id: deployment
+        uses: actions/deploy-pages@v4

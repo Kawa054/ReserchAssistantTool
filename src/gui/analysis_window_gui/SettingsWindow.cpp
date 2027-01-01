@@ -15,7 +15,6 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     SettingsAction action = SettingsAction::None;
 
     // --- 描画モード ---
-    ImGui::Text("描画モード");
     ImGui::RadioButton("グリッド描画", (int *)(&settings.current_mode), (int)DrawMode::Grid);
     ImGui::SameLine();
     ImGui::RadioButton("クリック描画", (int *)(&settings.current_mode), (int)DrawMode::Click);
@@ -60,9 +59,17 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     {
         settings.param_N = (float)n_val;
     }
-    ImGui::InputFloat("スケーリング係数 s", &settings.param_s, 0.001f, 0.1f, "%.5f");
-    ImGui::InputFloat("ドリフト項 mu", &settings.param_mu, 0.001f, 0.1f, "%.5f");
+    double scale = settings.param_s;
+    if (ImGui::InputDouble("スケーリング係数 s", &scale, 0.001, 0.1, "%.7g") && scale>0 && scale<=100)
+        settings.param_s = scale;
+    ImGui::InputDouble("ドリフト項 mu", &settings.param_mu, 0.001, 0.1, "%.7g");
     ImGui::InputInt("イテレーション数", &settings.max_iterations, 20);
+    if (settings.max_iterations < 1) settings.max_iterations = 1;
+    if (settings.param_N < 3) settings.param_N = 3;
+#ifdef __EMSCRIPTEN__
+    if (settings.param_N > 512) settings.param_N = 512;
+    if (settings.max_iterations > 10000) settings.max_iterations = 10000;
+#endif
 
     ImGui::Separator();
 
@@ -85,7 +92,14 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
     ImGui::Checkbox("エラー軌道は描画しない", &settings.discard_on_error);
 
     // --- 3D設定 ---
-    if (settings.current_mode == DrawMode::Click)
+    if (settings.current_mode == DrawMode::Click && DrawViewerSettings(settings) == SettingsAction::ExportObj)
+        action = SettingsAction::ExportObj;
+    return action;
+}
+
+SettingsAction SettingsWindow::DrawViewerSettings(DiagramSettings &settings)
+{
+    SettingsAction action = SettingsAction::None;
     {
         ImGui::Separator();
         // ヘッダーは常に表示
@@ -110,6 +124,7 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
                 ImGui::TextDisabled("Appearance");
                 ImGui::ColorEdit3("Background Color", settings.view_settings.bg_color);
                 ImGui::ColorEdit3("Model Color", settings.view_settings.model_color);
+                ImGui::Checkbox("Flat faces", &settings.view_settings.flat_faces);
 
                 ImGui::Checkbox("Show Edges", &settings.view_settings.show_edges);
                 if (settings.view_settings.show_edges)
@@ -124,9 +139,11 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
                 // ライティング
                 if (ImGui::TreeNode("Lighting & Material"))
                 {
-                    ImGui::DragFloat3("Light Position", settings.view_settings.light_pos, 0.1f);
-                    ImGui::SliderFloat("Ambient (Shadow Brightness)", &settings.view_settings.ambient_strength, 0.0f, 1.0f);
-                    ImGui::SliderFloat("Diffuse (Light Brightness)", &settings.view_settings.diffuse_strength, 0.0f, 1.0f);
+                    ImGui::Checkbox("カメラに光源を追従", &settings.view_settings.camera_light);
+                    if (!settings.view_settings.camera_light)
+                        ImGui::DragFloat3("光源位置", settings.view_settings.light_pos, 0.1f);
+                    ImGui::SliderFloat("環境光", &settings.view_settings.ambient_strength, 0.0f, 1.0f);
+                    ImGui::SliderFloat("拡散光", &settings.view_settings.diffuse_strength, 0.0f, 1.0f);
                     ImGui::SliderFloat("Specular", &settings.view_settings.spec_strength, 0.0f, 1.0f);
                     ImGui::SliderFloat("Shininess", &settings.view_settings.spec_power, 1.0f, 128.0f);
                     ImGui::TreePop();
@@ -153,6 +170,9 @@ SettingsAction SettingsWindow::DrawContents(DiagramSettings &settings)
                         settings.export_filename = ofn.lpstrFile;
                         action = SettingsAction::ExportObj;
                     }
+#elif defined(__EMSCRIPTEN__)
+                    settings.export_filename = "model.obj";
+                    action = SettingsAction::ExportObj;
 #else
                     g_LogSystem.AddLog("File dialog is not supported on this platform.");
 #endif

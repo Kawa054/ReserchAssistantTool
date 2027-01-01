@@ -1,0 +1,9 @@
+/.odsat/
+/build/
+/dependencies/GLFW/build-mingw-static/
+/imgui.ini
+/examples/
+/dist/
+/scripts/__pycache__/
+/mcp/generated/
+/node_modules/

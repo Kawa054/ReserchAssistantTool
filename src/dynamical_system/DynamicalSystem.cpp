@@ -18,7 +18,7 @@ Orbit DynamicalSystem::generateOrbit(ImVec2 initial_point, const DiagramSettings
         current_point = this->mapFunction(current_point, settings);
 
         // 2. ★「計算エラー」判定 (NaN または 無限大) ★
-        if (current_point.x < 0.0f || // d < 0 もエラーとして扱う
+        if ((!settings.allow_negative_values && current_point.x < 0.0f) || // 設定に応じて d < 0 を許容する
             std::isnan(current_point.x) || std::isnan(current_point.y) ||
             std::isinf(current_point.x) || std::isinf(current_point.y))
         {

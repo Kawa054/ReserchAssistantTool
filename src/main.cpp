@@ -5,8 +5,13 @@
 #include "implot.h"
 #include <stdio.h>
 
-// OpenGLローダー
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#include <GLES3/gl3.h>
+#define GLFW_INCLUDE_NONE
+#else
 #include <glad/glad.h>
+#endif
 #include <GLFW/glfw3.h>
 
 // 各クラスのヘッダー
@@ -43,11 +48,18 @@ int main(int, char **)
     if (!glfwInit())
         return 1;
 
+#ifdef __EMSCRIPTEN__
+    const char *glsl_version = "#version 300 es";
+    glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
+#else
     const char *glsl_version = "#version 330";
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+#endif
 
     GLFWwindow *window = glfwCreateWindow(1600, 900, "解析ツール", NULL, NULL);
     if (window == NULL)
@@ -55,13 +67,14 @@ int main(int, char **)
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1); // Vsync
 
-    // --- 2. Glad の初期化 ---
+#ifndef __EMSCRIPTEN__
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
         fprintf(stderr, "Failed to initialize GLAD\n");
         return 1;
     }
 
+#endif
     // --- 3. ImGui と ImPlot の初期化 ---
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -75,7 +88,12 @@ int main(int, char **)
     ImGui::StyleColorsDark();
 
     // フォント設定
+#ifdef __EMSCRIPTEN__
+    io.IniFilename = nullptr;
+    const char *font_path = "/font.ttf";
+#else
     const char *font_path = "C:\\Windows\\Fonts\\meiryo.ttc";
+#endif
     float font_size = 18.0f;
     static const ImWchar ranges[] = {
         0x0020,
@@ -84,6 +102,8 @@ int main(int, char **)
         0x03FF,
         0x2070,
         0x209F,
+        0x2113, 0x2113, // ℓ
+        0x221A, 0x221A, // √
         0x3000,
         0x30FF,
         0x3040,
@@ -97,12 +117,15 @@ int main(int, char **)
     io.Fonts->AddFontFromFileTTF(font_path, font_size, NULL, ranges);
 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
+#ifdef __EMSCRIPTEN__
+    ImGui_ImplGlfw_InstallEmscriptenCallbacks(window, "#canvas");
+#endif
     ImGui_ImplOpenGL3_Init(glsl_version);
 
     g_LogSystem.AddLog("アプリケーション起動完了。");
 
     // --- 4. メインループ ---
-    while (!glfwWindowShouldClose(window))
+    auto frame = [&]()
     {
         glfwPollEvents();
 
@@ -162,14 +185,14 @@ int main(int, char **)
         }
         ImGui::End();
 
-        ImGui::Begin("解析ウィンドウ");
+        if (ImGui::Begin("解析ウィンドウ"))
         {
             // ★ グローバル変数ではなくローカル変数を使用
             dynamical_system_window.DrawContents();
         }
         ImGui::End();
 
-        ImGui::Begin("折り目作成ツール");
+        if (ImGui::Begin("折り目作成ツール"))
         {
             crease_pattern_window.draw();
         }
@@ -206,7 +229,17 @@ int main(int, char **)
         glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         glfwSwapBuffers(window);
-    }
+    };
+
+#ifdef __EMSCRIPTEN__
+    // simulate_infinite_loop keeps main's stack (including all windows) alive.
+    emscripten_set_main_loop_arg([](void *p) {
+        (*static_cast<decltype(frame) *>(p))();
+    }, &frame, 0, true);
+#else
+    while (!glfwWindowShouldClose(window))
+        frame();
+#endif
 
     // --- 6. クリーンアップ ---
     ImPlot::DestroyContext();

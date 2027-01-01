@@ -5,6 +5,7 @@
 #include <iostream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtx/rotate_vector.hpp>
+#include "OrigamiMap.h"
 #include <cmath>
 #include <limits>
 
@@ -43,8 +44,20 @@ void OrigamiModeler::Initialize(const DiagramSettings &settings, double d0, doub
     m_rho = rho0;
     m_currentStep = 0;
 
+    m_is_symmetric = true;
+    for (int i = 0; i < data.n; ++i)
+    {
+        if (std::abs(m_l_L[i] - m_l_R[i]) > 1e-6)
+        {
+            m_is_symmetric = false;
+            break;
+        }
+    }
+
     // 3. 初期リング生成
-    GenerateInitialModel(d0, rho0, m_l_L.back(), m_l_R.back(), m_N);
+    double left = m_l_L.back(), right = m_l_R.back();
+    if (m_k.back() == 1) std::swap(left,right);
+    GenerateInitialModel(d0, rho0, left, right, m_N);
     RecalculateNormals();
 }
 
@@ -54,6 +67,23 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
     {
         return false;
     }
+
+    // A failed intermediate stage must never appear in the viewer or OBJ.
+    const auto vertices = m_vertices.size(), indices = m_indices.size();
+    const auto row = m_currentZigzagIndices;
+    const double d = m_d, rho = m_rho;
+    if (advanceRing(settings)) return true;
+    m_vertices.resize(vertices);
+    m_indices.resize(indices);
+    m_currentZigzagIndices = row;
+    m_d = d;
+    m_rho = rho;
+    return false;
+}
+
+bool OrigamiModeler::advanceRing(const DiagramSettings &settings)
+{
+    OrigamiMap mapSystem(m_manager);
 
     for (int i = 0; i < m_n; i++)
     {
@@ -80,38 +110,70 @@ bool OrigamiModeler::Step(const DiagramSettings &settings)
         }
 
         // 4. d, rho の計算と次世代の生成
-        if (i == 0)
+        if (m_is_symmetric)
         {
-            // 初回ステップ(currentStep==0)以外は、前の形状から d, rho を計測
-            if (m_currentStep != 0)
-            {
-                m_d = f1(r_U1, r_U3);
-                // 修正: f2には「U1...U3を形成しているエッジ長」を渡す必要があるので prev を使う
-                m_rho = f2(r_U1, r_U2, r_U3, m_d, prev_lL, prev_lR);
-            }
-            // 修正: 第3,4引数にスワップ済みの prev_lL, prev_lR を渡す
-            if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+            // 対称系: d < 0 になると三球交差の法線が反転するため、MV_signを反転して生成を補正する
+            int effective_MV_sign = (m_d < 0.0) ? -MV_sign : MV_sign;
+
+            if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, effective_MV_sign, m_k[i]))
             {
                 return false;
+            }
+
+            // 次の段のための m_d, m_rho 更新 (OrigamiMap と同じ数式で順方向計算)
+            ImVec2 resF = mapSystem.funcFSymmetric(m_d, m_rho, prev_lL, prev_lR, m_N, m_l_R[i], m_l_M[i], m_l_L[i], MV_sign, settings.allow_negative_values);
+            if (std::isnan(resF.x))
+                return false;
+
+            m_d = resF.x;
+            m_rho = resF.y;
+
+            if (m_k[i] == 1)
+            {
+                ImVec2 resG = mapSystem.funcGSymmetric(m_d, m_rho, m_l_L[i], m_N);
+                if (std::isnan(resG.x))
+                    return false;
+                m_d = resG.x;
+                m_rho = resG.y;
+            }
+
+            if (i == m_n - 1)
+            {
+                m_d += m_mu; // リングの最後にドリフトを加算
             }
         }
         else
         {
-            // ドリフト項の適用判定 (i == m_n - 1 の場合のみ)
-            double current_d = f1(r_U1, r_U3);
-            if (i == m_n - 1)
+            // 非対称系: これまで通りモデル上の頂点距離から逆算する
+            if (i == 0)
             {
-                current_d += m_mu; // ドリフト加算
+                // 初回ステップ(currentStep==0)以外は、前の形状から d, rho を計測
+                if (m_currentStep != 0)
+                {
+                    m_d = f1(r_U1, r_U3);
+                    m_rho = f2(r_U1, r_U2, r_U3, m_d, prev_lL, prev_lR);
+                }
+                if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+                {
+                    return false;
+                }
             }
-            m_d = current_d;
-
-            // 修正: ここでも prev_lL, prev_lR を使用 (元のコードの m_l_L[i] は誤りである可能性が高い)
-            m_rho = f2(r_U1, r_U2, r_U3, m_d - (i == m_n - 1 ? m_mu : 0.0), prev_lL, prev_lR);
-
-            // 修正: 第3,4引数にスワップ済みの prev_lL, prev_lR を渡す
-            if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+            else
             {
-                return false;
+                // ドリフト項の適用判定 (i == m_n - 1 の場合のみ)
+                double current_d = f1(r_U1, r_U3);
+                if (i == m_n - 1)
+                {
+                    current_d += m_mu; // ドリフト加算
+                }
+                m_d = current_d;
+
+                m_rho = f2(r_U1, r_U2, r_U3, m_d - (i == m_n - 1 ? m_mu : 0.0), prev_lL, prev_lR);
+
+                if (!GenerateNextZigzag(m_d, m_rho, prev_lL, prev_lR, m_l_L[i], m_l_M[i], m_l_R[i], m_N, MV_sign, m_k[i]))
+                {
+                    return false;
+                }
             }
         }
     }
@@ -153,8 +215,10 @@ double OrigamiModeler::f2(glm::dvec3 r_U1, glm::dvec3 r_U2, glm::dvec3 r_U3, dou
     glm::dvec3 e_X(1, 0, 0);
     glm::dvec3 u = (r_U3 - r_U1) / (2.0 * d);
     glm::dvec3 v = r_U2 - r_U1 - (l_L * calc_alpha(d, l_L, l_R)) * u;
-    double x = glm::dot(v / glm::normalize(v), e_X);
-    double y = glm::dot(glm::cross(-v / glm::normalize(v), e_X), u);
+    // Both atan2 arguments have the same scale. Component-wise division
+    // loses the direction and produces 0/0 for axis-aligned vectors.
+    double x = glm::dot(v, e_X);
+    double y = glm::dot(glm::cross(-v, e_X), u);
 
     return std::atan2(y, x);
 }
@@ -273,7 +337,7 @@ void OrigamiModeler::GenerateInitialModel(double d0, double rho0, double l_L, do
     }
 }
 
-bool OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k)
+bool OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double l_R, double nextL, double nextM, double nextR, int N, double MV_sign, int k)
 {
     std::vector<int> nextZigzagIndices; // 今回作成するジグザグ情報用配列
     int start_vertex_count = (int)m_vertices.size();
@@ -284,10 +348,12 @@ bool OrigamiModeler::GenerateNextZigzag(double d, double rho, double l_L, double
     glm::dvec3 r_U3 = glm::dvec3(m_vertices[m_currentZigzagIndices[2]].Position);
 
     // 三球交差点を求め頂点へ追加
-    glm::dvec3 nextP = get_three_sphere_intersection(r_U1, r_U2, r_U3, d, rho, l_L, l_R, r1, r2, r3, MV_sign);
+    // F uses distances (R, M, L) to (U1, U2, U3), before the optional g.
+    glm::dvec3 nextP = get_three_sphere_intersection(r_U1, r_U2, r_U3, d, rho, l_L, l_R, nextR, nextM, nextL, MV_sign);
 
     // 計算結果がNaNの場合は失敗として処理
-    if (std::isnan(nextP.x))
+    if (!std::isfinite(nextP.x) || !std::isfinite(nextP.y) || !std::isfinite(nextP.z) ||
+        glm::length(nextP) > std::numeric_limits<float>::max())
         return false;
 
     m_vertices.push_back({glm::vec3(nextP), glm::vec3(0)});
@@ -380,7 +446,10 @@ void OrigamiModeler::RecalculateNormals()
         glm::vec3 v0 = m_vertices[i0].Position;
         glm::vec3 v1 = m_vertices[i1].Position;
         glm::vec3 v2 = m_vertices[i2].Position;
-        glm::vec3 normal = glm::normalize(glm::cross(v1 - v0, v2 - v0));
+        const auto cross = glm::cross(v1 - v0, v2 - v0);
+        const auto len = glm::length(cross);
+        if (!(len>0 && std::isfinite(len))) continue;
+        glm::vec3 normal = cross/len;
 
         m_vertices[i0].Normal += normal;
         m_vertices[i1].Normal += normal;

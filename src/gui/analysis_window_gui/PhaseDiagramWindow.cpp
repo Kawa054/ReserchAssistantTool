@@ -19,6 +19,7 @@ void PhaseDiagramWindow::StartAnimatingOrbit(ImVec2 initial_point)
 {
     m_animating_orbits.clear();
     m_animation_stopped_by_error = false;
+    m_error_reported = false;
     Orbit new_orbit;
     new_orbit.initial_point = initial_point;
     new_orbit.x_data.push_back(initial_point.x);
@@ -29,8 +30,9 @@ void PhaseDiagramWindow::StartAnimatingOrbit(ImVec2 initial_point)
 
 bool PhaseDiagramWindow::ConsumeAnimationErrorFlag()
 {
+    if (m_error_reported) return false;
     bool was_set = m_animation_stopped_by_error;
-    m_animation_stopped_by_error = false;
+    m_error_reported = was_set;
     return was_set;
 }
 
@@ -48,7 +50,7 @@ void PhaseDiagramWindow::ClearAllOrbits()
 // ★ --- アニメーション更新の「定義」 --- ★
 void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const DynamicalSystem *system)
 {
-    if (!system || m_animating_orbits.empty())
+    if (!system || m_animating_orbits.empty() || m_animation_stopped_by_error)
         return;
     double current_time = ImGui::GetTime();
     if ((current_time - m_last_update_time) * 1000.0 < settings.animation_interval_ms)
@@ -56,7 +58,7 @@ void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const
     m_last_update_time = current_time;
     for (auto &orbit : m_animating_orbits)
     {
-        if (orbit.x_data.size() >= settings.max_iterations)
+        if (orbit.x_data.size() > settings.max_iterations)
             continue;
 
         // UI座標 (theta, I)
@@ -79,7 +81,7 @@ void PhaseDiagramWindow::UpdateAnimations(const DiagramSettings &settings, const
         if (has_error)
         {
             g_LogSystem.AddLog("アニメーション軌道で計算エラーが発生しました。");
-            if (settings.stop_on_error)
+            if (settings.stop_on_error || settings.discard_on_error)
             {
                 m_animation_stopped_by_error = true;
                 continue;
@@ -124,9 +126,11 @@ std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings
         {
             if (m_static_x_data[i].empty())
                 continue;
-            ImPlot::SetNextLineStyle(ImPlot::GetColormapColor(i));
-            ImPlot::SetNextMarkerStyle(ImPlotMarker_Circle, settings.marker_size, IMPLOT_AUTO_COL, IMPLOT_AUTO, IMPLOT_AUTO_COL);
-            ImPlot::PlotScatter("StaticOrbit", m_static_x_data[i].data(), m_static_y_data[i].data(), m_static_x_data[i].size());
+            ImPlotSpec spec;
+            spec.LineColor = ImPlot::GetColormapColor(i);
+            spec.Marker = ImPlotMarker_Circle;
+            spec.MarkerSize = settings.marker_size;
+            ImPlot::PlotScatter("StaticOrbit", m_static_x_data[i].data(), m_static_y_data[i].data(), m_static_x_data[i].size(), spec);
         }
 
         // --- B. アニメーション中の軌道 (クリック描画) ---
@@ -137,8 +141,11 @@ std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings
         {
             if (orbit.x_data.empty())
                 continue;
-            ImPlot::SetNextMarkerStyle(ImPlotMarker_Circle, settings.marker_size, animation_color, IMPLOT_AUTO, animation_color);
-            ImPlot::PlotScatter("AnimOrbit", orbit.x_data.data(), orbit.y_data.data(), orbit.x_data.size());
+            ImPlotSpec spec;
+            spec.LineColor = animation_color;
+            spec.Marker = ImPlotMarker_Circle;
+            spec.MarkerSize = settings.marker_size;
+            ImPlot::PlotScatter("AnimOrbit", orbit.x_data.data(), orbit.y_data.data(), orbit.x_data.size(), spec);
             if (orbit.x_data.size() >= 2)
             {
                 // ★ 最後の2点が異なる場合のみ矢印を描画する (固定点でのエラー回避)
@@ -151,11 +158,10 @@ std::optional<ImVec2> PhaseDiagramWindow::DrawContents(DiagramSettings &settings
                 {
                     float arrow_x[2] = {p1x, p2x};
                     float arrow_y[2] = {p1y, p2y};
-                    ImPlot::PushStyleColor(ImPlotCol_Line, animation_color);
-                    ImPlot::PlotLine("##ArrowLine", arrow_x, arrow_y, 2);
-                    ImPlot::SetNextMarkerStyle(ImPlotMarker_Up, settings.marker_size * 2.5f, animation_color, IMPLOT_AUTO, animation_color);
-                    ImPlot::PlotScatter("##ArrowHead", &arrow_x[1], &arrow_y[1], 1);
-                    ImPlot::PopStyleColor();
+                    ImPlot::PlotLine("##ArrowLine", arrow_x, arrow_y, 2, {ImPlotProp_LineColor, animation_color});
+                    spec.Marker = ImPlotMarker_Up;
+                    spec.MarkerSize *= 2.5f;
+                    ImPlot::PlotScatter("##ArrowHead", &arrow_x[1], &arrow_y[1], 1, spec);
                 }
             }
         }

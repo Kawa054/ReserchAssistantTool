@@ -40,6 +40,7 @@ public:
     int GetCurrentStep() const { return m_currentStep; }
 
 private:
+    bool advanceRing(const DiagramSettings &settings);
     OrigamiDataManager *m_manager;
 
     // --- 状態管理 ---
@@ -56,6 +57,7 @@ private:
     int m_n = 3;
     double m_s = 1.00;
     double m_mu = 0.00;
+    bool m_is_symmetric = false;
 
     double m_cur_L;
     double m_cur_R;
@@ -82,6 +84,6 @@ private:
 
     // 生成ヘルパー
     void GenerateInitialModel(double d0, double rho0, double l_L, double l_R, int N);
-    bool GenerateNextZigzag(double d, double rho, double l_L, double l_R, double r1, double r2, double r3, int N, double MV_sign, int k);
+    bool GenerateNextZigzag(double d, double rho, double l_L, double l_R, double nextL, double nextM, double nextR, int N, double MV_sign, int k);
     void RecalculateNormals();
 };

@@ -80,6 +80,18 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
     // -----------------------------------------------------------
     double cur_L = data.l_L.back();
     double cur_R = data.l_R.back();
+    if (data.k.back() == 1) std::swap(cur_L, cur_R);
+
+    // 対称系かどうかの判定 (すべての Ring で l_L == l_R であるかをチェック)
+    bool is_symmetric = true;
+    for (int i = 0; i < data.n; ++i)
+    {
+        if (std::abs(data.l_L[i] - data.l_R[i]) > 1e-6)
+        {
+            is_symmetric = false;
+            break;
+        }
+    }
 
     // モジュール数 N (摂動パラメータ関連)
     int N = data.N;
@@ -120,9 +132,23 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         // 変数名と意味の対応に注意が必要です。ここではPythonの実装ロジックに忠実に合わせます。
         // Python呼び出し: f(..., l_vals[i][2], l_vals[i][1], l_vals[i][0], ...) -> r1=R, r2=M, r3=L
 
-        ImVec2 resF = funcF(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val, settings.allow_negative_values);
+        ImVec2 resF;
+        if (is_symmetric)
+        {
+            // 対称系特化の計算 (I < 0 拡張用)
+            resF = funcFSymmetric(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val, settings.allow_negative_values);
+        }
+        else
+        {
+            // 非対称系 (既存の計算)
+            resF = funcF(d_curr, rho_curr, cur_L, cur_R, N, tgt_R, tgt_M, tgt_L, sigma_val, settings.allow_negative_values);
+        }
 
-        if (std::isnan(resF.x) || std::isnan(resF.y) || (!settings.allow_negative_values && resF.x < 0.0))
+        bool is_errorF = std::isnan(resF.x) || std::isnan(resF.y);
+        if (!is_symmetric && !settings.allow_negative_values && resF.x < 0.0)
+            is_errorF = true;
+
+        if (is_errorF)
         {
             // d < 0 もエラーとして扱う
             return ImVec2(nan_val, nan_val);
@@ -146,9 +172,21 @@ ImVec2 OrigamiMap::mapFunction(const ImVec2 &point, const DiagramSettings &setti
         {
             // Gへの入力は、現在のRingのパラメータ (L, R)
             // Python: g(d, rho, l_L, l_R, N)
-            ImVec2 resG = funcG(d_curr, rho_curr, cur_L, cur_R, N);
+            ImVec2 resG;
+            if (is_symmetric)
+            {
+                resG = funcGSymmetric(d_curr, rho_curr, cur_L, N);
+            }
+            else
+            {
+                resG = funcG(d_curr, rho_curr, cur_L, cur_R, N);
+            }
 
-            if (std::isnan(resG.x) || std::isnan(resG.y) || (!settings.allow_negative_values && resG.x < 0.0))
+            bool is_errorG = std::isnan(resG.x) || std::isnan(resG.y);
+            if (!is_symmetric && !settings.allow_negative_values && resG.x < 0.0)
+                is_errorG = true;
+
+            if (is_errorG)
             {
                 // d < 0 もエラーとして扱う
                 return ImVec2(nan_val, nan_val);
@@ -295,6 +333,89 @@ ImVec2 OrigamiMap::funcF(double d, double rho,
 }
 
 // ---------------------------------------------------------
+// 写像 F の実装 (対称系特化版)
+// ---------------------------------------------------------
+ImVec2 OrigamiMap::funcFSymmetric(double d, double rho,
+                                  double cur_L, double cur_R,
+                                  int N,
+                                  double r1, double r2, double r3,
+                                  double sigma,
+                                  bool allow_negative_values) const
+{
+    const float nan_val = std::numeric_limits<float>::quiet_NaN();
+
+    // 対称系なので cur_L == cur_R とみなす
+    double l = cur_L;
+    // 対称系なので r1 == r3 とみなす
+    double r = r1;
+
+    double alpha = d / l;
+    double val_sq = 1.0 - alpha * alpha;
+    if (val_sq <= 0.0)
+        return ImVec2(nan_val, nan_val);
+    double beta = std::sqrt(val_sq);
+
+    double sin_th = std::sin(rho);
+    double cos_th = std::cos(rho);
+
+    double e1_coeff = (r * r + l * l - r2 * r2) / (2.0 * l);
+    double e2_coeff = d * (1.0 - e1_coeff / l) / beta;
+    double gamma = r * r - e1_coeff * e1_coeff - e2_coeff * e2_coeff;
+
+    if (gamma < 0.0)
+        return ImVec2(nan_val, nan_val);
+    double e3_coeff = sigma * std::sqrt(gamma);
+
+    double pi_N = M_PI / (double)N;
+    double sin_pi_N = std::sin(pi_N);
+    double cos_pi_N = std::cos(pi_N);
+    double cot_pi_N = cos_pi_N / sin_pi_N;
+
+    // --- 1. 局所座標系の基底ベクトル (e1, e2, e3) ---
+    Vec3 e1(beta * cos_th, -alpha, beta * sin_th);
+    Vec3 e2(-alpha * cos_th, -beta, -alpha * sin_th);
+    Vec3 e3(sin_th, 0.0, -cos_th);
+
+    // --- 2. 頂点座標の計算 ---
+    Vec3 r_U1(0.0, d, d * cot_pi_N);
+    Vec3 r_V = r_U1 + e1 * e1_coeff + e2 * e2_coeff + e3 * e3_coeff;
+
+    // --- 3. 弦ベクトル u の計算: u = (R_X(2pi/N) - E) * r_Vsigma ---
+    double theta_rx = 2.0 * M_PI / (double)N;
+    double c_rx = std::cos(theta_rx);
+    double s_rx = std::sin(theta_rx);
+    Vec3 r_V_rot(r_V.x, c_rx * r_V.y - s_rx * r_V.z, s_rx * r_V.y + c_rx * r_V.z);
+    Vec3 u = r_V_rot - r_V;
+
+    // --- 4. 特異点フリーな I_new の計算 ---
+    Vec3 n(0.0, cos_pi_N, sin_pi_N);
+    double d_next = -0.5 * u.dot(n);
+
+    if (!allow_negative_values && d_next < 0.0)
+        return ImVec2(nan_val, nan_val);
+
+    // --- 5. ベクトル v の計算: v = r_U3 - r_Vsigma - u/2 ---
+    Vec3 r_U3(0.0, -d, d * cot_pi_N);
+    Vec3 v = r_U3 - r_V - u * 0.5;
+
+    double norm_v = v.norm();
+    if (norm_v == 0.0)
+        return ImVec2(nan_val, nan_val);
+    Vec3 v_hat = v / norm_v;
+
+    // --- 6. 特異点フリーな theta_new の計算 ---
+    Vec3 e_X(1.0, 0.0, 0.0);
+    Vec3 neg_cross = (e_X.cross(v_hat)) * -1.0;
+
+    double y_val = neg_cross.dot(n);
+    double x_val = e_X.dot(v_hat);
+
+    double rho_next = std::atan2(y_val, x_val);
+
+    return ImVec2((float)d_next, (float)rho_next);
+}
+
+// ---------------------------------------------------------
 // 写像 G の実装 (Explicit formula)
 // ---------------------------------------------------------
 ImVec2 OrigamiMap::funcG(double d, double rho, double l_L, double l_R, int N) const
@@ -331,6 +452,60 @@ ImVec2 OrigamiMap::funcG(double d, double rho, double l_L, double l_R, int N) co
     double X_term = -sin_val * term_X_inner;
 
     double rho_star = std::atan2(X_term, Y_term);
+
+    return ImVec2((float)d_star, (float)rho_star);
+}
+
+// ---------------------------------------------------------
+// 写像 G の実装 (対称系特化版)
+// ---------------------------------------------------------
+ImVec2 OrigamiMap::funcGSymmetric(double d, double rho, double r, int N) const
+{
+    const float nan_val = std::numeric_limits<float>::quiet_NaN();
+
+    // 幾何学的制約チェック
+    double val_sq = r * r - d * d;
+    if (val_sq < 0.0)
+        return ImVec2(nan_val, nan_val);
+
+    // 補助定数
+    double S = std::sqrt(val_sq);
+    double pi_N = M_PI / (double)N;
+    double sin_pi_N = std::sin(pi_N);
+    double cos_pi_N = std::cos(pi_N);
+    double cot_pi_N = cos_pi_N / sin_pi_N;
+
+    // --- 1. 頂点 U の座標 (特異点を持つ旧座標系) ---
+    Vec3 r_U(
+        S * std::cos(rho),
+        0.0,
+        d * cot_pi_N + S * std::sin(rho));
+
+    // --- 2. 新しい円筒法線ベクトル n ---
+    Vec3 n(0.0, cos_pi_N, sin_pi_N);
+
+    // --- 3. 新しい作用変数 I_star (d*) ---
+    double d_star = d * cos_pi_N + S * sin_pi_N * std::sin(rho);
+
+    // --- 4. 新しい角度 theta_star (rho*) ---
+    Vec3 r_V_prime(0.0, -d, d * cot_pi_N);
+
+    // 法線平面内での相対ベクトル u_vec
+    Vec3 u_vec = r_V_prime - (r_U - n * d_star);
+
+    double norm_u = u_vec.norm();
+    if (norm_u < 1e-12)
+        return ImVec2(nan_val, nan_val);
+
+    Vec3 u_hat = u_vec / norm_u;
+    Vec3 e_X(1.0, 0.0, 0.0);
+
+    // y = -(e_X x u_hat) \cdot n
+    // x = e_X \cdot u_hat
+    double y_val = (e_X.cross(u_hat) * -1.0).dot(n);
+    double x_val = e_X.dot(u_hat);
+
+    double rho_star = std::atan2(y_val, x_val);
 
     return ImVec2((float)d_star, (float)rho_star);
 }

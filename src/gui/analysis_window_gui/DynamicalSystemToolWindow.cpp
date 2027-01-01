@@ -6,8 +6,7 @@
 
 // コンストラクタ
 DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager)
-    : m_manager(manager),
-      m_modelViewerWindow(manager)
+    : m_modelViewerWindow(manager), m_boundary(manager->design), m_manager(manager)
 {
     // 設定の初期値
     m_settings.domain_x_min = -3.14f;
@@ -41,13 +40,39 @@ DynamicalSystemToolWindow::DynamicalSystemToolWindow(OrigamiDataManager *manager
 void DynamicalSystemToolWindow::DrawContents()
 {
     // データロード等を検知して設定に反映
-    if (m_manager->ConsumeDirtyFlag())
+    if (m_loadVersion != m_manager->LoadVersion() || m_editVersion != m_manager->EditVersion())
     {
+        const bool edited = m_editVersion != m_manager->EditVersion();
+        m_editVersion = m_manager->EditVersion();
+        m_loadVersion = m_manager->LoadVersion();
+        m_renderedSystem = 0;
+        m_phaseDiagramWindow.ClearAllOrbits();
+        m_modelViewerWindow.StopAnimation();
+        m_modelViewerWindow.SetModelData({}, {});
         const OrigamiData &data = m_manager->GetData();
         m_settings.param_N = static_cast<float>(data.N);
         m_settings.param_s = data.s;
         m_settings.param_mu = data.mu;
-        g_LogSystem.AddLog("データロードを検知: N=%d, s=%.4f, mu=%.4f に更新しました。", data.N, data.s, data.mu);
+
+        bool is_symmetric = true;
+        for (int i = 0; i < data.n; ++i)
+        {
+            if (std::abs(data.l_L[i] - data.l_R[i]) > 1e-6)
+            {
+                is_symmetric = false;
+                break;
+            }
+        }
+
+        g_LogSystem.AddLog("%s  N=%d, s=%.4f, mu=%.4f", edited ? "折り目を反映" : "データロード", data.N, data.s, data.mu);
+        if (is_symmetric)
+        {
+            g_LogSystem.AddLog("読み込まれたシステムは【対称系】です。");
+        }
+        else
+        {
+            g_LogSystem.AddLog("読み込まれたシステムは【非対称系】です。");
+        }
     }
 
     ImGuiTableFlags flags = ImGuiTableFlags_Resizable | ImGuiTableFlags_BordersInnerV;
@@ -60,6 +85,29 @@ void DynamicalSystemToolWindow::DrawContents()
 
         ImGui::TableSetColumnIndex(0);
         ImGui::BeginChild("ParametersChild", ImVec2(0, 0), true);
+        ImGui::SetNextItemWidth(-1);
+        int& selected = m_manager->design.system;
+        ImGui::Combo("##System", &selected,
+            "環状折り紙\0Maxwell チューブ\0スピドロン (C2)\0");
+        const bool changed = selected != m_renderedSystem;
+        m_renderedSystem = selected;
+        if (changed) {
+            m_phaseDiagramWindow.ClearAllOrbits();
+            m_modelViewerWindow.StopAnimation();
+            m_modelViewerWindow.SetModelData({}, {});
+        }
+        if (selected != 0) {
+            m_boundary.DrawParameters(selected == 1, changed, m_modelViewerWindow);
+            ImGui::EndChild();
+            ImGui::TableSetColumnIndex(1);
+            m_boundary.DrawPlot(m_modelViewerWindow);
+            ImGui::TableSetColumnIndex(2);
+            ImGui::BeginChild("3DModelChild", ImVec2(0, 0), true);
+            m_modelViewerWindow.DrawContents(m_boundary.settings,false);
+            ImGui::EndChild();
+            ImGui::EndTable();
+            return;
+        }
         SettingsAction action = m_settingsWindow.DrawContents(m_settings);
         ImGui::EndChild();
 
@@ -84,6 +132,9 @@ void DynamicalSystemToolWindow::DrawContents()
 
         if (param_changed)
         {
+            m_phaseDiagramWindow.ClearAllOrbits();
+            m_modelViewerWindow.StopAnimation();
+            m_modelViewerWindow.SetModelData({}, {});
             m_manager->UpdateData(current_data);
             g_LogSystem.AddLog("パラメータ変更: N=%d, s=%.4f, mu=%.4f", current_data.N, current_data.s, current_data.mu);
         }
@@ -145,6 +196,13 @@ void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &setting
 {
     if (!m_system)
         return;
+#ifdef __EMSCRIPTEN__
+    const double points = (1.0 + settings.grid_divisions_x) * (1.0 + settings.grid_divisions_y) * settings.max_iterations;
+    if (points > 500000 || points * m_manager->GetData().n > 3000000) {
+        g_LogSystem.AddLog("Web: grid too large. Reduce XY divisions or iterations.");
+        return;
+    }
+#endif
     m_phaseDiagramWindow.ClearAllOrbits();
     const float dx = (settings.domain_x_max - settings.domain_x_min) / (float)settings.grid_divisions_x;
     const float dy = (settings.domain_y_max - settings.domain_y_min) / (float)settings.grid_divisions_y;
@@ -170,6 +228,13 @@ void DynamicalSystemToolWindow::RunGridSimulation(const DiagramSettings &setting
 
 void DynamicalSystemToolWindow::StartClickAnimation(ImVec2 initial_point)
 {
+#ifdef __EMSCRIPTEN__
+    const auto &data = m_manager->GetData();
+    if (1.0 * data.n * data.N * m_settings.max_iterations > 150000) {
+        g_LogSystem.AddLog("Web: mesh too large. Reduce N or iterations.");
+        return;
+    }
+#endif
     m_phaseDiagramWindow.ClearAllOrbits();
     g_LogSystem.AddLog("クリック軌道 (%.3f, %.3f) のアニメーションを開始...", initial_point.x, initial_point.y);
 

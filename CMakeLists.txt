@@ -1,5 +1,5 @@
 # 最小バージョン要件
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
 
 # プロジェクト名と言語設定
 project(ReserchAssistTool LANGUAGES C CXX)
@@ -33,7 +33,6 @@ set(IMGUI_SOURCES
     "${IMGUI_DIR}/imgui_tables.cpp"
     "${IMGUI_DIR}/imgui_widgets.cpp"
 
-    # (Filament 導入前のパス)
     "${IMGUI_DIR}/imgui_impl_glfw.cpp"
     "${IMGUI_DIR}/imgui_impl_opengl3.cpp"
 )
@@ -48,8 +47,12 @@ set(IMPLOT_SOURCES
 # GLFW
 set(GLFW_DIR "${CMAKE_SOURCE_DIR}/dependencies/GLFW")
 
-# (Filament 導入前の MinGW 用パス)
-# set(GLFW_LIBRARY "${GLFW_DIR}/lib-mingw-w64/libglfw3.a")
+# Build the bundled GLFW sources with the same compiler as the app.
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+add_subdirectory(dependencies/GLFW EXCLUDE_FROM_ALL)
 
 # ------------------------------------------------
 # --- ビルドターゲットの定義 ---
@@ -78,21 +81,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${IMPLOT_DIR}"
     "${CMAKE_SOURCE_DIR}/dependencies/nlohmann" # ★ nlohmann/json のパスを追加
 )
-
-# コンパイル定義の追加 (ImGuiローダー)
-target_compile_definitions(${PROJECT_NAME} PRIVATE
-    IMGUI_IMPL_OPENGL_LOADER_GLAD
-)
-
-# ライブラリのリンク
-# find_package(glfw3 REQUIRED)
-set(GLFW_LIBRARY
-    "${CMAKE_SOURCE_DIR}/dependencies/GLFW/build-mingw-static/src/libglfw3.a"
-)
-
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
-    ${GLFW_LIBRARY}
+    glfw
     opengl32
     gdi32
     user32
@@ -100,7 +91,10 @@ target_link_libraries(${PROJECT_NAME}
     comdlg32
 )
 
-add_compile_options(-finput-charset=UTF-8)
+if(MINGW)
+    target_compile_options(${PROJECT_NAME} PRIVATE -finput-charset=UTF-8)
+    target_link_options(${PROJECT_NAME} PRIVATE -static)
+endif()
 
 # デバッグする場合コメントアウト
 # set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE TRUE)

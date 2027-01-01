@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <string>
+#include "../dynamical_system/BoundaryEvolution.h"
 
 /**
  * @brief システム全体で共有する折り紙のデータ構造体
@@ -23,6 +24,8 @@ struct OrigamiData
     std::vector<double> l_L; // 左側のリンク長
     std::vector<double> l_M; // 中央のリンク長
     std::vector<double> l_R; // 右側のリンク長
+    // Optional drawing annotations. Only sigma (the middle hinge) selects a branch.
+    std::vector<std::string> foldL, foldR;
 
     bool isLoaded = false; // データが有効かどうか
 };
@@ -39,14 +42,14 @@ public:
 
     /**
      * @brief 外部ファイル(DataLoader)からデータをセットする
-     * これを呼ぶと dirty フラグが立ち、UI側に更新を促します。
+     * これを呼ぶと 読み込み番号が更新され、UI側に更新を促します。
      * @param data 読み込んだデータ
      */
     void SetData(const OrigamiData &data);
 
     /**
      * @brief UI(SettingsPanel)での変更を反映する
-     * 内部データは更新されますが、UI自身による変更なので dirty フラグは立てません。
+     * 内部データは更新されますが、UI自身による変更なので 読み込み番号は変わりません。
      * @param data 更新されたデータ
      */
     void UpdateData(const OrigamiData &data);
@@ -64,14 +67,14 @@ public:
      */
     OrigamiData *GetDataPtr();
 
-    /**
-     * @brief 外部からのデータ更新があったかを確認し、フラグを消費する
-     * UIの描画ループ内で呼び出し、trueが返ったらUIの表示値をデータに合わせて更新してください。
-     * @return 更新があった場合 true, なければ false
-     */
-    bool ConsumeDirtyFlag();
+    // Each window observes file loads independently.
+    unsigned LoadVersion() const { return m_loadVersion; }
+    unsigned EditVersion() const { return m_editVersion; }
+    void ApplyDesign(const OrigamiData& data) { UpdateData(data); design.system = 0; ++m_editVersion; }
+    boundary::Design design;
 
 private:
-    OrigamiData m_data; // データの実体
-    bool m_dirty;       // 外部ロードによる更新通知用フラグ
+    OrigamiData m_data;
+    unsigned m_loadVersion = 0;
+    unsigned m_editVersion = 0;
 };

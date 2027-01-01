@@ -2,6 +2,10 @@
 #include "LogSystem.h"
 #include <iostream>
 #include <fstream>
+#include <cstring>
+#ifdef __EMSCRIPTEN__
+#include "BrowserFiles.h"
+#endif
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <string>
@@ -11,55 +15,6 @@ ModelViewerWindow::ModelViewerWindow(OrigamiDataManager *manager)
 {
     m_modeler = std::make_unique<OrigamiModeler>(manager);
 
-    // --- ダミー初期化 ---
-    std::vector<ModelVertex> vertices;
-    std::vector<unsigned int> indices;
-
-    auto addTriangle = [&](glm::vec3 v0, glm::vec3 v1, glm::vec3 v2)
-    {
-        glm::vec3 edge1 = v1 - v0;
-        glm::vec3 edge2 = v2 - v0;
-        glm::vec3 normal = glm::normalize(glm::cross(edge1, edge2));
-        unsigned int startIdx = (unsigned int)vertices.size();
-        vertices.push_back({v0, normal});
-        vertices.push_back({v1, normal});
-        vertices.push_back({v2, normal});
-        indices.push_back(startIdx + 0);
-        indices.push_back(startIdx + 1);
-        indices.push_back(startIdx + 2);
-    };
-
-    float s = 0.5f;
-    float indentScale = 0.8f;
-
-    auto addIndentedFace = [&](glm::vec3 v0, glm::vec3 v1, glm::vec3 v2, glm::vec3 v3)
-    {
-        glm::vec3 surfaceCenter = (v0 + v1 + v2 + v3) * 0.25f;
-        glm::vec3 dentCenter = surfaceCenter * indentScale;
-        addTriangle(v0, v1, dentCenter);
-        addTriangle(v1, v2, dentCenter);
-        addTriangle(v2, v3, dentCenter);
-        addTriangle(v3, v0, dentCenter);
-    };
-
-    glm::vec3 p0(-s, -s, s);
-    glm::vec3 p1(s, -s, s);
-    glm::vec3 p2(s, s, s);
-    glm::vec3 p3(-s, s, s);
-    glm::vec3 p4(-s, -s, -s);
-    glm::vec3 p5(s, -s, -s);
-    glm::vec3 p6(s, s, -s);
-    glm::vec3 p7(-s, s, -s);
-
-    addIndentedFace(p0, p1, p2, p3);
-    addIndentedFace(p5, p4, p7, p6);
-    addIndentedFace(p4, p0, p3, p7);
-    addIndentedFace(p1, p5, p6, p2);
-    addIndentedFace(p3, p2, p6, p7);
-    addIndentedFace(p4, p5, p1, p0);
-
-    m_vertices = vertices;
-    m_indices = indices;
 }
 
 ModelViewerWindow::~ModelViewerWindow()
@@ -70,6 +25,10 @@ ModelViewerWindow::~ModelViewerWindow()
         glDeleteBuffers(1, &m_VBO);
     if (m_EBO)
         glDeleteBuffers(1, &m_EBO);
+#ifdef __EMSCRIPTEN__
+    if (m_edgeBuffer)
+        glDeleteBuffers(1, &m_edgeBuffer);
+#endif
     if (m_fbo)
         glDeleteFramebuffers(1, &m_fbo);
     if (m_texColor)
@@ -108,6 +67,27 @@ void ModelViewerWindow::StopAnimation()
     m_isAnimating = false;
 }
 
+void ModelViewerWindow::FrameModel(bool tube,bool front)
+{
+    if (m_vertices.empty()) return;
+    glm::vec3 lo(FLT_MAX), hi(-FLT_MAX);
+    for (const auto &vertex : m_vertices) {
+        lo = glm::min(lo,vertex.Position);
+        hi = glm::max(hi,vertex.Position);
+    }
+    m_cameraTarget = (hi+lo)*0.5f;
+    m_cameraDistance = std::max(0.5f,glm::length(hi-lo)*1.36f);
+    m_cameraYaw = tube ? 1.05f : 0.28f;
+    m_cameraPitch = -0.43f;
+    if (front) {
+        m_cameraYaw=3.14159265f;
+        m_cameraPitch=0;
+        const auto size=hi-lo;
+        const float aspect=m_lastViewportSize.y>0 ? m_lastViewportSize.x/m_lastViewportSize.y : 1.f;
+        m_cameraDistance=1.36f*std::max(size.y,size.x/std::max(.1f,aspect))+.5f*size.z;
+    }
+}
+
 void ModelViewerWindow::InitOpenGL()
 {
     m_shaderLighting = CreateLightingShader();
@@ -115,6 +95,9 @@ void ModelViewerWindow::InitOpenGL()
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_VBO);
     glGenBuffers(1, &m_EBO);
+#ifdef __EMSCRIPTEN__
+    glGenBuffers(1, &m_edgeBuffer);
+#endif
     UpdateBuffers();
 }
 
@@ -135,6 +118,17 @@ void ModelViewerWindow::UpdateBuffers()
     glBindVertexArray(m_VAO);
     glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
     glBufferData(GL_ARRAY_BUFFER, m_vertices.size() * sizeof(ModelVertex), m_vertices.data(), GL_DYNAMIC_DRAW);
+#ifdef __EMSCRIPTEN__
+    // WebGL 2 lacks glPolygonMode. Build the triangle outlines on mesh changes.
+    std::vector<unsigned int> edges;
+    edges.reserve(m_indices.size() * 2);
+    for (size_t i = 0; i + 2 < m_indices.size(); i += 3) {
+        const auto a = m_indices[i], b = m_indices[i+1], c = m_indices[i+2];
+        edges.insert(edges.end(), {a,b, b,c, c,a});
+    }
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_edgeBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, edges.size() * sizeof(unsigned int), edges.data(), GL_DYNAMIC_DRAW);
+#endif
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(unsigned int), m_indices.data(), GL_DYNAMIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(ModelVertex), (void *)offsetof(ModelVertex, Position));
@@ -156,7 +150,7 @@ void ModelViewerWindow::RecreateFBO(int width, int height)
     glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
     glGenTextures(1, &m_texColor);
     glBindTexture(GL_TEXTURE_2D, m_texColor);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texColor, 0);
@@ -168,7 +162,7 @@ void ModelViewerWindow::RecreateFBO(int width, int height)
     m_lastViewportSize = ImVec2((float)width, (float)height);
 }
 
-void ModelViewerWindow::DrawContents(DiagramSettings &settings)
+void ModelViewerWindow::DrawContents(DiagramSettings &settings, bool annular)
 {
     if (!settings.view_settings.is_visible)
     {
@@ -199,21 +193,11 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
         {
             m_animationTimer = 0.0f;
             bool hasNext = m_modeler->Step(settings);
+            if (!hasNext && m_modeler->GetCurrentStep()<settings.max_iterations)
+                g_LogSystem.AddLog("立体の計算が停止しました。完成したリング数  %d",m_modeler->GetCurrentStep());
             auto data = m_modeler->GetCurrentMesh();
             SetModelData(data.vertices, data.indices);
-            if (!hasNext)
-            {
-                m_isAnimating = false;
-
-                // ★追加: アニメーション完了時に動的ライト位置を設定に反映
-                if (settings.view_settings.auto_adjust_light)
-                {
-                    settings.view_settings.light_pos[0] = m_dynamicLightPos.x;
-                    settings.view_settings.light_pos[1] = m_dynamicLightPos.y;
-                    settings.view_settings.light_pos[2] = m_dynamicLightPos.z;
-                    m_isLightPosDynamic = false; // 動的モードをオフにする
-                }
-            }
+            if (!hasNext) m_isAnimating = false;
         }
     }
 
@@ -244,20 +228,6 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
         // memo.cppの挙動に合わせて即時反映させます
         m_cameraDistance = targetDist;
 
-        // ※memo.cppではYaw/Pitchも0にリセットしていましたが、
-        // 回転操作ができなくなるため、ここでは距離とターゲットのみ追従させます。
-        // もし回転も固定したい場合は以下を有効にしてください:
-        // m_cameraYaw = 0.0f;
-        // m_cameraPitch = 0.0f;
-
-        // ★追加: ライトの位置も自動調整する
-        if (settings.view_settings.auto_adjust_light)
-        {
-            // ★修正: ライトの位置をモデルの中心から、モデルサイズの半分だけオフセットし、Z方向はマイナス（奥側）に設定
-            // これにより、モデルが大きくなってもライトが適切な距離を保つ
-            m_dynamicLightPos = center + glm::vec3(dist * 0.5f, dist * 0.5f, -dist * 0.5f);
-            m_isLightPosDynamic = true;
-        }
     }
 
     ImVec2 vSize = ImGui::GetContentRegionAvail();
@@ -335,18 +305,11 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
         const auto &vs = settings.view_settings;
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "viewPos"), 1, glm::value_ptr(m_cameraPos));
 
-        // ★修正: ライト位置を動的に設定
-        if (m_isLightPosDynamic && settings.view_settings.auto_adjust_light)
-        {
-            glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, glm::value_ptr(m_dynamicLightPos));
-        }
-        else
-        {
-            glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, vs.light_pos);
-        }
-
+        glUniform1i(glGetUniformLocation(m_shaderLighting, "cameraLight"), vs.camera_light);
+        glUniform3fv(glGetUniformLocation(m_shaderLighting, "lightPos"), 1, vs.light_pos);
         glUniform3f(glGetUniformLocation(m_shaderLighting, "lightColor"), 1.0f, 1.0f, 1.0f);
         glUniform3fv(glGetUniformLocation(m_shaderLighting, "objectColor"), 1, vs.model_color);
+        glUniform1i(glGetUniformLocation(m_shaderLighting, "flatFaces"), vs.flat_faces);
 
         glUniform1f(glGetUniformLocation(m_shaderLighting, "ambientStrength"), vs.ambient_strength);
 
@@ -355,7 +318,9 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
         glUniform1f(glGetUniformLocation(m_shaderLighting, "specPower"), vs.spec_power);
 
         glBindVertexArray(m_VAO);
+#ifndef __EMSCRIPTEN__
         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+#endif
         glEnable(GL_POLYGON_OFFSET_FILL);
         glPolygonOffset(1.0f, 1.0f);
         glDrawElements(GL_TRIANGLES, (GLsizei)m_indices.size(), GL_UNSIGNED_INT, 0);
@@ -367,17 +332,23 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
             glUseProgram(m_shaderBlack);
             glUniformMatrix4fv(glGetUniformLocation(m_shaderBlack, "MVP"), 1, GL_FALSE, glm::value_ptr(mvp));
             glUniform4fv(glGetUniformLocation(m_shaderBlack, "edgeColor"), 1, vs.edge_color);
-            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-
             // スムージング
             glEnable(GL_BLEND);
             glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+#ifdef __EMSCRIPTEN__
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_edgeBuffer);
+            glDrawElements(GL_LINES, (GLsizei)m_indices.size() * 2, GL_UNSIGNED_INT, 0);
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
+#else
+            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
             glEnable(GL_LINE_SMOOTH);
             glLineWidth(1.5f);
 
             glDrawElements(GL_TRIANGLES, (GLsizei)m_indices.size(), GL_UNSIGNED_INT, 0);
 
             glDisable(GL_LINE_SMOOTH);
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+#endif
             glDisable(GL_BLEND);
         }
     }
@@ -387,7 +358,17 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
 
     // 画像表示
     ImVec2 imageStartPos = ImGui::GetCursorPos();
-    ImGui::Image((void *)(intptr_t)m_texColor, vSize, ImVec2(0, 1), ImVec2(1, 0));
+    ImGui::Image((ImTextureID)m_texColor, vSize, ImVec2(0, 1), ImVec2(1, 0));
+    if (m_indices.empty()) {
+        const char* message = !annular ? "この初期条件では立体を計算できませんでした" :
+            m_isAnimating ? "計算中" : !m_vertices.empty() ? "この初期条件では立体を計算できませんでした" :
+            "「クリック描画」で相図の初期値を選択してください";
+        const auto start=ImGui::GetItemRectMin();
+        const auto size=ImGui::CalcTextSize(message);
+        ImGui::GetWindowDrawList()->AddText({start.x+std::max(8.f,(vSize.x-size.x)*.5f),start.y+vSize.y*.5f},
+            IM_COL32(63,77,98,255),message);
+        return;
+    }
 
     // 情報オーバーレイ
     ImGui::SetCursorPos(ImVec2(imageStartPos.x + 10.0f, imageStartPos.y + 10.0f));
@@ -400,11 +381,6 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "Vertices: %zu", m_vertices.size());
     ImGui::TextColored(ImVec4(1, 1, 1, 1), "Faces: %zu", m_indices.size() / 3);
 
-    if (m_modeler)
-    {
-        ImGui::TextColored(ImVec4(1, 1, 1, 1), "Step: %d", m_modeler->GetCurrentStep());
-    }
-
     ImGui::EndChild();
     ImGui::PopStyleColor();
     ImGui::EndGroup();
@@ -414,6 +390,11 @@ void ModelViewerWindow::DrawContents(DiagramSettings &settings)
 // ...
 GLuint ModelViewerWindow::CompileShader(GLenum type, const char *src)
 {
+#ifdef __EMSCRIPTEN__
+    std::string esSource = "#version 300 es\nprecision highp float;\n";
+    esSource += std::strchr(src, '\n') + 1;
+    src = esSource.c_str();
+#endif
     GLuint shader = glCreateShader(type);
     glShaderSource(shader, 1, &src, nullptr);
     glCompileShader(shader);
@@ -431,7 +412,32 @@ GLuint ModelViewerWindow::CompileShader(GLenum type, const char *src)
 GLuint ModelViewerWindow::CreateLightingShader()
 {
     const char *vsSrc = "#version 330 core\n layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; out vec3 FragPos; out vec3 Normal; uniform mat4 model; uniform mat4 view; uniform mat4 projection; void main(){ FragPos=vec3(model*vec4(aPos,1.0)); Normal=mat3(transpose(inverse(model)))*aNormal; gl_Position=projection*view*vec4(FragPos,1.0); }";
-    const char *fsSrc = "#version 330 core\n out vec4 FragColor; in vec3 FragPos; in vec3 Normal; uniform vec3 viewPos; uniform vec3 lightPos; uniform vec3 lightColor; uniform vec3 objectColor; uniform float ambientStrength; uniform float diffuseStrength; uniform float specStrength; uniform float specPower; void main(){ vec3 ambient=ambientStrength*lightColor; vec3 norm=normalize(Normal); vec3 lightDir=normalize(lightPos-FragPos); float diff=max(dot(norm,lightDir),0.0); vec3 diffuse=diffuseStrength*diff*lightColor; vec3 viewDir=normalize(viewPos-FragPos); vec3 halfwayDir=normalize(lightDir+viewDir); float spec=pow(max(dot(norm,halfwayDir),0.0),specPower); vec3 specular=specStrength*spec*lightColor; vec3 result=(ambient+diffuse)*objectColor+specular; FragColor=vec4(result,1.0); }";
+    const char *fsSrc = R"(#version 330 core
+        out vec4 FragColor;
+        in vec3 FragPos;
+        in vec3 Normal;
+        uniform vec3 viewPos, lightPos, lightColor, objectColor;
+        uniform float ambientStrength, diffuseStrength, specStrength, specPower;
+        uniform bool flatFaces, cameraLight;
+        uniform mat4 view;
+        void main() {
+            vec3 norm = flatFaces ? normalize(cross(dFdx(FragPos),dFdy(FragPos))) : normalize(Normal);
+            // Paper is visible from both sides. Light the side facing the viewer.
+            vec3 toEye = normalize(viewPos-FragPos);
+            if (dot(norm,toEye) < 0.0) norm = -norm;
+            mat3 cameraToWorld = transpose(mat3(view));
+            vec3 lightDir = cameraLight ? cameraToWorld*normalize(vec3(-0.65,0.78,0.84))
+                                        : normalize(lightPos-FragPos);
+            float diff = max(dot(norm,lightDir),0.0);
+            if (cameraLight) {
+                vec3 fill = cameraToWorld*normalize(vec3(0.9,-0.25,0.55));
+                diff = 0.89*diff + 0.31*max(dot(norm,fill),0.0);
+            }
+            vec3 halfwayDir = normalize(lightDir+toEye);
+            float spec = pow(max(dot(norm,halfwayDir),0.0),specPower);
+            vec3 result = (ambientStrength+diffuseStrength*diff)*objectColor + vec3(specStrength*spec);
+            FragColor = vec4(lightColor*result,1.0);
+        })";
     GLuint prog = glCreateProgram();
     GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSrc);
     GLuint fs = CompileShader(GL_FRAGMENT_SHADER, fsSrc);
@@ -445,6 +451,10 @@ GLuint ModelViewerWindow::CreateLightingShader()
 
 void ModelViewerWindow::SaveToObj(const std::string &filename)
 {
+    if (m_indices.empty()) {
+        g_LogSystem.AddLog("保存できる立体がありません。");
+        return;
+    }
     std::ofstream out(filename);
     if (!out)
     {
@@ -452,7 +462,8 @@ void ModelViewerWindow::SaveToObj(const std::string &filename)
         return;
     }
 
-    out << "# Exported from Origami Analysis Tool\n";
+    out.precision(9);
+    out << "# Exported from ODSAT\n";
     for (const auto &v : m_vertices)
     {
         out << "v " << v.Position.x << " " << v.Position.y << " " << v.Position.z << "\n";
@@ -466,6 +477,10 @@ void ModelViewerWindow::SaveToObj(const std::string &filename)
             << (m_indices[i + 1] + 1) << "//" << (m_indices[i + 1] + 1) << " "
             << (m_indices[i + 2] + 1) << "//" << (m_indices[i + 2] + 1) << "\n";
     }
+    out.close();
+#ifdef __EMSCRIPTEN__
+    DownloadBrowserFile(filename.c_str());
+#endif
     g_LogSystem.AddLog("Model exported to %s", filename.c_str());
 }
 

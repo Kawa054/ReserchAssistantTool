@@ -17,4 +17,5 @@ class SettingsWindow
 public:
     SettingsWindow();
     SettingsAction DrawContents(DiagramSettings &settings);
+    static SettingsAction DrawViewerSettings(DiagramSettings &settings);
 };
